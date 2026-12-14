@@ -1,0 +1,50 @@
+name: PlayPocket Weekly Radar Agent
+
+on:
+  schedule:
+    # Every Thursday at 18:00 UTC (21:00 TSI)
+    - cron: "0 18 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run discovery agent
+        run: python agent.py
+
+      - name: Commit weekly brief
+        run: |
+          git config user.name "playpocket-radar-bot"
+          git config user.email "bot@playpockethq.com"
+          git add briefs/
+          git diff --staged --quiet || git commit -m "chore(radar): weekly brief $(date -u +%Y-W%V)"
+          git push
+
+      - name: Open GitHub Issue for phone notification
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const files = fs.readdirSync('briefs').filter(f => f.endsWith('.md')).sort();
+            const latest = files[files.length - 1];
+            const body = fs.readFileSync(path.join('briefs', latest), 'utf8');
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `PlayPocket Radar Brief — ${latest.replace('.md', '')}`,
+              body
+            });
