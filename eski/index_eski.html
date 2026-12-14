@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYPOCKET // Mobile Game Index</title>
+  <meta name="description" content="Curated archive of underrated, offline, zero pay-to-win mobile games. Independent curation by an indie studio." />
+  <meta property="og:title" content="PLAYPOCKET // Mobile Game Index" />
+  <meta property="og:description" content="No pay-to-win. Actually worth your storage." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://playpockethq.com" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PlayPocket",
+    "url": "https://playpockethq.com",
+    "description": "Curated archive of underrated and offline mobile games worth your storage. Run by an indie studio.",
+    "sameAs": [
+      "https://instagram.com/playpockethq",
+      "https://youtube.com/@playpockethq",
+      "https://tiktok.com/@playpockethq"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #080A09;
+      --surface: #0D110F;
+      --line: #1E2622;
+      --line-strong: #324039;
+      --fg: #F2F4F3;
+      --muted: #7C8B83;
+      --accent: #1ED760;
+      --sans: "Helvetica Neue", "Inter", Helvetica, Arial, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+    }
+
+    /* Subtle architectural dot matrix */
+    body {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .frame {
+      max-width: 960px;
+      margin: 0 auto;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: 100vh;
+      background: rgba(8, 10, 9, 0.92);
+    }
+
+    /* Top Masthead Bar */
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 28px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    .brand-mark {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .masthead-center { text-align: center; }
+    .masthead-right { text-align: right; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 28px 52px;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.5vw, 62px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.96;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .year {
+      display: inline-block;
+      background: var(--accent);
+      color: #050806;
+      padding: 0 10px;
+      margin-top: 6px;
+    }
+
+    .hero-note {
+      font-size: 14px;
+      color: var(--muted);
+      border-left: 2px solid var(--line-strong);
+      padding-left: 18px;
+      line-height: 1.6;
+    }
+
+    .hero-note strong {
+      color: var(--fg);
+      font-weight: 600;
+    }
+
+    /* Section Strip */
+    .strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .strip .tag-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Studio Release Feature (Architectural Spec Sheet) */
+    .studio-block {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .studio-main {
+      padding: 36px 28px;
+      border-right: 1px solid var(--line);
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .studio-main h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .studio-main p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 440px;
+      line-height: 1.6;
+    }
+
+    .studio-specs {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .spec-row span:first-child { color: var(--muted); }
+    .spec-row span:last-child { color: var(--fg); font-weight: 500; }
+
+    .cta-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      background: var(--accent);
+      color: #050806;
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--fg);
+      color: #050806;
+    }
+
+    /* Curated Index Ledger */
+    .ledger {
+      width: 100%;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 76px 1.6fr 1fr 120px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.12s ease;
+    }
+
+    .ledger-row:hover {
+      background: #0F1512;
+    }
+
+    .ledger-row:hover .cell-idx {
+      background: var(--accent);
+      color: #050806;
+    }
+
+    .cell {
+      padding: 24px 20px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cell:last-child { border-right: none; }
+
+    .cell-idx {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      align-items: center;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .game-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .game-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .cell-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: #B8C4BE;
+      gap: 6px;
+      text-transform: uppercase;
+    }
+
+    .cell-meta span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cell-meta span::before {
+      content: "";
+      width: 4px;
+      height: 4px;
+      background: var(--line-strong);
+      display: inline-block;
+    }
+
+    .cell-rating {
+      font-family: var(--mono);
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .score {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+
+    .price {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* Channels Grid */
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .channel-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      border-right: 1px solid var(--line);
+      text-decoration: none;
+      color: var(--fg);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .channel-link:last-child { border-right: none; }
+
+    .channel-link:hover {
+      background: var(--fg);
+      color: #050806;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px 28px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .frame { border-left: none; border-right: none; }
+      .masthead { grid-template-columns: 1fr auto; padding: 14px 18px; }
+      .masthead-center { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 40px 18px 36px; gap: 24px; }
+      .strip { padding: 12px 18px; }
+      .studio-block { grid-template-columns: 1fr; }
+      .studio-main { border-right: none; border-bottom: 1px solid var(--line); padding: 28px 18px; }
+      .spec-row { padding: 12px 18px; }
+      .cta-btn { padding: 18px; }
+
+      .ledger-row {
+        grid-template-columns: 54px 1fr;
+      }
+      .cell { padding: 18px 14px; }
+      .cell-idx { grid-row: span 2; border-right: 1px solid var(--line); }
+      .cell-info { border-right: none; border-bottom: 1px solid var(--line); }
+      .cell-meta { border-right: none; padding-top: 12px; padding-bottom: 12px; }
+      .cell-rating {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding: 12px 18px;
+        background: #0B0E0C;
+      }
+
+      .channels { grid-template-columns: 1fr; }
+      .channel-link { border-right: none; border-bottom: 1px solid var(--line); padding: 18px; }
+      .channel-link:last-child { border-bottom: none; }
+
+      footer { flex-direction: column; gap: 8px; padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark"></span> PLAYPOCKET // HQ</div>
+      <div class="masthead-center">INDEX VOL. 01 — DEC 2026</div>
+      <div class="masthead-right">ZERO PAY-TO-WIN</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>
+        MOBILE GAMES<br>
+        WORTH YOUR<br>
+        STORAGE <span class="year">2026</span>
+      </h1>
+      <p class="hero-note">
+        An independent radar for <strong>underrated, offline-ready mobile games</strong> with zero energy timers and zero pay-to-win traps. Curated by an indie game studio — our own releases are always labeled.
+      </p>
+    </section>
+
+    <!-- OWN STUDIO RELEASE -->
+    <div class="strip">
+      <span>00 // STUDIO DISPATCH</span>
+      <span class="tag-accent">OUR OWN GAME • LABELED</span>
+    </div>
+
+    <section class="studio-block">
+      <div class="studio-main">
+        <div class="kicker">FEATURED RELEASE</div>
+        <h2>Cabinet:<br>President Simulator</h2>
+        <p>Run the country one weekly decision at a time. Navigate cabinet politics, economic crises, and public approval with no paywalls.</p>
+      </div>
+      <div class="studio-specs">
+        <div>
+          <div class="spec-row"><span>PLATFORM</span><span>iOS (APP STORE)</span></div>
+          <div class="spec-row"><span>GENRE</span><span>POLITICAL SIM</span></div>
+          <div class="spec-row"><span>PRICING</span><span>FREE TO PLAY</span></div>
+        </div>
+        <a class="cta-btn" href="https://apps.apple.com/en/app/id6824178071" target="_blank" rel="noopener">
+          <span>DOWNLOAD ON APP STORE</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CURATED INDEX -->
+    <div class="strip">
+      <span>VOL. 01 // 3 GAMES YOU MISSED</span>
+      <span>UPDATED DEC 12, 2026</span>
+    </div>
+
+    <section class="ledger">
+      <article class="ledger-row">
+        <div class="cell cell-idx">01</div>
+        <div class="cell cell-info">
+          <div class="game-title">Ball x Pit</div>
+          <div class="game-desc">Dark-fantasy brick-breaker roguelite. Fuse 60+ balls, build broken synergies, zero Wi-Fi required.</div>
+        </div>
+        <div class="cell cell-meta">
+          <span>Offline Ready</span>
+          <span>Roguelite</span>
+          <span>No Pay-to-Win</span>
+        </div>
+        <div class="cell cell-rating">
+          <div class="score">4.9★</div>
+          <div class="price">FREE</div>
+        </div>
+      </article>
+
+      <article class="ledger-row">
+        <div class="cell cell-idx">02</div>
+        <div class="cell cell-info">
+          <div class="game-title">Dicero!</div>
+          <div class="game-desc">Build custom dice loadouts and clear tight dungeon runs with sharp strategy and zero energy timers.</div>
+        </div>
+        <div class="cell cell-meta">
+          <span>Offline Ready</span>
+          <span>Dungeon Crawler</span>
+          <span>No Energy Timers</span>
+        </div>
+        <div class="cell cell-rating">
+          <div class="score">4.8★</div>
+          <div class="price">FREE</div>
+        </div>
+      </article>
+
+      <article class="ledger-row">
+        <div class="cell cell-idx">03</div>
+        <div class="cell cell-info">
+          <div class="game-title">Grand Mountain 2</div>
+          <div class="game-desc">Massive open-world skiing &amp; snowboarding with console-grade physics built cleanly for mobile.</div>
+        </div>
+        <div class="cell cell-meta">
+          <span>Open World</span>
+          <span>Sports / Physics</span>
+          <span>Offline Ready</span>
+        </div>
+        <div class="cell cell-rating">
+          <div class="score">4.6★</div>
+          <div class="price">FREE</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- CHANNELS -->
+    <div class="strip">
+      <span>CHANNELS // @PLAYPOCKETHQ</span>
+      <span>DAILY RADAR</span>
+    </div>
+
+    <nav class="channels">
+      <a class="channel-link" href="https://instagram.com/playpockethq" target="_blank" rel="noopener">
+        <span>Instagram</span><span>↗</span>
+      </a>
+      <a class="channel-link" href="https://youtube.com/@playpockethq" target="_blank" rel="noopener">
+        <span>YouTube</span><span>↗</span>
+      </a>
+      <a class="channel-link" href="https://tiktok.com/@playpockethq" target="_blank" rel="noopener">
+        <span>TikTok</span><span>↗</span>
+      </a>
+    </nav>
+
+    <footer>
+      <span>© 2026 PLAYPOCKET HQ</span>
+      <span>INDEPENDENT MOBILE GAME ARCHIVE</span>
+    </footer>
+
+  </div>
+</body>
+</html>

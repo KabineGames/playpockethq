@@ -5,7 +5,7 @@ PlayPocket Weekly Mobile Game Discovery Agent (Zero-Budget, ToS-Compliant)
 - Extracts candidate mobile game news, soft-launches, ports & deals from the last 7 days
 - Verifies US App Store price, rating, review count & URL via Apple iTunes Search API
 - Scores candidates against PlayPocket's Fair-Play rubric
-- Outputs briefs/YYYY-WW.md and briefs/latest.json
+- Outputs briefs/YYYY-WW.md and briefs/latest.json (then build_site.py compiles static HTML/SEO/RSS)
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ RSS_FEEDS = [
     ("PocketGamer.biz", "https://www.pocketgamer.biz/rss/"),
 ]
 
-USER_AGENT = "PlayPocketRadarAgent/1.0 (+https://playpockethq.com)"
+USER_AGENT = "PlayPocketRadarAgent/2.0 (+https://playpockethq.com)"
 LOOKBACK_DAYS = 7
 OUT_DIR = "briefs"
 
@@ -66,6 +66,22 @@ def parse_pubdate(raw: str) -> dt.datetime | None:
         return None
 
 
+def extract_game_query(title: str) -> str:
+    quoted = re.findall(r"['\"‘’“”]([^'\"‘’“”]{3,45})['\"‘’“”]", title)
+    if quoted:
+        return quoted[0].strip()
+
+    cleaned = re.split(
+        r"\s+(?:launches|lands|arrives|soft[- ]launches|is out|coming to|hits|enters|gets|opens|joins|announces)\b",
+        title,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    cleaned = re.sub(r"^(?:Review|News|Report|Update|Watch):\s*", "", cleaned, flags=re.IGNORECASE)
+    words = cleaned.strip(" :-–—").split()
+    return " ".join(words[:5]) if 1 <= len(words) <= 8 else ""
+
+
 def fetch_rss_items() -> list[dict]:
     cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=LOOKBACK_DAYS)
     items: list[dict] = []
@@ -90,7 +106,6 @@ def fetch_rss_items() -> list[dict]:
             pos_hits = [k for k in POSITIVE_SIGNALS if k in combined]
             red_hits = [k for k in RED_FLAG_SIGNALS if k in combined]
 
-            # Skip pure corporate/finance/layoff news for player radar
             corp_only = {"layoffs", "earnings", "financial", "acquisition", "funding", "vc", "exec", "hires", "conference"}
             if any(r in corp_only for r in red_hits) and not any(
                 p in pos_hits for p in ("soft launch", "soft-launch", "launches", "out now", "port", "apple arcade")
@@ -109,23 +124,6 @@ def fetch_rss_items() -> list[dict]:
             })
 
     return items
-
-
-def extract_game_query(title: str) -> str:
-    """Heuristic extraction of likely game name from a news headline."""
-    quoted = re.findall(r"['\"‘’“”]([^'\"‘’“”]{3,45})['\"‘’“”]", title)
-    if quoted:
-        return quoted[0].strip()
-
-    cleaned = re.split(
-        r"\s+(?:launches|lands|arrives|soft[- ]launches|is out|coming to|hits|enters|gets|opens|joins|announces)\b",
-        title,
-        maxsplit=1,
-        flags=re.IGNORECASE,
-    )[0]
-    cleaned = re.sub(r"^(?:Review|News|Report|Update|Watch):\s*", "", cleaned, flags=re.IGNORECASE)
-    words = cleaned.strip(" :-–—").split()
-    return " ".join(words[:5]) if 1 <= len(words) <= 8 else ""
 
 
 def lookup_itunes_us(query: str) -> dict | None:
@@ -162,13 +160,11 @@ def lookup_itunes_us(query: str) -> dict | None:
 
 
 def score_item(item: dict) -> tuple[int, str]:
-    """PlayPocket 100-point triage score separating News/Soft-Launch vs Best-List picks."""
     score = 30
     app = item.get("ios_store")
     pos = item["pos_hits"]
     red = item["red_hits"]
 
-    # 1. Store quality (up to +25)
     if app:
         rating = app["rating"]
         count = app["rating_count"]
@@ -181,15 +177,13 @@ def score_item(item: dict) -> tuple[int, str]:
         elif rating > 0 and rating < 4.0:
             score -= 15
     else:
-        score += 5  # Unreleased / soft-launch news still has news value
+        score += 5
 
-    # 2. Fair-play & offline signals (up to +25)
     if any(k in pos for k in ("offline", "premium", "apple arcade", "indie")):
         score += 15
     if any(k in red for k in ("gacha", "pay-to-win", "web3", "nft", "crypto", "energy timer")):
         score -= 25
 
-    # 3. Timeliness / launch momentum (up to +20)
     if any(k in pos for k in ("soft launch", "soft-launch", "launches", "out now", "port", "pre-order")):
         score += 20
 
@@ -259,7 +253,7 @@ def main() -> None:
         if q:
             if q not in seen_queries:
                 seen_queries[q] = lookup_itunes_us(q)
-                time.sleep(1.0)  # polite rate limiting
+                time.sleep(1.0)
             item["ios_store"] = seen_queries[q]
         else:
             item["ios_store"] = None

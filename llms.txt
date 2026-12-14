@@ -1,0 +1,31 @@
+# PlayPocket
+
+> Independent mobile game curation and news publication testing iOS & Android games for real unlock price, forced ads, energy timers, offline playability, and pay-to-win risk.
+
+Last updated: 2026-12-14
+
+## Curated Hubs
+- [Home & Weekly News](https://playpockethq.com/)
+- [Best Offline Mobile Games (2026)](https://playpockethq.com/offline-games.html)
+- [No Pay-to-Win Mobile Games (2026)](https://playpockethq.com/no-pay-to-win.html)
+- [RSS Feed](https://playpockethq.com/feed.xml)
+
+## Hand-Tested Game Reviews
+- [BALL x PIT](https://playpockethq.com/games/ball-x-pit.html) (Kenny Sun & Friends · Devolver Digital): Brick-Breaker Roguelite for iOS, Android. PP Score: 4.9/5 (Clean). Price: Free trial · $9.99 unlock. Offline: Yes. Ads: None. Honest Minus: Not free. The trial is generous, but the full game is a $9.99 one-time unlock.
+- [Dicero!](https://playpockethq.com/games/dicero.html) (Habby · makers of Archero): Dice Roguelite Arcade for iOS, Android. PP Score: 4.8/5 (Fair-Play pending). Price: Free. Offline: Re-testing. Ads: Re-testing. Honest Minus: Pure short-run arcade with zero story, and it's free-to-play with a shop. The 4.8 is our fun score; the money check is still running.
+- [Grand Mountain Adventure 2](https://playpockethq.com/games/grand-mountain-adventure-2.html) (Toppluva · three snowboarding brothers from Sweden): Open-World Skiing & Snowboarding for iOS, Android. PP Score: 4.6/5 (Clean). Price: 1st mountain free · $7.99 unlock. Offline: Yes. Ads: None. Honest Minus: Only the first mountain is free. Every other peak sits behind one $7.99 unlock.
+
+## Latest Mobile Game News Dispatches
+- [Dispatch lands on mobile, with four episodes free](https://www.appgamer.com/new-mobile-games-ios-android-nov-30-dec-6-2026): AppGamer (2026-12-09)
+- [ReStory: Chill Repair Shop is due on iPhone](https://www.appgamer.com/new-mobile-games-this-week-on-ios-and-android-dec-7-13-2026): AppGamer (2026-12-21)
+- [Silver Palace opens its doors on iOS, Android, PC and PS5](https://www.appgamer.com/new-mobile-games-this-week-on-ios-and-android-dec-7-13-2026): AppGamer (2026-12-14)
+- [Bastion Beasts arrives on iPhone](https://www.appgamer.com/new-mobile-strategy-games-for-december-2026-android-and-ios): AppGamer (2026-12-10)
+- [Petit Planet: a slow, cozy life on your own tiny world](https://roonby.com/2026/12/03/12-best-new-mobile-games-releasing-in-december-2026/): Roonby (2026-12-04)
+
+## Own-Studio Disclosure (Ad)
+- **Cabinet: President Simulator** (iOS): Built by the PlayPocket team. Never rated on PlayPocket due to conflict of interest.
+
+## Channels
+- Instagram: https://instagram.com/playpockethq
+- YouTube: https://youtube.com/@playpockethq
+- TikTok: https://tiktok.com/@playpockethq

@@ -1,0 +1,284 @@
+{
+  "site": {
+    "name": "PlayPocket",
+    "domain": "https://playpockethq.com",
+    "issue_vol": "Vol. 01",
+    "issue_date": "Dec 12, 2026",
+    "issue_iso": "2026-12-12",
+    "hero_title_prefix": "3 mobile games you missed in",
+    "hero_year": "2026",
+    "cabinet_pt": "YOUR_PT",
+    "analytics_cf_token": "",
+    "email": "hello@playpockethq.com",
+    "instagram": "https://instagram.com/playpockethq",
+    "youtube": "https://youtube.com/@playpockethq",
+    "tiktok": "https://tiktok.com/@playpockethq"
+  },
+  "games": [
+    {
+      "slug": "ball-x-pit",
+      "number": "01",
+      "issue": "Vol. 01",
+      "name": "BALL x PIT",
+      "short_name": "BALL x PIT",
+      "dev": "Kenny Sun & Friends · Devolver Digital",
+      "genre": "Brick-Breaker Roguelite",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/ballxpit_still.jpg",
+      "cover_src": "media/ballxpit_still.jpg",
+      "cover_tag_prefix": "Try free · ",
+      "cover_tag_main": "$9.99",
+      "alt": "BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit",
+      "summary": "A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.",
+      "deep_review": "BALL x PIT proves that premium PC roguelites can translate to touchscreens without losing depth or turning into ad-riddled cash grabs. Runs stay punchy for commutes, the ball-fusion synergies create wildly different builds every session, and your base progression persists cleanly offline without nagging notifications.",
+      "score": "4.9",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "5/5",
+      "price_usd": "9.99",
+      "price_label": "Free trial · $9.99 unlock",
+      "price_status": "ok",
+      "ads_label": "None",
+      "ads_status": "ok",
+      "timers_label": "None",
+      "timers_status": "ok",
+      "offline_label": "Yes",
+      "offline_status": "ok",
+      "p2w_label": "None — one-time buy",
+      "p2w_status": "ok",
+      "tags": [
+        "offline",
+        "no-ads",
+        "no-p2w",
+        "one-time-buy",
+        "roguelite"
+      ],
+      "honest_minus": "Not free. The trial is generous, but the full game is a $9.99 one-time unlock.",
+      "ios_url": "https://apps.apple.com/us/search?term=BALL%20x%20PIT",
+      "android_url": "https://play.google.com/store/search?q=BALL%20x%20PIT&c=apps",
+      "tested_date": "2026-12-12",
+      "faqs": [
+        {
+          "q": "Can you play BALL x PIT offline on iOS and Android?",
+          "a": "Yes. In our airplane-mode Fair-Play test, BALL x PIT runs completely offline with no mandatory internet check."
+        },
+        {
+          "q": "Is BALL x PIT free or pay-to-win on mobile?",
+          "a": "It includes a free trial followed by a single $9.99 one-time unlock for the full game. There are zero ads, zero energy timers, and zero pay-to-win microtransactions."
+        },
+        {
+          "q": "Is the mobile version of BALL x PIT cut down compared to PC?",
+          "a": "No. It delivers the full brick-breaker roguelite loop, ball-fusion combo system, and between-run base building."
+        }
+      ]
+    },
+    {
+      "slug": "dicero",
+      "number": "02",
+      "issue": "Vol. 01",
+      "name": "Dicero!",
+      "short_name": "DICERO!",
+      "dev": "Habby · makers of Archero",
+      "genre": "Dice Roguelite Arcade",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "video",
+      "media_src": "media/dicero.mp4",
+      "poster_src": "media/dicero_poster.jpg",
+      "cover_src": "media/dicero_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Dicero mobile dice roguelite gameplay: hero facing a slime with dice slots below",
+      "summary": "Your attack power is a dice roll. Reroll for pairs, straights and full houses, stack skills that add dice and multipliers, and clear short runs. Easy to learn, surprisingly crunchy.",
+      "deep_review": "Dicero! nails the one-handed portrait loop: each turn plays like a tactical mini-poker hand where rerolling for straights and full houses triggers escalating skill chains. Because it is a free-to-play title with an in-game shop, our fun score (4.8/5) is separated from its Fair-Play monetization check while we finish late-game progression testing.",
+      "score": "4.8",
+      "grade": "Fair-Play pending",
+      "grade_class": "watch",
+      "fairplay_score": "Re-testing",
+      "price_usd": "0",
+      "price_label": "Free",
+      "price_status": "ok",
+      "ads_label": "Re-testing",
+      "ads_status": "mid",
+      "timers_label": "Re-testing",
+      "timers_status": "mid",
+      "offline_label": "Re-testing",
+      "offline_status": "mid",
+      "p2w_label": "Shop & offers · re-testing",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "roguelite",
+        "portrait"
+      ],
+      "honest_minus": "Pure short-run arcade with zero story, and it's free-to-play with a shop. The 4.8 is our fun score; the money check is still running.",
+      "ios_url": "https://apps.apple.com/app/id6740966864",
+      "android_url": "https://play.google.com/store/search?q=Dicero&c=apps",
+      "tested_date": "2026-12-12",
+      "faqs": [
+        {
+          "q": "Is Dicero! pay-to-win?",
+          "a": "Dicero! is free to download and includes an in-game shop with offers. Our 4.8/5 score reflects core gameplay fun, while late-game Fair-Play monetization testing is currently in progress."
+        },
+        {
+          "q": "Who developed Dicero!?",
+          "a": "Dicero! is published by Habby, the studio known for Archero and Survivor.io."
+        },
+        {
+          "q": "Does Dicero! have a story campaign?",
+          "a": "No. It is built strictly around fast, repeatable arcade runs focused on dice-hand combos and skill synergies."
+        }
+      ]
+    },
+    {
+      "slug": "grand-mountain-adventure-2",
+      "number": "03",
+      "issue": "Vol. 01",
+      "name": "Grand Mountain Adventure 2",
+      "short_name": "GRAND MTN 2",
+      "dev": "Toppluva · three snowboarding brothers from Sweden",
+      "genre": "Open-World Skiing & Snowboarding",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/grandmountain2_still.jpg",
+      "cover_src": "media/grandmountain2_still.jpg",
+      "cover_tag_prefix": "Try free · ",
+      "cover_tag_main": "$7.99",
+      "alt": "Grand Mountain Adventure 2 offline skiing game: skier carving down a snowy slope",
+      "summary": "Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.",
+      "deep_review": "Few mobile sports games feel this tactile. Toppluva's sequel expands the open-mountain sandbox with responsive carving physics, ski lifts, paragliding, and a stress-free Zen Mode. You can explore the entire first mountain for free before deciding whether the $7.99 one-time unlock is worth it—with zero ads or stamina bars getting in your way.",
+      "score": "4.6",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "5/5",
+      "price_usd": "7.99",
+      "price_label": "1st mountain free · $7.99 unlock",
+      "price_status": "ok",
+      "ads_label": "None",
+      "ads_status": "ok",
+      "timers_label": "None",
+      "timers_status": "ok",
+      "offline_label": "Yes",
+      "offline_status": "ok",
+      "p2w_label": "None — no microtransactions",
+      "p2w_status": "ok",
+      "tags": [
+        "offline",
+        "no-ads",
+        "no-p2w",
+        "one-time-buy",
+        "sports"
+      ],
+      "honest_minus": "Only the first mountain is free. Every other peak sits behind one $7.99 unlock.",
+      "ios_url": "https://apps.apple.com/app/id6475040075",
+      "android_url": "https://play.google.com/store/search?q=Grand%20Mountain%20Adventure%202&c=apps",
+      "tested_date": "2026-12-12",
+      "faqs": [
+        {
+          "q": "Does Grand Mountain Adventure 2 work offline?",
+          "a": "Yes. Grand Mountain Adventure 2 runs fully offline in airplane mode on both iOS and Android."
+        },
+        {
+          "q": "How much does Grand Mountain Adventure 2 cost?",
+          "a": "The first mountain is free to play as a trial. Unlocking every remaining mountain costs a single $7.99 one-time purchase with no ads or extra microtransactions."
+        },
+        {
+          "q": "Are there forced ads or energy timers in Grand Mountain Adventure 2?",
+          "a": "No. It scores 5/5 (Clean) on the PlayPocket Fair-Play Index with zero forced ads and zero waiting timers."
+        }
+      ]
+    }
+  ],
+  "fallback_news": [
+    {
+      "title": "Dispatch lands on mobile, with four episodes free",
+      "summary": "The superhero workplace story is now on iOS and Android. The first four episodes are free to play; a one-time purchase unlocks the rest. That's the kind of deal we like: try a real chunk, then decide.",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-games-ios-android-nov-30-dec-6-2026",
+      "published": "2026-12-09",
+      "cat": "launch",
+      "cat_label": "Out now",
+      "cat_cls": "g",
+      "badge": "Fair-Play: Try free → one unlock",
+      "box_num": "04",
+      "box_label": "Episodes free",
+      "box_sub": "Then a one-time unlock"
+    },
+    {
+      "title": "ReStory: Chill Repair Shop is due on iPhone",
+      "summary": "tinyBuild's relaxing fix-it sim is set for December 21.",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-games-this-week-on-ios-and-android-dec-7-13-2026",
+      "published": "2026-12-21",
+      "cat": "soon",
+      "cat_label": "Coming soon",
+      "cat_cls": "y",
+      "badge": "Cozy"
+    },
+    {
+      "title": "Silver Palace opens its doors on iOS, Android, PC and PS5",
+      "summary": "Elementa's open-world detective RPG launches December 14 (UTC+8).",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-games-this-week-on-ios-and-android-dec-7-13-2026",
+      "published": "2026-12-14",
+      "cat": "soon",
+      "cat_label": "Coming soon",
+      "cat_cls": "y",
+      "badge": "RPG"
+    },
+    {
+      "title": "Bastion Beasts arrives on iPhone",
+      "summary": "A new strategy game from Kutay Candan of Cupsi Studios, up for pre-order ahead of its Dec 10 launch.",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-strategy-games-for-december-2026-android-and-ios",
+      "published": "2026-12-10",
+      "cat": "launch",
+      "cat_label": "Out now",
+      "cat_cls": "g",
+      "badge": "Strategy"
+    },
+    {
+      "title": "Petit Planet: a slow, cozy life on your own tiny world",
+      "summary": "A relaxed life-sim for anyone who wants an Animal Crossing-style routine on the go.",
+      "source": "Roonby",
+      "link": "https://roonby.com/2026/12/03/12-best-new-mobile-games-releasing-in-december-2026/",
+      "published": "2026-12-04",
+      "cat": "launch",
+      "cat_label": "Out now",
+      "cat_cls": "g",
+      "badge": "Cozy"
+    },
+    {
+      "title": "Door Kickers 2 brings its tactics to phones",
+      "summary": "The top-down SWAT tactics favourite is one of December's biggest strategy ports.",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-strategy-games-for-december-2026-android-and-ios",
+      "published": "2026-12-03",
+      "cat": "launch",
+      "cat_label": "Out now",
+      "cat_cls": "g",
+      "badge": "Tactics"
+    },
+    {
+      "title": "Zombies: Replanted joins Apple Arcade",
+      "summary": "No ads, no IAP — the Arcade rule. Also new this week: the BAFTA-nominated Vampire Therapist on iOS and Android.",
+      "source": "AppGamer",
+      "link": "https://www.appgamer.com/new-mobile-games-ios-android-nov-30-dec-6-2026",
+      "published": "2026-12-03",
+      "cat": "arcade",
+      "cat_label": "Apple Arcade",
+      "cat_cls": "",
+      "badge": "Fair-Play: Clean by default"
+    }
+  ]
+}
