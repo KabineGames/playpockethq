@@ -538,7 +538,11 @@ def render_masthead(site: dict, prefix: str = "", active: str = "") -> str:
 
 
 def render_footer(site: dict, prefix: str = "") -> str:
-    return f"""    <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>New hand-tested picks every week</span></div>
+    return f"""    <div class="strip"><span><b>Newsletter</b> // PlayPocket Weekly</span><span>One email every Friday</span></div>
+    <nav class="channels" aria-label="Newsletter">
+      <a class="channel-link" href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener"><span>Get 3 games that actually work offline<small>Tested in airplane mode, honest minus included. No spam, unsubscribe anytime.</small></span><span>Subscribe ↗</span></a>
+    </nav>
+    <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>New hand-tested picks every week</span></div>
     <nav class="channels" aria-label="Social channels">
       <a class="channel-link" href="{esc(site['instagram'])}" target="_blank" rel="noopener"><span>Instagram<small>Carousels &amp; Reels</small></span><span>↗</span></a>
       <a class="channel-link" href="{esc(site['youtube'])}" target="_blank" rel="noopener"><span>YouTube<small>Shorts &amp; gameplay</small></span><span>↗</span></a>
