@@ -431,6 +431,32 @@ def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
     return fallback_news, "News is reported, not tested · Tested picks live in the Radar ↓"
 
 
+GO_PREFIX = "/"
+
+
+def build_go_page(site: dict, g: dict, store: str) -> str:
+    """Outbound store redirect: counted as a pageview (/go/<slug>-<store>.html) by Cloudflare Web Analytics."""
+    url = g["ios_url"] if store == "ios" else g["android_url"]
+    label = "App Store" if store == "ios" else "Google Play"
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Opening {esc(g['name'])} on {label} · PlayPocket</title>
+  <meta http-equiv="refresh" content="2;url={esc(url)}" />
+{analytics_snippet(site)}
+  <style>body{{background:#070b09;color:#e8f5ec;font:16px system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}}a{{color:#3ddc84}}</style>
+</head>
+<body>
+  <p>Opening <b>{esc(g['name'])}</b> on {label}… <a href="{esc(url)}" rel="noopener">Tap here if nothing happens</a>.</p>
+  <script>setTimeout(function(){{location.replace({json.dumps(url)});}},450);</script>
+</body>
+</html>
+"""
+
+
 def analytics_snippet(site: dict) -> str:
     token = (site.get("analytics_cf_token") or "").strip()
     if not token:
@@ -577,8 +603,8 @@ def render_game_card(g: dict, site: dict, prefix: str = "", link_to_review: bool
           <div class="spec"><span>Pay-to-win risk</span><span class="{esc(g['p2w_status'])}">{esc(g['p2w_label'])}</span></div>
           <div class="minus"><b>HONEST MINUS</b>{esc(g['honest_minus'])}</div>
           <div class="get">
-            <a href="{esc(g['ios_url'])}" target="_blank" rel="noopener" aria-label="Get {esc(g['name'])} on App Store">App Store <span>↗</span></a>
-            <a href="{esc(g['android_url'])}" target="_blank" rel="noopener" aria-label="Get {esc(g['name'])} on Google Play">Google Play <span>↗</span></a>
+            <a href="{GO_PREFIX}go/{esc(g['slug'])}-ios.html" target="_blank" rel="noopener" aria-label="Get {esc(g['name'])} on App Store">App Store <span>↗</span></a>
+            <a href="{GO_PREFIX}go/{esc(g['slug'])}-android.html" target="_blank" rel="noopener" aria-label="Get {esc(g['name'])} on Google Play">Google Play <span>↗</span></a>
           </div>
         </aside>
       </article>"""
@@ -1365,6 +1391,12 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
+
+    # 3b. Outbound store redirects (click counting)
+    (ROOT / "go").mkdir(exist_ok=True)
+    for g in games:
+        for store in ("ios", "android"):
+            (ROOT / "go" / f"{g['slug']}-{store}.html").write_text(build_go_page(site, g, store), encoding="utf-8")
 
     # 4. Branded 404, Sitemap, RSS, llms.txt
     (ROOT / "404.html").write_text(build_404(site), encoding="utf-8")
