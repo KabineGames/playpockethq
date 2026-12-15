@@ -2,7 +2,7 @@
 
 > Independent mobile game curation and news publication testing iOS & Android games for real unlock price, forced ads, energy timers, offline playability, and pay-to-win risk.
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Curated Hubs
 - [Home & Weekly News](https://playpockethq.com/)
@@ -14,6 +14,9 @@ Last updated: 2026-12-14
 - [BALL x PIT](https://playpockethq.com/games/ball-x-pit.html) (Kenny Sun & Friends · Devolver Digital): Brick-Breaker Roguelite for iOS, Android. PP Score: 4.9/5 (Clean). Price: Free trial · $9.99 unlock. Offline: Yes. Ads: None. Honest Minus: Not free. The trial is generous, but the full game is a $9.99 one-time unlock.
 - [Dicero!](https://playpockethq.com/games/dicero.html) (Habby · makers of Archero): Dice Roguelite Arcade for iOS, Android. PP Score: 4.8/5 (Fair-Play pending). Price: Free. Offline: Re-testing. Ads: Re-testing. Honest Minus: Pure short-run arcade with zero story, and it's free-to-play with a shop. The 4.8 is our fun score; the money check is still running.
 - [Grand Mountain Adventure 2](https://playpockethq.com/games/grand-mountain-adventure-2.html) (Toppluva · three snowboarding brothers from Sweden): Open-World Skiing & Snowboarding for iOS, Android. PP Score: 4.6/5 (Clean). Price: 1st mountain free · $7.99 unlock. Offline: Yes. Ads: None. Honest Minus: Only the first mountain is free. Every other peak sits behind one $7.99 unlock.
+- [DATA WING](https://playpockethq.com/games/data-wing.html) (Dan Vogt): Neon Arcade Racer for iOS, Android. PP Score: 4.9/5 (Clean). Price: 100% Free. Offline: Yes. Ads: None. Honest Minus: Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.
+- [Vampire Survivors](https://playpockethq.com/games/vampire-survivors.html) (poncle): Bullet-Heaven Roguelite for iOS, Android. PP Score: 4.9/5 (Clean). Price: Free · Optional DLC. Offline: Yes. Ads: Optional only (never forced). Honest Minus: The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.
+- [The Battle of Polytopia](https://playpockethq.com/games/polytopia.html) (Midjiwan AB): Turn-Based 4X Strategy for iOS, Android. PP Score: 4.7/5 (Clean). Price: Free (4 tribes) · Paid tribes. Offline: Yes. Ads: None. Honest Minus: Only 4 tribes are included for free; additional tribes and online multiplayer require a purchase.
 
 ## Latest Mobile Game News Dispatches
 - [Dispatch lands on mobile, with four episodes free](https://www.appgamer.com/new-mobile-games-ios-android-nov-30-dec-6-2026): AppGamer (2026-12-09)

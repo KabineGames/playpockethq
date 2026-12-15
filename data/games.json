@@ -2,13 +2,13 @@
   "site": {
     "name": "PlayPocket",
     "domain": "https://playpockethq.com",
-    "issue_vol": "Vol. 01",
-    "issue_date": "Dec 12, 2026",
-    "issue_iso": "2026-12-12",
+    "issue_vol": "Vol. 02",
+    "issue_date": "Dec 15, 2026",
+    "issue_iso": "2026-12-15",
     "hero_title_prefix": "3 mobile games you missed in",
     "hero_year": "2026",
-    "cabinet_pt": "YOUR_PT",
-    "analytics_cf_token": "",
+    "cabinet_pt": "129624697",
+    "analytics_cf_token": "94de7f21081c4594a7557c1e55b326ce",
     "email": "hello@playpockethq.com",
     "instagram": "https://instagram.com/playpockethq",
     "youtube": "https://youtube.com/@playpockethq",
@@ -58,7 +58,7 @@
         "roguelite"
       ],
       "honest_minus": "Not free. The trial is generous, but the full game is a $9.99 one-time unlock.",
-      "ios_url": "https://apps.apple.com/us/search?term=BALL%20x%20PIT",
+      "ios_url": "https://apps.apple.com/app/id6738703497",
       "android_url": "https://play.google.com/store/search?q=BALL%20x%20PIT&c=apps",
       "tested_date": "2026-12-12",
       "faqs": [
@@ -195,6 +195,180 @@
         {
           "q": "Are there forced ads or energy timers in Grand Mountain Adventure 2?",
           "a": "No. It scores 5/5 (Clean) on the PlayPocket Fair-Play Index with zero forced ads and zero waiting timers."
+        }
+      ]
+    },
+    {
+      "slug": "data-wing",
+      "number": "04",
+      "issue": "Vol. 02",
+      "name": "DATA WING",
+      "short_name": "DATA WING",
+      "dev": "Dan Vogt",
+      "genre": "Neon Arcade Racer",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/datawing_still.jpg",
+      "cover_src": "media/datawing_still.jpg",
+      "cover_tag_prefix": "100% ",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · 0 Ads",
+      "alt": "DATA WING free offline neon drift racing gameplay on mobile",
+      "summary": "A neon racing game where bouncing off the walls makes you faster. The whole story is free. No ads, nothing to buy.",
+      "deep_review": "You steer a small data ship through glowing tracks, and hitting a wall at the right angle speeds you up instead of slowing you down. Between races two AI characters talk to you, and the story gets stranger than you expect. It takes about two hours. We tested it in airplane mode and never saw an ad or a store button.",
+      "score": "4.9",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "5/5",
+      "price_usd": "0",
+      "price_label": "100% Free",
+      "price_status": "ok",
+      "ads_label": "None",
+      "ads_status": "ok",
+      "timers_label": "None",
+      "timers_status": "ok",
+      "offline_label": "Yes",
+      "offline_status": "ok",
+      "p2w_label": "None, zero IAP",
+      "p2w_status": "ok",
+      "tags": [
+        "offline",
+        "no-ads",
+        "no-p2w",
+        "free",
+        "racing"
+      ],
+      "honest_minus": "Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.",
+      "ios_url": "https://apps.apple.com/app/id1206723870",
+      "android_url": "https://play.google.com/store/search?q=DATA%20WING&c=apps",
+      "tested_date": "2026-12-15",
+      "faqs": [
+        {
+          "q": "Is DATA WING completely free with no ads?",
+          "a": "Yes. DATA WING has zero ads, zero energy timers, and zero in-app purchases on both iOS and Android."
+        },
+        {
+          "q": "Can you play DATA WING offline?",
+          "a": "Yes. It runs 100% offline in airplane mode without requiring an internet connection."
+        }
+      ]
+    },
+    {
+      "slug": "vampire-survivors",
+      "number": "05",
+      "issue": "Vol. 02",
+      "name": "Vampire Survivors",
+      "short_name": "VAMPIRE SURV.",
+      "dev": "poncle",
+      "genre": "Bullet-Heaven Roguelite",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/vampiresurvivors_still.jpg",
+      "cover_src": "media/vampiresurvivors_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · Offline",
+      "alt": "Vampire Survivors free offline mobile roguelite gameplay with waves of enemies",
+      "summary": "You only move. Your weapons fire on their own, and twenty minutes in the screen is full of them. Free, works offline, and the only ads are ones you ask for.",
+      "deep_review": "The mobile version is the full base game, free. You steer with one thumb and pick an upgrade each level; the game does the shooting. The only ad you will see is one you choose to watch for a revive. Paid DLC adds new maps and characters, but the base game stands on its own.",
+      "score": "4.9",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "5/5",
+      "price_usd": "0",
+      "price_label": "Free · Optional DLC",
+      "price_status": "ok",
+      "ads_label": "Optional only (never forced)",
+      "ads_status": "ok",
+      "timers_label": "None",
+      "timers_status": "ok",
+      "offline_label": "Yes",
+      "offline_status": "ok",
+      "p2w_label": "None — cosmetic/DLC maps only",
+      "p2w_status": "ok",
+      "tags": [
+        "offline",
+        "no-ads",
+        "no-p2w",
+        "free",
+        "roguelite"
+      ],
+      "honest_minus": "The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.",
+      "ios_url": "https://apps.apple.com/app/id6444525702",
+      "android_url": "https://play.google.com/store/search?q=Vampire%20Survivors&c=apps",
+      "tested_date": "2026-12-15",
+      "faqs": [
+        {
+          "q": "Does Vampire Survivors mobile have forced ads?",
+          "a": "No. There are zero forced ads or energy timers. Watching an ad is completely optional if you want an extra revive."
+        },
+        {
+          "q": "Does Vampire Survivors work offline on iOS and Android?",
+          "a": "Yes. The full base game plays offline in airplane mode."
+        }
+      ]
+    },
+    {
+      "slug": "polytopia",
+      "number": "06",
+      "issue": "Vol. 02",
+      "name": "The Battle of Polytopia",
+      "short_name": "POLYTOPIA",
+      "dev": "Midjiwan AB",
+      "genre": "Turn-Based 4X Strategy",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/polytopia_still.jpg",
+      "cover_src": "media/polytopia_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · 0 Ads",
+      "alt": "The Battle of Polytopia offline turn-based strategy isometric map on mobile",
+      "summary": "A small Civilization-style strategy game that fits a phone. Four tribes are free, a match takes about 20 minutes, and single player works offline.",
+      "deep_review": "You start with one city and grow it by exploring, researching and taking over your neighbors. A match is short enough for a layover. Single player runs offline with no ads and no wait timers. Extra tribes and online play are one-time purchases.",
+      "score": "4.7",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "5/5",
+      "price_usd": "0",
+      "price_label": "Free (4 tribes) · Paid tribes",
+      "price_status": "ok",
+      "ads_label": "None",
+      "ads_status": "ok",
+      "timers_label": "None",
+      "timers_status": "ok",
+      "offline_label": "Yes",
+      "offline_status": "ok",
+      "p2w_label": "None in offline single-player",
+      "p2w_status": "ok",
+      "tags": [
+        "offline",
+        "no-ads",
+        "no-p2w",
+        "free",
+        "strategy"
+      ],
+      "honest_minus": "Only 4 tribes are included for free; additional tribes and online multiplayer require a purchase.",
+      "ios_url": "https://apps.apple.com/app/id1006393168",
+      "android_url": "https://play.google.com/store/search?q=The%20Battle%20of%20Polytopia&c=apps",
+      "tested_date": "2026-12-15",
+      "faqs": [
+        {
+          "q": "Can you play The Battle of Polytopia offline without ads?",
+          "a": "Yes. Single-player modes run fully offline in airplane mode with zero ads and zero energy timers."
+        },
+        {
+          "q": "What is free in Polytopia and what costs money?",
+          "a": "Four starter tribes and full offline single-player are free forever. Extra tribes and online multiplayer unlock via one-time purchases."
         }
       ]
     }
