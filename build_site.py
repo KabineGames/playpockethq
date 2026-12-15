@@ -467,8 +467,9 @@ def analytics_snippet(site: dict) -> str:
     )
 
 
-def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict, prefix: str = "") -> str:
-    og_img = f"{site['domain']}/media/og-vol01.jpg"
+def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict, prefix: str = "", og_path: str = "media/og-vol01.jpg") -> str:
+    og_img = f"{site['domain']}/{og_path}"
+    og_w, og_h = ("1200", "630") if og_path.startswith("media/og/") else ("1080", "1350")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -487,8 +488,9 @@ def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="{esc(canonical)}" />
   <meta property="og:image" content="{esc(og_img)}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image:width" content="{og_w}" />
+  <meta property="og:image:height" content="{og_h}" />
+  <meta property="og:image:alt" content="{esc(title)}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(desc)}" />
@@ -1102,7 +1104,8 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
         ],
     }
 
-    head = render_head(site, title, desc, canonical, ld_json, prefix="../")
+    og_path = f"media/og/{g['slug']}.jpg" if (ROOT / "media" / "og" / f"{g['slug']}.jpg").exists() else "media/og-vol01.jpg"
+    head = render_head(site, title, desc, canonical, ld_json, prefix="../", og_path=og_path)
     faqs_html = "\n".join(
         f'          <div class="faq-item"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>'
         for f in g.get("faqs", [])
