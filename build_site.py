@@ -35,8 +35,7 @@ LOGO_SVG = (
 
 FAVICON_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 386 450'%3E"
-    "%3Crect width='386' height='450' fill='%23080A09'/%3E"
-    "%3Cpath fill='%23F2F4F3' fill-rule='evenodd' d='M30 0h258c54 0 98 44 98 98v72c0 54-44 98-98 98H150c-16.6 0-30 13.4-30 30v122c0 16.6-13.4 30-30 30H30c-16.6 0-30-13.4-30-30V30C0 13.4 13.4 0 30 0zm172 57v154l133-77-133-77z'/%3E"
+    "%3Cpath fill='%2322D66A' fill-rule='evenodd' d='M30 0h258c54 0 98 44 98 98v72c0 54-44 98-98 98H150c-16.6 0-30 13.4-30 30v122c0 16.6-13.4 30-30 30H30c-16.6 0-30-13.4-30-30V30C0 13.4 13.4 0 30 0zm172 57v154l133-77-133-77z'/%3E"
     "%3C/svg%3E"
 )
 
