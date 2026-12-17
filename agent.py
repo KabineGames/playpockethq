@@ -24,6 +24,7 @@ import xml.etree.ElementTree as ET
 RSS_FEEDS = [
     ("MobileGamer.biz", "https://mobilegamer.biz/feed/"),
     ("PocketGamer.biz", "https://www.pocketgamer.biz/rss/"),
+    ("Pocket Tactics", "https://www.pockettactics.com/mainrss.xml"),
 ]
 
 USER_AGENT = "PlayPocketRadarAgent/2.0 (+https://playpockethq.com)"
@@ -39,7 +40,26 @@ RED_FLAG_SIGNALS = [
     "gacha", "pay-to-win", "web3", "nft", "crypto", "blockchain",
     "energy timer", "layoffs", "earnings", "financial", "acquisition",
     "funding", "vc", "exec", "hires", "conference",
+    "shut down", "shutting down", "offline permanently", "sunset", "end of service", "delisted",
 ]
+SHUTDOWN_SIGNALS = ["shut down", "shutting down", "offline permanently", "sunset", "end of service", "delisted"]
+STOP_WORDS = {"the", "a", "an", "and", "of", "for", "to", "in", "on", "with", "how", "why", "what",
+              "report", "review", "news", "update", "interview", "hot", "five", "ceo", "studio", "studios",
+              "games", "game", "mobile", "ai", "uk", "us", "eu", "app", "store", "apple", "google", "play"}
+
+
+def norm(text: str) -> str:
+    text = html.unescape(text or "").lower().replace("’", "'")
+    text = re.sub(r"[^a-z0-9' ]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def name_in_title(app_name: str, title: str) -> bool:
+    """True only if the app's base name literally appears in the headline (stops false matches)."""
+    base = norm(re.split(r"\s[:\-–—|]\s|:", app_name or "")[0])
+    if len(base) < 3 or base in STOP_WORDS:
+        return False
+    return f" {base} " in f" {norm(title)} "
 
 
 def fetch_text(url: str, timeout: int = 20) -> str:
@@ -64,6 +84,26 @@ def parse_pubdate(raw: str) -> dt.datetime | None:
         return parsed.astimezone(dt.timezone.utc)
     except Exception:
         return None
+
+
+def extract_game_queries(title: str) -> list[str]:
+    """Candidate game names: quoted names, then Title Case phrases, then text before a launch verb."""
+    out: list[str] = []
+    out += [q.strip() for q in re.findall(r"['\"‘’“”]([^'\"‘’“”]{3,45})['\"‘’“”]", title)]
+    for m in re.findall(r"((?:[A-Z][\w!'&.-]*|[0-9]+)(?:\s+(?:[A-Z][\w!'&.-]*|[0-9]+|of|the|and|x)){0,4})", title):
+        words = [w for w in m.split() if w.lower() not in STOP_WORDS]
+        if words and len(" ".join(words)) >= 4:
+            out.append(m.strip())
+    legacy = extract_game_query(title)
+    if legacy:
+        out.append(legacy)
+    seen, uniq = set(), []
+    for q in out:
+        q = re.sub(r"'s$", "", q).strip()
+        if q.lower() not in seen and q.lower() not in STOP_WORDS:
+            seen.add(q.lower())
+            uniq.append(q)
+    return uniq[:3]
 
 
 def extract_game_query(title: str) -> str:
@@ -103,8 +143,13 @@ def fetch_rss_items() -> list[dict]:
                 continue
 
             combined = f"{title} {desc}".lower()
-            pos_hits = [k for k in POSITIVE_SIGNALS if k in combined]
-            red_hits = [k for k in RED_FLAG_SIGNALS if k in combined]
+            # whole-word match: "port" must not hit "report"/"support", "ios" not "studios"
+            pos_hits = [k for k in POSITIVE_SIGNALS if re.search(rf"\b{re.escape(k)}\b", combined)]
+            red_hits = [k for k in RED_FLAG_SIGNALS if re.search(rf"\b{re.escape(k)}\b", combined)]
+            title_l = title.lower()
+            launch_in_title = any(re.search(rf"\b{re.escape(k)}\b", title_l) for k in
+                                  ("soft launch", "soft-launch", "launches", "launched", "out now", "arrives", "available now",
+                                   "coming to", "port", "pre-registration", "pre-order", "apple arcade", "release date", "releases"))
 
             corp_only = {"layoffs", "earnings", "financial", "acquisition", "funding", "vc", "exec", "hires", "conference"}
             if any(r in corp_only for r in red_hits) and not any(
@@ -120,13 +165,14 @@ def fetch_rss_items() -> list[dict]:
                 "published": pub.strftime("%Y-%m-%d") if pub else "unknown",
                 "pos_hits": pos_hits,
                 "red_hits": red_hits,
-                "candidate_query": extract_game_query(title),
+                "launch_in_title": launch_in_title,
+                "candidate_queries": extract_game_queries(title),
             })
 
     return items
 
 
-def lookup_itunes_us(query: str) -> dict | None:
+def lookup_itunes_us(query: str, title: str = "") -> dict | None:
     if not query or len(query) < 3:
         return None
     params = urllib.parse.urlencode({
@@ -144,6 +190,8 @@ def lookup_itunes_us(query: str) -> dict | None:
     for app in data.get("results", []):
         genres = [g.lower() for g in app.get("genres", [])]
         if "games" not in genres:
+            continue
+        if title and not name_in_title(app.get("trackName", ""), title):
             continue
         return {
             "track_name": app.get("trackName"),
@@ -187,8 +235,14 @@ def score_item(item: dict) -> tuple[int, str]:
     if any(k in pos for k in ("soft launch", "soft-launch", "launches", "out now", "port", "pre-order")):
         score += 20
 
+    launch = item.get("launch_in_title", False)
+    if app and app.get("price_usd", 0) > 0:
+        score += 10  # premium = no pay-to-win by default, PlayPocket fit
+    shutdown = any(k in red for k in SHUTDOWN_SIGNALS)
+    if shutdown:
+        score -= 40
     score = max(0, min(100, score))
-    bucket = "BEST_LIST_CANDIDATE" if (app and app["rating"] >= 4.3 and app["rating_count"] >= 20) else "NEWS_OR_SOFTLAUNCH"
+    bucket = "BEST_LIST_CANDIDATE" if (app and launch and not shutdown and app["rating"] >= 4.3 and app["rating_count"] >= 20) else "NEWS_OR_SOFTLAUNCH"
     return score, bucket
 
 
@@ -247,16 +301,17 @@ def main() -> None:
     os.makedirs(OUT_DIR, exist_ok=True)
     items = fetch_rss_items()
 
-    seen_queries: dict[str, dict | None] = {}
+    seen_queries: dict[tuple[str, str], dict | None] = {}
     for item in items:
-        q = item["candidate_query"]
-        if q:
-            if q not in seen_queries:
-                seen_queries[q] = lookup_itunes_us(q)
+        item["ios_store"] = None
+        for q in item["candidate_queries"]:
+            key = (q.lower(), item["title"])
+            if key not in seen_queries:
+                seen_queries[key] = lookup_itunes_us(q, item["title"])
                 time.sleep(1.0)
-            item["ios_store"] = seen_queries[q]
-        else:
-            item["ios_store"] = None
+            if seen_queries[key]:
+                item["ios_store"] = seen_queries[key]
+                break
         score, bucket = score_item(item)
         item["score"] = score
         item["bucket"] = bucket
