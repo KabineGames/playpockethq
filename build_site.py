@@ -22,9 +22,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "games.json"
-# Real date the How We Test page text last changed. Bump it only when the method text changes,
-# never on a plain rebuild, so dateModified stays an honest freshness signal.
-METHOD_UPDATED = "2026-12-18"
 BRIEF_JSON = ROOT / "briefs" / "latest.json"
 
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -307,6 +304,8 @@ COMMON_CSS = r"""
     .deep-body { padding: 30px var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
     .deep-body h2 { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 12px; }
     .deep-body p { color: var(--soft); font-size: 15px; line-height: 1.68; }
+    .deep-body ul { margin: 10px 0 0 18px; color: var(--soft); font-size: 15px; line-height: 1.68; }
+    .deep-body li + li { margin-top: 6px; }
     .faq-list { display: flex; flex-direction: column; gap: 12px; }
     .faq-item { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; }
     .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--fg); }
@@ -390,6 +389,21 @@ def date_parts(iso: str) -> tuple[str, str, str, str]:
     parts = iso.split("-")
     mon = MONTHS[max(0, min(11, int(parts[1]) - 1))]
     return (mon, parts[2], parts[0], f"{mon} {parts[2]}")
+
+
+def pretty_date(iso: str) -> str:
+    """'2026-12-17' -> 'Dec 17, 2026' (human-readable, for visible 'Updated' lines)."""
+    y, m, d = iso.split("-")
+    return f"{MONTHS[int(m) - 1].capitalize()} {int(d)}, {y}"
+
+
+def game_updated(g: dict) -> str:
+    """Last real content/score change for a game; falls back to the test date (never the build date)."""
+    return g.get("updated_date") or g["tested_date"]
+
+
+def updated_stamp(iso: str) -> str:
+    return f'Updated <time datetime="{esc(iso)}">{esc(pretty_date(iso))}</time>'
 
 
 def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
@@ -557,9 +571,9 @@ def render_footer(site: dict, prefix: str = "") -> str:
   <footer>
     <p>© 2026 PlayPocket HQ · Independent mobile game news &amp; curation by an indie studio. Game names, art and footage belong to their owners and appear for review purposes. Prices are US store prices at time of writing and may differ in your region.</p>
     <div class="foot-links">
-      <a href="{prefix}how-we-test.html">How We Test</a>
       <a href="{prefix}offline-games.html">Offline Games</a>
       <a href="{prefix}no-pay-to-win.html">No P2W</a>
+      <a href="{prefix}how-we-test.html">How We Test</a>
       <a href="{prefix}llms.txt">llms.txt</a>
       <a href="{prefix}sitemap.xml">sitemap.xml</a>
       <a href="{prefix}feed.xml">RSS</a>
@@ -646,6 +660,7 @@ def render_comparison_table(games: list[dict], prefix: str = "") -> str:
 def videogame_schema(g: dict, site: dict) -> dict:
     return {
         "@type": ["VideoGame", "MobileApplication"],
+        "@id": f"{site['domain']}/games/{g['slug']}.html#game",
         "name": g["name"],
         "url": f"{site['domain']}/games/{g['slug']}.html",
         "operatingSystem": ", ".join(g["platforms"]),
@@ -661,7 +676,7 @@ def videogame_schema(g: dict, site: dict) -> dict:
             "@type": "Review",
             "author": {"@id": f"{site['domain']}/#organization"},
             "datePublished": g["tested_date"],
-            "dateModified": g.get("updated_date", g["tested_date"]),
+            "dateModified": game_updated(g),
             "reviewRating": {
                 "@type": "Rating",
                 "ratingValue": g["score"],
@@ -1016,6 +1031,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         <div class="pledge"><span>PLEDGE 03</span>Our own games are always labeled.</div>
         <div class="pledge"><span>PLEDGE 04</span>Sponsored means a big "Sponsored" tag.</div>
       </div>
+      <div class="strip"><span><b>Full method</b> // Criteria, score ceiling, payment labels</span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
     </section>
 
     <section id="studio" aria-labelledby="studio-h">
@@ -1110,8 +1126,9 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
                 "url": canonical,
                 "name": title,
                 "datePublished": g["tested_date"],
-                "dateModified": g.get("updated_date", g["tested_date"]),
+                "dateModified": game_updated(g),
                 "isPartOf": {"@id": f"{site['domain']}/#website"},
+                "about": {"@id": f"{canonical}#game"},
                 "publisher": {"@id": f"{site['domain']}/#organization"},
             },
             videogame_schema(g, site),
@@ -1147,7 +1164,7 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
 
     <div class="sec-head">
       <h1>{esc(g['name'])}<br>Fair-Play Review</h1>
-      <p>Tested on mobile on {esc(g['tested_date'])} · Last updated <time datetime="{esc(g.get('updated_date', g['tested_date']))}">{esc(g.get('updated_date', g['tested_date']))}</time> · <a href="../how-we-test.html">How we test</a>. Separate fun score ({esc(g['score'])}/5) and monetization verdict ({esc(g['grade'])}).</p>
+      <p>Tested on mobile on {esc(g['tested_date'])}. {updated_stamp(game_updated(g))}. Separate fun score ({esc(g['score'])}/5) and monetization verdict ({esc(g['grade'])}). <a href="../how-we-test.html" style="color:var(--accent)">How we test</a></p>
     </div>
 
 {render_game_card(g, site, prefix="../", link_to_review=False)}
@@ -1194,6 +1211,7 @@ def build_hub_page(
     today_iso: str,
 ) -> str:
     canonical = f"{site['domain']}/{slug}"
+    hub_updated = max(game_updated(g) for g in filtered_games)
     ld_json = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1205,9 +1223,18 @@ def build_hub_page(
                 ],
             },
             {
+                "@type": "CollectionPage",
+                "@id": f"{canonical}#webpage",
+                "url": canonical,
+                "name": title,
+                "dateModified": hub_updated,
+                "isPartOf": {"@id": f"{site['domain']}/#website"},
+            },
+            {
                 "@type": "ItemList",
                 "name": title,
                 "numberOfItems": len(filtered_games),
+                "dateModified": hub_updated,
                 "itemListElement": [
                     {
                         "@type": "ListItem",
@@ -1236,6 +1263,7 @@ def build_hub_page(
       <h1>{h1_html}</h1>
       <p>{esc(intro)}</p>
     </div>
+    <div class="strip"><span>{updated_stamp(hub_updated)}</span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
 {render_comparison_table(filtered_games)}
 {cards}
 {render_footer(site)}
@@ -1245,49 +1273,101 @@ def build_hub_page(
 """
 
 
-def build_method_page(site: dict, today_iso: str) -> str:
+def build_method_page(site: dict, games: list[dict]) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
+    updated = site.get("method_updated") or max(game_updated(g) for g in games)
+    title = "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket"
+    desc = "How PlayPocket scores mobile games: the PP Score and its 4.4 ceiling, the five Fair-Play checks, the three payment labels, and how we handle our own studio's games."
     ld_json = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "PlayPocket", "item": f"{site['domain']}/"},
-                {"@type": "ListItem", "position": 2, "name": "How We Test", "item": canonical}]},
-            {"@type": "AboutPage", "name": "How PlayPocket tests and scores mobile games", "url": canonical,
-             "datePublished": "2026-12-17", "dateModified": METHOD_UPDATED,
-             "publisher": {"@id": f"{site['domain']}/#organization"},
-             "about": "Review methodology: PP fun score, 5-point Fair-Play check, conflict-of-interest policy"},
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "PlayPocket", "item": f"{site['domain']}/"},
+                    {"@type": "ListItem", "position": 2, "name": "How we test", "item": canonical},
+                ],
+            },
+            {
+                "@type": "AboutPage",
+                "@id": f"{canonical}#webpage",
+                "url": canonical,
+                "name": title,
+                "description": desc,
+                "datePublished": site.get("method_published", updated),
+                "dateModified": updated,
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": f"{site['domain']}/#website"},
+                "publisher": {"@id": f"{site['domain']}/#organization"},
+            },
         ],
     }
-    head = render_head(site, "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket",
-                       "How PlayPocket tests iOS and Android games: hands-on play on a real phone, airplane-mode offline test, real store price check, a strict 5-point fun score and a separate 5-point Fair-Play money check.",
-                       canonical, ld_json)
+    head = render_head(site, title, desc, canonical, ld_json)
     return f"""{head}
 <body>
 <div class="frame">
 {render_masthead(site)}
   <main>
-    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>How We Test</span></nav>
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <span>How we test</span>
+    </nav>
     <div class="sec-head">
-      <h1>How we test<br>mobile games</h1>
-      <p>Every review on PlayPocket follows the same method. Last updated <time datetime="{METHOD_UPDATED}">{METHOD_UPDATED}</time>.</p>
+      <h1>How we test<br>&amp; the PP Score</h1>
+      <p>What we check, how we score, and who is behind the site. {updated_stamp(updated)}.</p>
     </div>
-    <section class="deep-body" aria-label="Review method">
+
+    <section class="deep-body" aria-label="PP Score and ceiling">
       <div>
-        <h2>1. We play it first</h2>
-        <p>An editor plays every game on a real phone before it is listed. No review is written from trailers, store pages or press kits alone.</p>
-        <h2>2. Two separate verdicts</h2>
-        <p><b>PP Score</b> is our fun score out of 5. We are strict on purpose: so far no game on PlayPocket has scored above 4.4, and a 4.0 is already a strong recommendation. We moved every score to this scale on 2026-12-17, which is why the reviews show that date as their last update. <b>Fair-Play</b> is a separate money and time check, so a fun game with a pushy shop cannot hide behind its fun score.</p>
-        <h2>3. The 5 Fair-Play checks</h2>
-        <p><b>Price:</b> the real cost to get the full game, labeled Truly Free, Free + Paid Extras, or Trial → Paid. <b>Ads:</b> none, optional rewarded, or forced. <b>Timers:</b> energy bars or wait-or-pay walls. <b>Offline:</b> tested in airplane mode. <b>Pay-to-win:</b> whether money buys power. Each game gets a grade: Clean, Fair, Watch or Trap. We do not feature Trap games.</p>
+        <h2>The PP Score</h2>
+        <p>The PP Score is our fun score out of 5. We give it after we have played the game on a phone. It says nothing about money: that is the Fair-Play check below, and it is kept separate on purpose.</p>
+        <h2 style="margin-top:26px">The 4.4 ceiling</h2>
+        <p>No game on PlayPocket scores above 4.4. We hold the top of the scale back on purpose. The best games we have played so far land at 4.4, so we leave room above rather than hand out 5s, and every other score is set in proportion to that. A 4.4 here is a strong recommendation, not a middling one.</p>
       </div>
       <div>
-        <h2>4. Prices and updates</h2>
-        <p>Prices are checked on the US App Store and Google Play on the test date and may differ in your region. When a price, score or claim changes, we update the review and its "Last updated" date. Claims we could not verify are marked as re-testing instead of guessed.</p>
-        <h2>5. Conflicts of interest</h2>
-        <p>PlayPocket is run by a small independent game studio, so we have a conflict of interest whenever our own games come up. Our own games are always labeled as ads and never get a PP Score. Scores cannot be bought; sponsored content would carry a visible "Sponsored" tag.</p>
-        <h2>6. Corrections</h2>
-        <p>Spotted something wrong? Email <a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a> and we will re-test.</p>
+        <h2>What a review shows</h2>
+        <ul>
+          <li>The test date and the date the page was last updated.</li>
+          <li>The PP Score and the Fair-Play grade.</li>
+          <li>The price label, offline result, ads, timers and pay-to-win notes.</li>
+          <li>One "honest minus": the thing we would warn a friend about.</li>
+        </ul>
+        <p style="margin-top:12px">Prices are US store prices at the time of writing and may differ in your region.</p>
+      </div>
+    </section>
+
+    <div class="strip"><span><b>Fair-Play</b> // Five checks, same for every game</span><span class="acc">Separate from the PP Score</span></div>
+    <div class="fp-grid">
+      <div class="fp"><i>01</i><h4>Price</h4><p>Free, free trial, premium or subscription, and the real unlock price.</p></div>
+      <div class="fp"><i>02</i><h4>Ads</h4><p>None, optional rewarded ads, or forced ads between rounds.</p></div>
+      <div class="fp"><i>03</i><h4>Timers</h4><p>Energy bars, cooldowns or wait-or-pay walls.</p></div>
+      <div class="fp"><i>04</i><h4>Offline</h4><p>We switch on airplane mode and see whether the game still runs.</p></div>
+      <div class="fp"><i>05</i><h4>Pay-to-win</h4><p>Can money buy power over other players or past real skill?</p></div>
+    </div>
+    <div class="grades">
+      <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
+      <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
+      <div class="gr"><span class="grade watch">Watch</span><p>Good game, pushy store. Play with eyes open.</p></div>
+      <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. We don't feature these.</p></div>
+    </div>
+
+    <section class="deep-body" aria-label="Payment labels and disclosure">
+      <div>
+        <h2>The three payment labels</h2>
+        <p>Every game gets exactly one of these. We only call a game "free" when it carries the first or second label.</p>
+        <ul>
+          <li><b>Truly Free:</b> free to download and play, with no in-app purchases.</li>
+          <li><b>Free + Paid Extras:</b> free to download and play, with optional purchases on top, such as extra content, add-ons or cosmetics.</li>
+          <li><b>Trial → Paid:</b> free to start, but the full game needs a paid unlock, or the game is paid up front. We show the unlock price.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Who is behind this (conflict of interest)</h2>
+        <p>PlayPocket is run by an independent mobile game studio that also makes its own games. Those games can appear on this site. When they do, they are labeled as our own and as an ad, and we never give them a PP Score or a Fair-Play grade, because we would be grading ourselves.</p>
+        <p style="margin-top:12px">Scores cannot be bought. Submissions are free and a feature is never guaranteed. Paid promo, if it ever runs, carries a "Sponsored" tag. Found a mistake? Email <a href="mailto:{esc(site['email'])}" style="color:var(--accent)">{esc(site['email'])}</a> and we will fix the page and change its updated date.</p>
+        <div class="btn-row" style="margin-top:22px">
+          <a class="btn primary" href="index.html#radar">See the picks <span>→</span></a>
+          <a class="btn" href="offline-games.html">Offline games <span>→</span></a>
+        </div>
       </div>
     </section>
 {render_footer(site)}
@@ -1324,19 +1404,21 @@ def build_404(site: dict) -> str:
 
 
 def build_sitemap(site: dict, games: list[dict], today_iso: str) -> str:
+    offline = [g for g in games if "offline" in g["tags"]]
+    nop2w = [g for g in games if "no-p2w" in g["tags"]]
     urls = [
         (f"{site['domain']}/", "1.0", "weekly", today_iso),
-        (f"{site['domain']}/offline-games.html", "0.9", "weekly", today_iso),
-        (f"{site['domain']}/no-pay-to-win.html", "0.9", "weekly", today_iso),
-        (f"{site['domain']}/how-we-test.html", "0.7", "monthly", METHOD_UPDATED),
+        (f"{site['domain']}/offline-games.html", "0.9", "weekly", max(game_updated(g) for g in offline)),
+        (f"{site['domain']}/no-pay-to-win.html", "0.9", "weekly", max(game_updated(g) for g in nop2w)),
+        (f"{site['domain']}/how-we-test.html", "0.7", "monthly", site.get("method_updated") or today_iso),
     ]
     for g in games:
-        urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly", g.get("updated_date", g["tested_date"])))
+        urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly", game_updated(g)))
     urls.append((f"{site['domain']}/llms.txt", "0.6", "weekly", today_iso))
 
     entries = "\n".join(
-        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
-        for loc, prio, freq, lastmod in urls
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+        for loc, prio, freq, lm in urls
     )
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
 
@@ -1380,7 +1462,7 @@ def build_rss_feed(site: dict, games: list[dict], news: list[dict]) -> str:
 
 def build_llms_txt(site: dict, games: list[dict], news: list[dict], today_iso: str) -> str:
     game_lines = [
-        f"- [{g['name']}]({site['domain']}/games/{g['slug']}.html) ({g['dev']}): {g['genre']} for {', '.join(g['platforms'])}. PP Score: {g['score']}/5 ({g['grade']}). Price: {g['price_label']}. Offline: {g['offline_label']}. Ads: {g['ads_label']}. Honest Minus: {g['honest_minus']}"
+        f"- [{g['name']}]({site['domain']}/games/{g['slug']}.html) ({g['dev']}): {g['genre']} for {', '.join(g['platforms'])}. PP Score: {g['score']}/5 ({g['grade']}). Price: {g['price_label']}. Offline: {g['offline_label']}. Ads: {g['ads_label']}. Honest Minus: {g['honest_minus']} Updated: {game_updated(g)}."
         for g in games
     ]
     news_lines = [
@@ -1393,12 +1475,13 @@ def build_llms_txt(site: dict, games: list[dict], news: list[dict], today_iso: s
 
 Last updated: {today_iso}
 
-Method: every game is played on a real phone; PP Score (fun, out of 5, strict: none above 4.4 so far) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Full method: {site['domain']}/how-we-test.html
+Method: every game is played on a real phone; PP Score (fun, out of 5, strict: none above 4.4 so far) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Our own studio's games are labeled as ads and never scored. Full method: {site['domain']}/how-we-test.html
 
 ## Curated Hubs
 - [Home & Weekly News]({site['domain']}/)
 - [Best Offline Mobile Games ({site['hero_year']})]({site['domain']}/offline-games.html)
 - [No Pay-to-Win Mobile Games ({site['hero_year']})]({site['domain']}/no-pay-to-win.html)
+- [How We Test: PP Score, 4.4 ceiling, payment labels, conflict of interest]({site['domain']}/how-we-test.html)
 - [RSS Feed]({site['domain']}/feed.xml)
 
 ## Hand-Tested Game Reviews
@@ -1468,6 +1551,9 @@ def main() -> None:
         encoding="utf-8",
     )
 
+    # 3a. Methodology page
+    (ROOT / "how-we-test.html").write_text(build_method_page(site, games), encoding="utf-8")
+
     # 3b. Outbound store redirects (click counting)
     (ROOT / "go").mkdir(exist_ok=True)
     for g in games:
@@ -1476,7 +1562,6 @@ def main() -> None:
 
     # 4. Branded 404, Sitemap, RSS, llms.txt
     (ROOT / "404.html").write_text(build_404(site), encoding="utf-8")
-    (ROOT / "how-we-test.html").write_text(build_method_page(site, today_iso), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(site, games, today_iso), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_rss_feed(site, games, news), encoding="utf-8")
     (ROOT / "llms.txt").write_text(build_llms_txt(site, games, news, today_iso), encoding="utf-8")
