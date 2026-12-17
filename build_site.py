@@ -419,8 +419,11 @@ def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
                         cat, label, cls = "arcade", "Apple Arcade", ""
                     elif any(k in hits for k in ("soft launch", "soft-launch", "pre-order", "pre-registration", "coming to")):
                         cat, label, cls = "soon", "Coming soon", "y"
-                    else:
+                    elif it.get("launch_in_title") and it.get("ios_store"):
                         cat, label, cls = "launch", "Out now", "g"
+                    else:
+                        # business/industry story: no game launch in the headline or no store match
+                        cat, label, cls = "news", "Industry news", ""
                     ios = it.get("ios_store")
                     badge = (
                         f"iOS: {ios['formatted_price']} · {ios['rating']}★"

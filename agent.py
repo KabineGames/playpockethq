@@ -74,6 +74,18 @@ def clean_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def trim_summary(text: str, limit: int = 260) -> str:
+    """Cut an RSS description without leaving a broken word: last full sentence, else last word + ellipsis."""
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    ends = [m.end() for m in re.finditer(r"[.!?][\"'”’)]?(?=\s)", head)]
+    if ends and ends[-1] >= 80:
+        return head[:ends[-1]].strip()
+    return head.rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
+
+
 def parse_pubdate(raw: str) -> dt.datetime | None:
     if not raw:
         return None
@@ -161,7 +173,7 @@ def fetch_rss_items() -> list[dict]:
                 "source": source_name,
                 "title": title,
                 "link": link,
-                "summary": desc[:260],
+                "summary": trim_summary(desc),
                 "published": pub.strftime("%Y-%m-%d") if pub else "unknown",
                 "pos_hits": pos_hits,
                 "red_hits": red_hits,

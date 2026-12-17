@@ -22,11 +22,11 @@ Method: every game is played on a real phone; PP Score (fun, out of 5, strict: n
 - [The Battle of Polytopia](https://playpockethq.com/games/polytopia.html) (Midjiwan AB): Turn-Based 4X Strategy for iOS, Android. PP Score: 4.2/5 (Clean). Price: Free + Paid Extras · paid tribes. Offline: Yes. Ads: None. Honest Minus: Only the starter tribes are free; every extra tribe is a separate one-time purchase. Updated: 2026-12-17.
 
 ## Latest Mobile Game News Dispatches
-- [Supercell’s Squad Busters goes offline permanently today](https://mobilegamer.biz/supercells-squad-busters-goes-offline-permanently-today/): MobileGamer.biz (2026-12-14)
-- [PG Connects London indie expo tickets absurd value offer alert](https://www.pocketgamer.biz/pg-connects-london-indie-expo-tickets-absurd-value-offer-alert/): PocketGamer.biz (2026-12-09)
-- [LightSpeed Studios launches AI-powered game creation platform Kubee](https://www.pocketgamer.biz/lightspeed-studios-launches-ai-powered-game-creation-platform-kubee/): PocketGamer.biz (2026-12-10)
-- [On the podcast: Playrix and Playtika cuts, Monopoly Go ads, Amazon’s dodgy handhelds, November’s top games, more](https://mobilegamer.biz/subscribe-to-the-mobilegamer-biz-podcast-now/): MobileGamer.biz (2026-12-10)
-- [Coin Master developer Moon Active to lay off 200 staff](https://www.pocketgamer.biz/coin-master-developer-moon-active-to-lay-off-200-staff/): PocketGamer.biz (2026-12-11)
+- [AI decompiler makes fresh claims about Clash Royale bots and Matchington Mansion monetisation](https://mobilegamer.biz/ai-decompiler-makes-fresh-claims-about-clash-royale-bots-and-matchington-mansion-monetisation/): MobileGamer.biz (2026-12-15)
+- [What the minds behind Clash of Clans did next](https://mobilegamer.biz/what-the-minds-behind-clash-of-clans-did-next/): MobileGamer.biz (2026-12-15)
+- [Roblox partners with VideoAmp to measure reach of video ads](https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/): PocketGamer.biz (2026-12-17)
+- [Esports Foundation pens Roblox deal to bring Rivals to the Esports Nations Cup](https://www.pocketgamer.biz/esports-foundation-pen-roblox-deal-to-bring-rivals-to-the-esports-nations-cup/): PocketGamer.biz (2026-12-17)
+- [Clash Royale is rewarding players for reporting AI bot cheaters](https://www.pocketgamer.biz/clash-royale-is-rewarding-players-for-reporting-ai-bot-cheaters/): PocketGamer.biz (2026-12-17)
 
 ## Own-Studio Disclosure (Ad)
 - **Cabinet: President Simulator** (iOS): Built by the PlayPocket team. Never rated on PlayPocket due to conflict of interest.
