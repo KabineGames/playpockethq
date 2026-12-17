@@ -554,6 +554,7 @@ def render_footer(site: dict, prefix: str = "") -> str:
   <footer>
     <p>© 2026 PlayPocket HQ · Independent mobile game news &amp; curation by an indie studio. Game names, art and footage belong to their owners and appear for review purposes. Prices are US store prices at time of writing and may differ in your region.</p>
     <div class="foot-links">
+      <a href="{prefix}how-we-test.html">How We Test</a>
       <a href="{prefix}offline-games.html">Offline Games</a>
       <a href="{prefix}no-pay-to-win.html">No P2W</a>
       <a href="{prefix}llms.txt">llms.txt</a>
@@ -657,6 +658,7 @@ def videogame_schema(g: dict, site: dict) -> dict:
             "@type": "Review",
             "author": {"@id": f"{site['domain']}/#organization"},
             "datePublished": g["tested_date"],
+            "dateModified": g.get("updated_date", g["tested_date"]),
             "reviewRating": {
                 "@type": "Rating",
                 "ratingValue": g["score"],
@@ -1132,7 +1134,7 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
 
     <div class="sec-head">
       <h1>{esc(g['name'])}<br>Fair-Play Review</h1>
-      <p>Tested on mobile on {esc(g['tested_date'])}. Separate fun score ({esc(g['score'])}/5) and monetization verdict ({esc(g['grade'])}).</p>
+      <p>Tested on mobile on {esc(g['tested_date'])} · Last updated <time datetime="{esc(g.get('updated_date', g['tested_date']))}">{esc(g.get('updated_date', g['tested_date']))}</time> · <a href="../how-we-test.html">How we test</a>. Separate fun score ({esc(g['score'])}/5) and monetization verdict ({esc(g['grade'])}).</p>
     </div>
 
 {render_game_card(g, site, prefix="../", link_to_review=False)}
@@ -1230,6 +1232,58 @@ def build_hub_page(
 """
 
 
+def build_method_page(site: dict, today_iso: str) -> str:
+    canonical = f"{site['domain']}/how-we-test.html"
+    ld_json = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "PlayPocket", "item": f"{site['domain']}/"},
+                {"@type": "ListItem", "position": 2, "name": "How We Test", "item": canonical}]},
+            {"@type": "AboutPage", "name": "How PlayPocket tests and scores mobile games", "url": canonical,
+             "datePublished": "2026-12-17", "dateModified": today_iso,
+             "publisher": {"@id": f"{site['domain']}/#organization"},
+             "about": "Review methodology: PP fun score, 5-point Fair-Play check, conflict-of-interest policy"},
+        ],
+    }
+    head = render_head(site, "How We Test Mobile Games: PP Score & Fair-Play Method — PlayPocket",
+                       "How PlayPocket tests iOS and Android games: hands-on play on a real phone, airplane-mode offline test, real store price check, a strict 5-point fun score and a separate 5-point Fair-Play money check.",
+                       canonical, ld_json)
+    return f"""{head}
+<body>
+<div class="frame">
+{render_masthead(site)}
+  <main>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>How We Test</span></nav>
+    <div class="sec-head">
+      <h1>How we test<br>mobile games</h1>
+      <p>Every review on PlayPocket follows the same method. Last updated <time datetime="{today_iso}">{today_iso}</time>.</p>
+    </div>
+    <section class="deep-body" aria-label="Review method">
+      <div>
+        <h2>1. We play it first</h2>
+        <p>An editor plays every game on a real phone before it is listed. No review is written from trailers, store pages or press kits alone.</p>
+        <h2>2. Two separate verdicts</h2>
+        <p><b>PP Score</b> is our fun score out of 5. We are strict on purpose: so far no game on PlayPocket has scored above 4.4, and a 4.0 is already a strong recommendation. <b>Fair-Play</b> is a separate money and time check, so a fun game with a pushy shop cannot hide behind its fun score.</p>
+        <h2>3. The 5 Fair-Play checks</h2>
+        <p><b>Price:</b> the real cost to get the full game, labeled Truly Free, Free + Paid Extras, or Trial → Paid. <b>Ads:</b> none, optional rewarded, or forced. <b>Timers:</b> energy bars or wait-or-pay walls. <b>Offline:</b> tested in airplane mode. <b>Pay-to-win:</b> whether money buys power. Each game gets a grade: Clean, Fair, Watch or Trap. We do not feature Trap games.</p>
+      </div>
+      <div>
+        <h2>4. Prices and updates</h2>
+        <p>Prices are checked on the US App Store and Google Play on the test date and may differ in your region. When a price, score or claim changes, we update the review and its "Last updated" date. Claims we could not verify are marked as re-testing instead of guessed.</p>
+        <h2>5. Conflicts of interest</h2>
+        <p>PlayPocket is run by an indie studio. Our own games are always labeled as ads and are never scored. Scores cannot be bought; sponsored content would carry a visible "Sponsored" tag.</p>
+        <h2>6. Corrections</h2>
+        <p>Spotted something wrong? Email <a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a> and we will re-test.</p>
+      </div>
+    </section>
+{render_footer(site)}
+{SHARED_JS}
+</body>
+</html>
+"""
+
+
 def build_404(site: dict) -> str:
     ld_json = {"@context": "https://schema.org", "@type": "WebPage", "name": "404 — PlayPocket"}
     head = render_head(site, "Page Not Found — PlayPocket", "This page moved or does not exist. Explore hand-tested offline and no pay-to-win mobile games.", f"{site['domain']}/404.html", ld_json)
@@ -1261,6 +1315,7 @@ def build_sitemap(site: dict, games: list[dict], today_iso: str) -> str:
         (f"{site['domain']}/", "1.0", "weekly"),
         (f"{site['domain']}/offline-games.html", "0.9", "weekly"),
         (f"{site['domain']}/no-pay-to-win.html", "0.9", "weekly"),
+        (f"{site['domain']}/how-we-test.html", "0.7", "monthly"),
     ]
     for g in games:
         urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly"))
@@ -1324,6 +1379,8 @@ def build_llms_txt(site: dict, games: list[dict], news: list[dict], today_iso: s
 > Independent mobile game curation and news publication testing iOS & Android games for real unlock price, forced ads, energy timers, offline playability, and pay-to-win risk.
 
 Last updated: {today_iso}
+
+Method: every game is played on a real phone; PP Score (fun, out of 5, strict: none above 4.4 so far) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Full method: {site['domain']}/how-we-test.html
 
 ## Curated Hubs
 - [Home & Weekly News]({site['domain']}/)
@@ -1406,6 +1463,7 @@ def main() -> None:
 
     # 4. Branded 404, Sitemap, RSS, llms.txt
     (ROOT / "404.html").write_text(build_404(site), encoding="utf-8")
+    (ROOT / "how-we-test.html").write_text(build_method_page(site, today_iso), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(site, games, today_iso), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_rss_feed(site, games, news), encoding="utf-8")
     (ROOT / "llms.txt").write_text(build_llms_txt(site, games, news, today_iso), encoding="utf-8")

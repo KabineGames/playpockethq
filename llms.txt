@@ -4,6 +4,8 @@
 
 Last updated: 2026-12-17
 
+Method: every game is played on a real phone; PP Score (fun, out of 5, strict: none above 4.4 so far) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Full method: https://playpockethq.com/how-we-test.html
+
 ## Curated Hubs
 - [Home & Weekly News](https://playpockethq.com/)
 - [Best Offline Mobile Games (2026)](https://playpockethq.com/offline-games.html)
@@ -16,7 +18,7 @@ Last updated: 2026-12-17
 - [Grand Mountain Adventure 2](https://playpockethq.com/games/grand-mountain-adventure-2.html) (Toppluva · three snowboarding brothers from Sweden): Open-World Skiing & Snowboarding for iOS, Android. PP Score: 4.1/5 (Clean). Price: Trial → Paid · $7.99 unlock. Offline: Yes. Ads: None. Honest Minus: Only the first mountain is free. Every other peak sits behind one $7.99 unlock.
 - [DATA WING](https://playpockethq.com/games/data-wing.html) (Dan Vogt): Neon Arcade Racer for iOS, Android. PP Score: 4.4/5 (Clean). Price: Truly Free · no IAP. Offline: Yes. Ads: None. Honest Minus: Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.
 - [Vampire Survivors](https://playpockethq.com/games/vampire-survivors.html) (poncle): Bullet-Heaven Roguelite for iOS, Android. PP Score: 4.4/5 (Clean). Price: Free + Paid Extras · optional DLC. Offline: Yes. Ads: Optional only (never forced). Honest Minus: The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.
-- [The Battle of Polytopia](https://playpockethq.com/games/polytopia.html) (Midjiwan AB): Turn-Based 4X Strategy for iOS, Android. PP Score: 4.2/5 (Clean). Price: Free + Paid Extras · paid tribes. Offline: Yes. Ads: None. Honest Minus: Only 4 tribes are included for free; additional tribes and online multiplayer require a purchase.
+- [The Battle of Polytopia](https://playpockethq.com/games/polytopia.html) (Midjiwan AB): Turn-Based 4X Strategy for iOS, Android. PP Score: 4.2/5 (Clean). Price: Free + Paid Extras · paid tribes. Offline: Yes. Ads: None. Honest Minus: Only the starter tribes are free; every extra tribe is a separate one-time purchase.
 
 ## Latest Mobile Game News Dispatches
 - [Supercell’s Squad Busters goes offline permanently today](https://mobilegamer.biz/supercells-squad-busters-goes-offline-permanently-today/): MobileGamer.biz (2026-12-14)

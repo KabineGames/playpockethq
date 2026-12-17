@@ -74,7 +74,8 @@
           "q": "Is the mobile version of BALL x PIT cut down compared to PC?",
           "a": "No. It delivers the full brick-breaker roguelite loop, ball-fusion combo system, and between-run base building."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     },
     {
       "slug": "dicero",
@@ -135,7 +136,8 @@
           "q": "Does Dicero! have a story campaign?",
           "a": "No. It is built strictly around fast, repeatable arcade runs focused on dice-hand combos and skill synergies."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     },
     {
       "slug": "grand-mountain-adventure-2",
@@ -196,7 +198,8 @@
           "q": "Are there forced ads or energy timers in Grand Mountain Adventure 2?",
           "a": "No. It scores 5/5 (Clean) on the PlayPocket Fair-Play Index with zero forced ads and zero waiting timers."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     },
     {
       "slug": "data-wing",
@@ -254,7 +257,8 @@
           "q": "Can you play DATA WING offline?",
           "a": "Yes. It runs 100% offline in airplane mode without requiring an internet connection."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     },
     {
       "slug": "vampire-survivors",
@@ -312,7 +316,8 @@
           "q": "Does Vampire Survivors work offline on iOS and Android?",
           "a": "Yes. The full base game plays offline in airplane mode."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     },
     {
       "slug": "polytopia",
@@ -333,8 +338,8 @@
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · 0 Ads",
       "alt": "The Battle of Polytopia offline turn-based strategy isometric map on mobile",
-      "summary": "A small Civilization-style strategy game that fits a phone. Four tribes are free, a match takes about 20 minutes, and single player works offline.",
-      "deep_review": "You start with one city and grow it by exploring, researching and taking over your neighbors. A match is short enough for a layover. Single player runs offline with no ads and no wait timers. Extra tribes and online play are one-time purchases.",
+      "summary": "A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.",
+      "deep_review": "You start with one city and grow it by exploring, researching and taking over your neighbors. A match is short enough for a layover. Single player runs offline with no ads and no wait timers. Extra tribes are one-time purchases.",
       "score": "4.2",
       "grade": "Clean",
       "grade_class": "clean",
@@ -357,7 +362,7 @@
         "free",
         "strategy"
       ],
-      "honest_minus": "Only 4 tribes are included for free; additional tribes and online multiplayer require a purchase.",
+      "honest_minus": "Only the starter tribes are free; every extra tribe is a separate one-time purchase.",
       "ios_url": "https://apps.apple.com/app/id1006393168",
       "android_url": "https://play.google.com/store/apps/details?id=air.com.midjiwan.polytopia",
       "tested_date": "2026-12-15",
@@ -368,9 +373,10 @@
         },
         {
           "q": "What is free in Polytopia and what costs money?",
-          "a": "Four starter tribes and full offline single-player are free forever. Extra tribes and online multiplayer unlock via one-time purchases."
+          "a": "The starter tribes and offline single-player are free. Extra tribes unlock via one-time purchases; there is no subscription and no energy system."
         }
-      ]
+      ],
+      "updated_date": "2026-12-17"
     }
   ],
   "fallback_news": [
