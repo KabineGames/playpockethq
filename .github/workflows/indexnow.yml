@@ -8,21 +8,20 @@ on:
 
 jobs:
   ping:
+    # Put [no-indexnow] in a commit message when the ping is run by hand for that push.
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[no-indexnow]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Submit sitemap URLs to IndexNow (Bing, Yandex, others)
+        with:
+          fetch-depth: 0
+      - name: Send changed sitemap pages to IndexNow (Bing, Yandex, others)
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
           sleep 60  # let GitHub Pages deploy first
-          python3 - <<'PY'
-          import json, re, urllib.request
-          key = "1669d2fe53e683b867aeec175c602f73"
-          urls = re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read())
-          body = json.dumps({"host": "playpockethq.com", "key": key,
-                             "keyLocation": f"https://playpockethq.com/{key}.txt",
-                             "urlList": urls}).encode()
-          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
-                                       headers={"Content-Type": "application/json; charset=utf-8"})
-          with urllib.request.urlopen(req, timeout=30) as r:
-              print("IndexNow status:", r.status, "urls:", len(urls))
-          PY
+          if [ "${{ github.event_name }}" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$'; then
+            python3 indexnow_ping.py --since "$BEFORE"
+          else
+            python3 indexnow_ping.py --all
+          fi

@@ -22,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "games.json"
+# Real date the How We Test page text last changed. Bump it only when the method text changes,
+# never on a plain rebuild, so dateModified stays an honest freshness signal.
+METHOD_UPDATED = "2026-12-18"
 BRIEF_JSON = ROOT / "briefs" / "latest.json"
 
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
@@ -1101,6 +1104,16 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
                     {"@type": "ListItem", "position": 3, "name": g["name"], "item": canonical},
                 ],
             },
+            {
+                "@type": "WebPage",
+                "@id": f"{canonical}#webpage",
+                "url": canonical,
+                "name": title,
+                "datePublished": g["tested_date"],
+                "dateModified": g.get("updated_date", g["tested_date"]),
+                "isPartOf": {"@id": f"{site['domain']}/#website"},
+                "publisher": {"@id": f"{site['domain']}/#organization"},
+            },
             videogame_schema(g, site),
             {
                 "@type": "FAQPage",
@@ -1241,12 +1254,12 @@ def build_method_page(site: dict, today_iso: str) -> str:
                 {"@type": "ListItem", "position": 1, "name": "PlayPocket", "item": f"{site['domain']}/"},
                 {"@type": "ListItem", "position": 2, "name": "How We Test", "item": canonical}]},
             {"@type": "AboutPage", "name": "How PlayPocket tests and scores mobile games", "url": canonical,
-             "datePublished": "2026-12-17", "dateModified": today_iso,
+             "datePublished": "2026-12-17", "dateModified": METHOD_UPDATED,
              "publisher": {"@id": f"{site['domain']}/#organization"},
              "about": "Review methodology: PP fun score, 5-point Fair-Play check, conflict-of-interest policy"},
         ],
     }
-    head = render_head(site, "How We Test Mobile Games: PP Score & Fair-Play Method — PlayPocket",
+    head = render_head(site, "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket",
                        "How PlayPocket tests iOS and Android games: hands-on play on a real phone, airplane-mode offline test, real store price check, a strict 5-point fun score and a separate 5-point Fair-Play money check.",
                        canonical, ld_json)
     return f"""{head}
@@ -1257,14 +1270,14 @@ def build_method_page(site: dict, today_iso: str) -> str:
     <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>How We Test</span></nav>
     <div class="sec-head">
       <h1>How we test<br>mobile games</h1>
-      <p>Every review on PlayPocket follows the same method. Last updated <time datetime="{today_iso}">{today_iso}</time>.</p>
+      <p>Every review on PlayPocket follows the same method. Last updated <time datetime="{METHOD_UPDATED}">{METHOD_UPDATED}</time>.</p>
     </div>
     <section class="deep-body" aria-label="Review method">
       <div>
         <h2>1. We play it first</h2>
         <p>An editor plays every game on a real phone before it is listed. No review is written from trailers, store pages or press kits alone.</p>
         <h2>2. Two separate verdicts</h2>
-        <p><b>PP Score</b> is our fun score out of 5. We are strict on purpose: so far no game on PlayPocket has scored above 4.4, and a 4.0 is already a strong recommendation. <b>Fair-Play</b> is a separate money and time check, so a fun game with a pushy shop cannot hide behind its fun score.</p>
+        <p><b>PP Score</b> is our fun score out of 5. We are strict on purpose: so far no game on PlayPocket has scored above 4.4, and a 4.0 is already a strong recommendation. We moved every score to this scale on 2026-12-17, which is why the reviews show that date as their last update. <b>Fair-Play</b> is a separate money and time check, so a fun game with a pushy shop cannot hide behind its fun score.</p>
         <h2>3. The 5 Fair-Play checks</h2>
         <p><b>Price:</b> the real cost to get the full game, labeled Truly Free, Free + Paid Extras, or Trial → Paid. <b>Ads:</b> none, optional rewarded, or forced. <b>Timers:</b> energy bars or wait-or-pay walls. <b>Offline:</b> tested in airplane mode. <b>Pay-to-win:</b> whether money buys power. Each game gets a grade: Clean, Fair, Watch or Trap. We do not feature Trap games.</p>
       </div>
@@ -1272,7 +1285,7 @@ def build_method_page(site: dict, today_iso: str) -> str:
         <h2>4. Prices and updates</h2>
         <p>Prices are checked on the US App Store and Google Play on the test date and may differ in your region. When a price, score or claim changes, we update the review and its "Last updated" date. Claims we could not verify are marked as re-testing instead of guessed.</p>
         <h2>5. Conflicts of interest</h2>
-        <p>PlayPocket is run by an indie studio. Our own games are always labeled as ads and are never scored. Scores cannot be bought; sponsored content would carry a visible "Sponsored" tag.</p>
+        <p>PlayPocket is run by a small independent game studio, so we have a conflict of interest whenever our own games come up. Our own games are always labeled as ads and never get a PP Score. Scores cannot be bought; sponsored content would carry a visible "Sponsored" tag.</p>
         <h2>6. Corrections</h2>
         <p>Spotted something wrong? Email <a href="mailto:{esc(site['email'])}">{esc(site['email'])}</a> and we will re-test.</p>
       </div>
@@ -1312,18 +1325,18 @@ def build_404(site: dict) -> str:
 
 def build_sitemap(site: dict, games: list[dict], today_iso: str) -> str:
     urls = [
-        (f"{site['domain']}/", "1.0", "weekly"),
-        (f"{site['domain']}/offline-games.html", "0.9", "weekly"),
-        (f"{site['domain']}/no-pay-to-win.html", "0.9", "weekly"),
-        (f"{site['domain']}/how-we-test.html", "0.7", "monthly"),
+        (f"{site['domain']}/", "1.0", "weekly", today_iso),
+        (f"{site['domain']}/offline-games.html", "0.9", "weekly", today_iso),
+        (f"{site['domain']}/no-pay-to-win.html", "0.9", "weekly", today_iso),
+        (f"{site['domain']}/how-we-test.html", "0.7", "monthly", METHOD_UPDATED),
     ]
     for g in games:
-        urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly"))
-    urls.append((f"{site['domain']}/llms.txt", "0.6", "weekly"))
+        urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly", g.get("updated_date", g["tested_date"])))
+    urls.append((f"{site['domain']}/llms.txt", "0.6", "weekly", today_iso))
 
     entries = "\n".join(
-        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today_iso}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
-        for loc, prio, freq in urls
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>"
+        for loc, prio, freq, lastmod in urls
     )
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{entries}\n</urlset>\n'
 
