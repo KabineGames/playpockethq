@@ -856,7 +856,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     )
 
     ticker_links = [f'<a href="#news">{esc(n["title"])}</a>' for n in news[:4]]
-    ticker_links.append(f'<a href="#radar">Radar {esc(site["issue_vol"])} — {len(games)} offline &amp; fair-play games you missed</a>')
+    ticker_links.append(f'<a href="#radar">Radar {esc(site["issue_vol"])} — {len(games)} mobile games we played, scored honestly</a>')
 
     cover_cards = []
     for g in games[:3]:
@@ -1276,6 +1276,32 @@ def build_hub_page(
 """
 
 
+def above_ceiling(games: list[dict]) -> list[dict]:
+    return [g for g in games if float(g["score"]) > 4.4]
+
+
+def ceiling_text(games: list[dict]) -> str:
+    over = above_ceiling(games)
+    if not over:
+        return (
+            "No game on PlayPocket scores above 4.4. We hold the top of the scale back on purpose. "
+            "The best games we have played so far land at 4.4, so we leave room above rather than hand out 5s, "
+            "and every other score is set in proportion to that. A 4.4 here is a strong recommendation, not a middling one."
+        )
+    names = ", ".join(
+        f'<a href="games/{esc(g["slug"])}.html" style="color:var(--accent)">{esc(g["name"])}</a> at {esc(g["score"])}'
+        for g in over
+    )
+    times = "once" if len(over) == 1 else f"{len(over)} times"
+    return (
+        "We hold the top of the scale back on purpose. The best games we play land at 4.4, "
+        "and every other score is set in proportion to that. Rarely, a game keeps us playing long after the test is over. "
+        "Only then does it go above 4.4, and its page says why. "
+        f"So far that has happened {times}: {names}. "
+        "A 4.4 here is still a strong recommendation, not a middling one."
+    )
+
+
 def build_method_page(site: dict, games: list[dict]) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
     updated = site.get("method_updated") or max(game_updated(g) for g in games)
@@ -1324,7 +1350,7 @@ def build_method_page(site: dict, games: list[dict]) -> str:
         <h2>The PP Score</h2>
         <p>The PP Score is our fun score out of 5. We give it after we have played the game on a phone. It says nothing about money: that is the Fair-Play check below, and it is kept separate on purpose.</p>
         <h2 style="margin-top:26px">The 4.4 ceiling</h2>
-        <p>No game on PlayPocket scores above 4.4. We hold the top of the scale back on purpose. The best games we have played so far land at 4.4, so we leave room above rather than hand out 5s, and every other score is set in proportion to that. A 4.4 here is a strong recommendation, not a middling one.</p>
+        <p>{ceiling_text(games)}</p>
       </div>
       <div>
         <h2>What a review shows</h2>
@@ -1472,13 +1498,19 @@ def build_llms_txt(site: dict, games: list[dict], news: list[dict], today_iso: s
         f"- [{n['title']}]({n['link']}): {n['source']} ({n['published']})"
         for n in news[:5]
     ]
+    over = above_ceiling(games)
+    ceiling_note = (
+        "strict: none above 4.4 so far"
+        if not over
+        else "strict: 4.4 ceiling, rare stated exceptions: " + ", ".join(f"{g['name']} {g['score']}" for g in over)
+    )
     return f"""# PlayPocket
 
 > Independent mobile game curation and news publication testing iOS & Android games for real unlock price, forced ads, energy timers, offline playability, and pay-to-win risk.
 
 Last updated: {today_iso}
 
-Method: every game is played on a real phone; PP Score (fun, out of 5, strict: none above 4.4 so far) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Our own studio's games are labeled as ads and never scored. Full method: {site['domain']}/how-we-test.html
+Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_note}) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Our own studio's games are labeled as ads and never scored. Full method: {site['domain']}/how-we-test.html
 
 ## Curated Hubs
 - [Home & Weekly News]({site['domain']}/)

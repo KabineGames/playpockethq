@@ -379,6 +379,373 @@
         }
       ],
       "updated_date": "2026-12-17"
+    },
+    {
+      "slug": "subway-surfers-city",
+      "number": "07",
+      "issue": "Vol. 03",
+      "name": "Subway Surfers City",
+      "short_name": "SUBWAY CITY",
+      "dev": "Sybo Games",
+      "genre": "Endless Runner",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/subwaysurferscity_still.jpg",
+      "cover_src": "media/subwaysurferscity_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Subway Surfers City gameplay on iPhone: surfer on a hoverboard running on top of a subway train",
+      "summary": "The endless runner, rebuilt. Dodge trains, grab coins, unlock new districts of Subway City. We hadn't played Subway Surfers in years and it still pulled us back for one more run.",
+      "deep_review": "This is the one game on PlayPocket scored above our 4.4 ceiling. The old loop is all here: run, jump, roll, one more go. City adds a City Tour mode, districts to unlock and surfers and boards with their own abilities. It takes a little while for a run to build real speed, but once it does it's hard to put down. The shop is big, though. Paid surfers, boards, keys and revive packs go from $0.99 up to $99.99, and the store listing says the game contains ads.",
+      "score": "4.6",
+      "grade": "Watch",
+      "grade_class": "watch",
+      "fairplay_score": "3 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · shop up to $99.99",
+      "price_status": "mid",
+      "ads_label": "Yes, per store listing · type not checked",
+      "ads_status": "mid",
+      "timers_label": "Not checked yet",
+      "timers_status": "mid",
+      "offline_label": "Developer says yes · not tested",
+      "offline_status": "mid",
+      "p2w_label": "Paid revives & surfer upgrades",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "runner",
+        "arcade"
+      ],
+      "honest_minus": "Slow to get going. A run takes a while to build up real speed before it gets exciting.",
+      "ios_url": "https://apps.apple.com/app/id6504188939",
+      "android_url": "https://play.google.com/store/apps/details?id=com.sybogames.subway.surfers.game",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Why does Subway Surfers City score 4.6 when PlayPocket's ceiling is 4.4?",
+          "a": "We rarely go above 4.4. Subway Surfers City kept us playing long after the test was over, so it gets 4.6. It is the only game on the site above the ceiling."
+        },
+        {
+          "q": "Can you play Subway Surfers City offline?",
+          "a": "The developer says yes: the App Store listing says it is available offline, with some features limited. We have not run our own airplane-mode test yet, so it is not in our offline hub."
+        },
+        {
+          "q": "Is Subway Surfers City free?",
+          "a": "Free to download and play. The shop sells surfers, boards, keys, coins and revive packs from $0.99 up to $99.99 (US App Store, Dec 18, 2026), and the store listing says the game contains ads."
+        }
+      ],
+      "updated_date": "2026-12-18"
+    },
+    {
+      "slug": "homescapes",
+      "number": "08",
+      "issue": "Vol. 03",
+      "name": "Homescapes",
+      "short_name": "HOMESCAPES",
+      "dev": "Playrix",
+      "genre": "Cafe Makeover & Match-3",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/homescapes_still.jpg",
+      "cover_src": "media/homescapes_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Homescapes donut shop on iPhone: Austin the butler carrying cash past the sell counter",
+      "summary": "Playrix's cafe game. The store page pitches match-3 levels and a cafe to fix up; what we played was a donut shop run by Austin the butler. Bake, sell, hire help. Simple, cozy, good for a short break.",
+      "deep_review": "Homescapes is a snack, in a good way. You walk Austin around a small shop, stack donuts, ring them up at the counter and spend the cash on more staff. No thinking needed, which is the appeal on a tired evening. The part to keep an eye on is the shop: coins and packs run from $0.99 to $15.99, and Playrix's own listing says some randomized items can be bought with real money. On the US App Store the app is listed as Homescapes: Cafe Makeover.",
+      "score": "4.2",
+      "grade": "Watch",
+      "grade_class": "watch",
+      "fairplay_score": "2 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · coins, packs & random items",
+      "price_status": "mid",
+      "ads_label": "None listed in store · not play-checked",
+      "ads_status": "mid",
+      "timers_label": "Not checked yet",
+      "timers_status": "mid",
+      "offline_label": "Developer says yes · not tested",
+      "offline_status": "mid",
+      "p2w_label": "Paid coins & random items, contests vs players",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "casual",
+        "cozy"
+      ],
+      "honest_minus": "Very simple. It's a snack game for ten minutes, not something you sink an evening into.",
+      "ios_url": "https://apps.apple.com/app/id1195621598",
+      "android_url": "https://play.google.com/store/apps/details?id=com.playrix.homescapes",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Can you play Homescapes offline?",
+          "a": "Playrix's App Store listing says a Wi-Fi or internet connection is not required to play; competitions and some extra features need one. We have not run our own airplane-mode test yet."
+        },
+        {
+          "q": "Is Homescapes free to play?",
+          "a": "Free to download. In-app purchases run from $0.99 to $15.99 on the US App Store (Dec 18, 2026), and the listing says some randomized items can be bought for real money. Playrix suggests turning purchases off in your device's Restrictions settings if you don't want them."
+        },
+        {
+          "q": "Is Homescapes: Cafe Makeover the same app as Homescapes?",
+          "a": "Yes. On the US App Store, Playrix's Homescapes app (id 1195621598) is currently listed as Homescapes: Cafe Makeover."
+        }
+      ],
+      "updated_date": "2026-12-18"
+    },
+    {
+      "slug": "forest-island",
+      "number": "09",
+      "issue": "Vol. 03",
+      "name": "Forest Island",
+      "short_name": "FOREST ISLAND",
+      "dev": "Nanali",
+      "genre": "Idle Nature Sim",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/forestisland_still.jpg",
+      "cover_src": "media/forestisland_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Forest Island on iPhone: a white rabbit arrives on a small green island, 'Rabbit has arrived'",
+      "summary": "An idle island where you clear the beach, grow habitats and invite animals. Rabbits, ducks and raccoons show up while you tap and wait. Pretty, slow and calm.",
+      "deep_review": "Forest Island is more of a calm screen than a game. You collect energy, spend it, and a new animal arrives with a burst of light. That moment is lovely, the art is soft and the sounds are soothing, so it works as a wind-down before bed. There just isn't much to play. Most of the loop is buying the next thing and watching the island fill up. The store lists ads, loot boxes, animal packs and a $6.99 Event Pass.",
+      "score": "3.8",
+      "grade": "Watch",
+      "grade_class": "watch",
+      "fairplay_score": "3 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · packs & $6.99 Event Pass",
+      "price_status": "mid",
+      "ads_label": "Yes, per store listing · type not checked",
+      "ads_status": "mid",
+      "timers_label": "Not checked yet",
+      "timers_status": "mid",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "No rivals; paid animals, packs & loot boxes",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "idle",
+        "cozy"
+      ],
+      "honest_minus": "There's barely any gameplay. You mostly buy things and watch the island grow.",
+      "ios_url": "https://apps.apple.com/app/id1581726035",
+      "android_url": "https://play.google.com/store/apps/details?id=com.Nanali.ForestIsland",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Why is PlayPocket's score for Forest Island lower than its App Store rating?",
+          "a": "On the US App Store it holds 4.8 from about 26,000 ratings (Dec 18, 2026). Our PP Score is 3.8. App Store = players who stayed. PP Score = our honest first hours."
+        },
+        {
+          "q": "Is Forest Island free?",
+          "a": "Free to download. Purchases include animal packs from $0.99 and a $6.99 Event Pass (US App Store, Dec 18, 2026). The store listing also says it contains ads and loot boxes."
+        },
+        {
+          "q": "Does Forest Island work offline?",
+          "a": "We haven't tested it in airplane mode yet, and the developer's App Store description doesn't say."
+        }
+      ],
+      "updated_date": "2026-12-18"
+    },
+    {
+      "slug": "nyt-games",
+      "number": "10",
+      "issue": "Vol. 03",
+      "name": "NYT Games: Wordle & Crossword",
+      "short_name": "NYT GAMES",
+      "dev": "The New York Times Company",
+      "genre": "Daily Word & Logic Puzzles",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/nytgames_still.jpg",
+      "cover_src": "media/nytgames_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · Subscription",
+      "alt": "NYT Games Connections-style word grid on iPhone, with a 75% off sale banner above the puzzle",
+      "summary": "The New York Times puzzle app: Wordle, Connections, Strands, Spelling Bee, the Mini and more. We played Connections. Smart puzzles, but the app asked us to subscribe right after our first game.",
+      "deep_review": "The puzzles are the good part. Connections hands you a grid of words and asks what ties them together, and it feels clever when a group clicks. The app around it is pushier. A sale banner sat above our puzzle the whole time, and a subscription ask came after one round, which is where it lost us. Connections played free for us. The archive of past puzzles is for subscribers, and the iOS listing says the app contains ads.",
+      "score": "3.8",
+      "grade": "Watch",
+      "grade_class": "watch",
+      "fairplay_score": "4 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · Games subscription",
+      "price_status": "mid",
+      "ads_label": "Yes, per iOS listing · type not checked",
+      "ads_status": "mid",
+      "timers_label": "New puzzles daily; archive is subscriber-only",
+      "timers_status": "mid",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "None, money buys more puzzles not power",
+      "p2w_status": "ok",
+      "tags": [
+        "free",
+        "puzzle",
+        "daily"
+      ],
+      "honest_minus": "It asked us to subscribe right after our first puzzle, and that broke the mood.",
+      "ios_url": "https://apps.apple.com/app/id307569751",
+      "android_url": "https://play.google.com/store/apps/details?id=com.nytimes.crossword",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Why is PlayPocket's score for NYT Games lower than its App Store rating?",
+          "a": "On the US App Store it holds 4.8 from about 305,000 ratings (Dec 18, 2026). Our PP Score is 3.8. App Store = players who stayed. PP Score = our honest first hours. The subscription push in our first session cost it points."
+        },
+        {
+          "q": "Is Connections a separate app?",
+          "a": "No. Connections is part of the NYT Games: Wordle & Crossword app, and that's where we played it."
+        },
+        {
+          "q": "Is NYT Games free?",
+          "a": "Free to download. A Games subscription is sold in the app, with monthly plans listed at $4.99 to $5.99 on the US App Store (Dec 18, 2026). Subscribers get the archive of more than 10,000 past puzzles."
+        }
+      ],
+      "updated_date": "2026-12-18"
+    },
+    {
+      "slug": "stardew-valley",
+      "number": "11",
+      "issue": "Vol. 03",
+      "name": "Stardew Valley",
+      "short_name": "STARDEW",
+      "dev": "ConcernedApe",
+      "genre": "Farming RPG",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/stardewvalley_still.jpg",
+      "cover_src": "media/stardewvalley_still.jpg",
+      "cover_tag_prefix": "Paid · ",
+      "cover_tag_main": "$4.99",
+      "cover_tag_suffix": "",
+      "alt": "Stardew Valley on mobile: the farmer standing by the farmhouse on day one, overgrown field around",
+      "summary": "The farming RPG on your phone: fix up the farm, fish, mine and get to know the town. $4.99 once, no in-app purchases. On a touchscreen it took us a while to get comfortable.",
+      "deep_review": "Stardew Valley on mobile is the full game with no shop and no ads, for $4.99. On money it's as clean as it gets. Our trouble was the controls. Picking tools, aiming at the right tile and walking around by touch took practice, and the first stretch felt clumsy until we learned it. The store page says you can switch to a virtual joystick and that progress auto-saves, which helps. Multiplayer is not supported in the mobile version.",
+      "score": "3.7",
+      "grade": "Clean",
+      "grade_class": "clean",
+      "fairplay_score": "4 of 5 checked",
+      "price_usd": "4.99",
+      "price_label": "Trial → Paid · $4.99 up front, no trial",
+      "price_status": "mid",
+      "ads_label": "None",
+      "ads_status": "ok",
+      "timers_label": "No wait-or-pay, nothing to buy",
+      "timers_status": "ok",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "None, zero IAP",
+      "p2w_status": "ok",
+      "tags": [
+        "no-ads",
+        "no-p2w",
+        "one-time-buy",
+        "farming"
+      ],
+      "honest_minus": "Touch controls take real practice. We fumbled the tools for a while before it clicked.",
+      "ios_url": "https://apps.apple.com/app/id1406710800",
+      "android_url": "https://play.google.com/store/apps/details?id=com.chucklefish.stardewvalley",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Why is PlayPocket's score for Stardew Valley lower than its App Store rating?",
+          "a": "On the US App Store it holds 4.8 from about 64,000 ratings (Dec 18, 2026). Our PP Score is 3.7. App Store = players who stayed. PP Score = our honest first hours. The touch controls are what pulled ours down."
+        },
+        {
+          "q": "How much does Stardew Valley cost on mobile?",
+          "a": "$4.99 once on the US App Store and Google Play (Dec 18, 2026). The App Store listing says there are no in-app purchases."
+        },
+        {
+          "q": "Does mobile Stardew Valley have multiplayer?",
+          "a": "No. The App Store listing says multiplayer functionality is not supported in the mobile version."
+        }
+      ],
+      "updated_date": "2026-12-18"
+    },
+    {
+      "slug": "maptap",
+      "number": "12",
+      "issue": "Vol. 03",
+      "name": "MapTap.gg",
+      "short_name": "MAPTAP",
+      "dev": "MapTap Inc",
+      "genre": "Daily Geography Quiz",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/maptap_still.jpg",
+      "cover_src": "media/maptap_still.jpg",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · Daily",
+      "alt": "MapTap.gg on iPhone: 'Find Marseille, France' on a 3D globe, guess scored 83% at 863 km away",
+      "summary": "A daily geography game. It names a place, you tap where you think it is on a 3D globe, and it scores how close you got. Five places a day.",
+      "deep_review": "MapTap is simple. 'Find Marseille, France.' You tap the globe, it tells you how many kilometers off you were and gives you a percentage. Each place comes with a bit of history, which is a nice touch. But not much happens on screen: no flash, no build-up, and a few rounds in we were getting sleepy. Fine as a quiet daily habit, less so if you want a game to pull you in. There's an optional MapTap+ subscription, and the store lists no ads.",
+      "score": "3.6",
+      "grade": "Fair-Play pending",
+      "grade_class": "watch",
+      "fairplay_score": "2 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · MapTap+ $2.99/mo",
+      "price_status": "ok",
+      "ads_label": "None listed in store · not play-checked",
+      "ads_status": "mid",
+      "timers_label": "Not checked yet",
+      "timers_status": "mid",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "Not checked yet (global leaderboards)",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "trivia",
+        "daily"
+      ],
+      "honest_minus": "Quiet and a bit static. Tap a spot, see your score, next one. We started to drift off.",
+      "ios_url": "https://apps.apple.com/app/id6755205355",
+      "android_url": "https://play.google.com/store/apps/details?id=gg.maptap.app",
+      "tested_date": "2026-12-18",
+      "faqs": [
+        {
+          "q": "Why is PlayPocket's score for MapTap lower than its App Store rating?",
+          "a": "On the US App Store it holds 4.9 from about 21,000 ratings (Dec 18, 2026). Our PP Score is 3.6. App Store = players who stayed. PP Score = our honest first hours. It's built as a daily habit, and our first session felt flat."
+        },
+        {
+          "q": "Is MapTap free?",
+          "a": "The daily game is free to play. MapTap+ costs $2.99 a month or $14.99 a year on the US App Store (Dec 18, 2026). We haven't checked yet what the subscription adds."
+        },
+        {
+          "q": "How does MapTap work?",
+          "a": "Each day you get five places tied to events from that day in history. You tap where you think each one is on a 3D globe and get a score based on how close you were."
+        }
+      ],
+      "updated_date": "2026-12-18"
     }
   ],
   "fallback_news": [
