@@ -850,7 +850,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     head = render_head(
         site,
         title="PlayPocket — Best Offline & No Pay-to-Win Mobile Games (2026) · News & Fair-Play Reviews",
-        desc="Hand-tested offline and no pay-to-win mobile games for iOS & Android in 2026, plus weekly mobile game news and free deals. Every pick passes a 5-point Fair-Play check.",
+        desc="Hand-tested offline and no pay-to-win mobile games for iOS & Android in 2026, plus weekly mobile game news and free deals. Every game gets a 5-point Fair-Play check.",
         canonical=f"{site['domain']}/",
         ld_json=ld_json,
     )
@@ -918,7 +918,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
           <div class="kicker">Radar {esc(site['issue_vol'])} · {esc(site['issue_date'])} · iOS &amp; Android</div>
           <h1>{esc(site['hero_title_prefix'])} <span class="year">[ {esc(site['hero_year'])} ]</span></h1>
         </div>
-        <p class="hero-sub">Hand-tested offline and indie mobile games with no pay-to-win traps. <b>Every pick is checked for real price, ads, timers and offline play.</b></p>
+        <p class="hero-sub">Hand-tested offline and indie mobile games, scored honestly. <b>Every game is checked for real price, ads, timers and offline play.</b></p>
         <div class="btn-row">
           <a class="btn primary" href="#radar">Read the picks <span>→</span></a>
           <a class="btn" href="offline-games.html">Offline hub ({offline_count}) <span>↗</span></a>
@@ -1025,8 +1025,8 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
       <div class="grades">
         <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
         <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
-        <div class="gr"><span class="grade watch">Watch</span><p>Good game, pushy store. Play with eyes open.</p></div>
-        <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. We don't feature these.</p></div>
+        <div class="gr"><span class="grade watch">Watch</span><p>The store pushes hard. Play with eyes open.</p></div>
+        <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</p></div>
       </div>
       <div class="pledges">
         <div class="pledge"><span>PLEDGE 01</span>We play every pick before we post it.</div>
@@ -1034,7 +1034,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         <div class="pledge"><span>PLEDGE 03</span>Our own games are always labeled.</div>
         <div class="pledge"><span>PLEDGE 04</span>Sponsored means a big "Sponsored" tag.</div>
       </div>
-      <div class="strip"><span><b>Full method</b> // Criteria, score ceiling, payment labels</span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
+      <div class="strip"><span><b>Full method</b> // Criteria, score floor and ceiling, payment labels</span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
     </section>
 
     <section id="studio" aria-labelledby="studio-h">
@@ -1306,7 +1306,7 @@ def build_method_page(site: dict, games: list[dict]) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
     updated = site.get("method_updated") or max(game_updated(g) for g in games)
     title = "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket"
-    desc = "How PlayPocket scores mobile games: the PP Score and its 4.4 ceiling, the five Fair-Play checks, the three payment labels, and how we handle our own studio's games."
+    desc = "How PlayPocket scores mobile games: the PP Score with its 3.0 floor and 4.4 ceiling, the five Fair-Play checks, the three payment labels, and how we handle our own studio's games."
     ld_json = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1345,10 +1345,12 @@ def build_method_page(site: dict, games: list[dict]) -> str:
       <p>What we check, how we score, and who is behind the site. {updated_stamp(updated)}.</p>
     </div>
 
-    <section class="deep-body" aria-label="PP Score and ceiling">
+    <section class="deep-body" aria-label="PP Score, floor and ceiling">
       <div>
         <h2>The PP Score</h2>
         <p>The PP Score is our fun score out of 5. We give it after we have played the game on a phone. It says nothing about money: that is the Fair-Play check below, and it is kept separate on purpose.</p>
+        <h2 style="margin-top:26px">The 3.0 floor</h2>
+        <p>Below 3.0 we don't list it. 3.0 and up gets an honest score, good or not. A middling game stays on the site with its real score and an honest minus, so you can decide for yourself.</p>
         <h2 style="margin-top:26px">The 4.4 ceiling</h2>
         <p>{ceiling_text(games)}</p>
       </div>
@@ -1375,8 +1377,8 @@ def build_method_page(site: dict, games: list[dict]) -> str:
     <div class="grades">
       <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
       <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
-      <div class="gr"><span class="grade watch">Watch</span><p>Good game, pushy store. Play with eyes open.</p></div>
-      <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. We don't feature these.</p></div>
+      <div class="gr"><span class="grade watch">Watch</span><p>The store pushes hard. Play with eyes open.</p></div>
+      <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</p></div>
     </div>
 
     <section class="deep-body" aria-label="Payment labels and disclosure">
@@ -1510,13 +1512,13 @@ def build_llms_txt(site: dict, games: list[dict], news: list[dict], today_iso: s
 
 Last updated: {today_iso}
 
-Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_note}) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Our own studio's games are labeled as ads and never scored. Full method: {site['domain']}/how-we-test.html
+Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_note}) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Games below 3.0 are not listed; from 3.0 up every game gets an honest score, good or not. Our own studio's games are labeled as ads and never scored. Full method: {site['domain']}/how-we-test.html
 
 ## Curated Hubs
 - [Home & Weekly News]({site['domain']}/)
 - [Best Offline Mobile Games ({site['hero_year']})]({site['domain']}/offline-games.html)
 - [No Pay-to-Win Mobile Games ({site['hero_year']})]({site['domain']}/no-pay-to-win.html)
-- [How We Test: PP Score, 4.4 ceiling, payment labels, conflict of interest]({site['domain']}/how-we-test.html)
+- [How We Test: PP Score, 3.0 floor, 4.4 ceiling, payment labels, conflict of interest]({site['domain']}/how-we-test.html)
 - [RSS Feed]({site['domain']}/feed.xml)
 
 ## Hand-Tested Game Reviews
