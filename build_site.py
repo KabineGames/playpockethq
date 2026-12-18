@@ -1306,7 +1306,7 @@ def build_method_page(site: dict, games: list[dict]) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
     updated = site.get("method_updated") or max(game_updated(g) for g in games)
     title = "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket"
-    desc = "How PlayPocket scores mobile games: the PP Score with its 3.0 floor and 4.4 ceiling, the five Fair-Play checks, the three payment labels, and how we handle our own studio's games."
+    desc = "How PlayPocket scores mobile games: the PP Score with its 3.0 floor and 4.4 ceiling, the five Fair-Play checks, the four payment labels, and how we handle our own studio's games."
     ld_json = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1383,12 +1383,13 @@ def build_method_page(site: dict, games: list[dict]) -> str:
 
     <section class="deep-body" aria-label="Payment labels and disclosure">
       <div>
-        <h2>The three payment labels</h2>
-        <p>Every game gets exactly one of these. We only call a game "free" when it carries the first or second label.</p>
+        <h2>The four payment labels</h2>
+        <p>Every game gets exactly one of these. We only call a game "free" when it carries one of the first two labels.</p>
         <ul>
           <li><b>Truly Free:</b> free to download and play, with no in-app purchases.</li>
           <li><b>Free + Paid Extras:</b> free to download and play, with optional purchases on top, such as extra content, add-ons or cosmetics.</li>
-          <li><b>Trial → Paid:</b> free to start, but the full game needs a paid unlock, or the game is paid up front. We show the unlock price.</li>
+          <li><b>Trial → Paid:</b> free to start, but the full game needs a paid unlock. We show the unlock price.</li>
+          <li><b>Paid:</b> you pay before you play, with no free trial. We show the price.</li>
         </ul>
       </div>
       <div>
