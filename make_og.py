@@ -1,6 +1,8 @@
-"""Per-game Open Graph images (1200x630) for link previews, Discover, Pinterest, Flipboard.
-Run locally after adding a game: py -3 make_og.py  (needs Pillow; not part of build_site.py)."""
+"""Per-game Open Graph images (1200x630) for link previews, Discover, Pinterest, Flipboard,
+plus media/og/home.jpg (newest three games), homepage thumbnails in media/thumb/ and missing video posters.
+Run locally after adding a game or a video: py -3 make_og.py  (needs Pillow; not part of build_site.py)."""
 import json
+import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -76,6 +78,53 @@ def make(g):
     out = ROOT / "media" / "og" / f"{g['slug']}.jpg"; out.parent.mkdir(exist_ok=True)
     im.save(out, quality=88, optimize=True); return out
 
+def make_thumb(g):
+    im = Image.open(ROOT / g["cover_src"]).convert("RGB")
+    im = im.resize((232, round(im.height * 232 / im.width)), Image.LANCZOS)
+    out = ROOT / "media" / "thumb" / f"{g['slug']}.webp"; out.parent.mkdir(exist_ok=True)
+    im.save(out, quality=78, method=6); return out
+
+def make_home(site, games):
+    """Share image for the homepage: headline plus the newest three games, same order as the site."""
+    from build_site import newest_issue
+    im = base(); d = ImageDraw.Draw(im)
+    L, sh = 70, 400
+    d.ellipse((L, 52, L+14, 66), fill=GREEN)
+    d.text((L+26, 47), "PLAYPOCKET // HQ", font=font("consolab.ttf", 22), fill=WHITE)
+    tf = font("bahnschrift.ttf", 88, "Bold Condensed")
+    words, lines, cur = site["hero_title"].upper().split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=tf) <= 400: cur = t
+        else: lines.append(cur); cur = w
+    lines.append(cur); y = 150
+    for ln in lines: d.text((L, y), ln, font=tf, fill=WHITE); y += 88
+    d.text((L, H-78), "playpockethq.com", font=font("arialbd.ttf", 28), fill=GREEN)
+    x = W - 70
+    for g in reversed(newest_issue(games)[:3]):
+        shot = Image.open(ROOT / g["cover_src"]).convert("RGB"); sw = round(shot.width * sh / shot.height)
+        sw = min(sw, 205); shot = shot.resize((round(shot.width * sh / shot.height), sh), Image.LANCZOS)
+        off = (shot.width - sw) // 2; shot = shot.crop((off, 0, off + sw, sh)); x -= sw
+        mask = Image.new("L", (sw, sh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw, sh), radius=16, fill=255)
+        im.paste(shot, (x, 90), mask)
+        d.rounded_rectangle((x-3, 87, x+sw+3, 90+sh+3), radius=18, outline=GREEN, width=2)
+        d.text((x + sw/2, 90+sh+18), f"{g['score']}/5", font=font("arialbd.ttf", 26), fill=GREEN, anchor="ma")
+        x -= 22
+    out = ROOT / "media" / "og" / "home.jpg"
+    im.save(out, quality=88, optimize=True); return out
+
+def make_poster(v):
+    """Poster for a clip in "videos": the frame at 1 second (needs ffmpeg). Existing posters are kept."""
+    out = ROOT / "media" / "reels" / "posters" / f"{v['file']}.jpg"
+    if not out.exists():
+        subprocess.run(["ffmpeg", "-v", "error", "-ss", "1", "-i", str(ROOT / "media" / "reels" / f"{v['file']}.mp4"),
+                        "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", str(out)], check=True)
+    return out
+
 if __name__ == "__main__":
     data = json.loads((ROOT / "data" / "games.json").read_text(encoding="utf-8"))
-    for g in data["games"]: print(make(g))
+    for g in data["games"]:
+        if not (ROOT / "media" / "og" / f"{g['slug']}.jpg").exists(): print(make(g))  # delete the file to redraw it
+        print(make_thumb(g))
+    for v in data["videos"]: print(make_poster(v))
+    print(make_home(data["site"], data["games"]))

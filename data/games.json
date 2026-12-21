@@ -2,12 +2,9 @@
   "site": {
     "name": "PlayPocket",
     "domain": "https://playpockethq.com",
-    "issue_vol": "Vol. 02",
-    "issue_date": "Dec 15, 2026",
-    "issue_iso": "2026-12-15",
     "method_published": "2026-12-17",
     "method_updated": "2026-12-18",
-    "hero_title_prefix": "3 mobile games you missed in",
+    "hero_title": "Latest mobile games we played",
     "hero_year": "2026",
     "cabinet_pt": "129624697",
     "analytics_cf_token": "94de7f21081c4594a7557c1e55b326ce",
@@ -16,6 +13,14 @@
     "youtube": "https://youtube.com/@playpockethq",
     "tiktok": "https://tiktok.com/@playpockethq"
   },
+  "videos": [
+    {"title": "Christmas games, real prices", "published": "2026-12-22T19:00:00+03:00", "file": "christmas-games-real-prices", "youtube": "", "tiktok": "", "games": [{"slug": "the-grinch", "name": "The Grinch", "cost": "Free to start · $6.99 full game", "ios_url": "https://apps.apple.com/app/id6714480504", "android_url": "https://play.google.com/store/apps/details?id=com.CasualBrothers.TheGrinchChristmasAdventures"}, {"slug": "christmas-farm", "name": "Christmas Farm", "cost": "Free with ads · optional $7.99/mo sub", "ios_url": "https://apps.apple.com/app/id1190224797", "android_url": "https://play.google.com/store/apps/details?id=com.foranj.newyeartale"}, {"slug": "christmas-sweeper-3", "name": "Christmas Sweeper 3", "cost": "Free with ads · in-app shop", "ios_url": "https://apps.apple.com/app/id1057340661", "android_url": "https://play.google.com/store/apps/details?id=air.com.smileygamer.christmassweeper3"}]},
+    {"title": "3 mobile games and what they really cost", "published": "2026-12-21T03:02:29+03:00", "file": "hook-b-real-cost", "youtube": "https://www.youtube.com/shorts/yyEZdtOEMhA", "tiktok": "https://www.tiktok.com/@playpockethq/video/7721540811376086280", "games": ["ball-x-pit", "grand-mountain-adventure-2", "data-wing"]},
+    {"title": "3 cozy phone games for cold nights", "published": "2026-12-20T03:02:45+03:00", "file": "winter-cozy-games", "youtube": "https://www.youtube.com/shorts/YlolpgKW22U", "tiktok": "https://www.tiktok.com/@playpockethq/video/7721169724263992583", "games": ["forest-island", "homescapes", "subway-surfers-city"]}
+  ],
+  "own_games": [
+    {"slug": "cabinet", "name": "Cabinet: President Simulator", "updated": "2026-12-22", "released": "2026-11-06", "genre": "Career sim", "platforms": ["iOS"], "price": "Free · ad-supported", "text": "Climb from local politician to head of state, one weekly decision at a time. Handle crises, win elections, keep your approval alive.", "tags": ["Political sim", "18 mini-games", "12 countries", "6 languages"], "images": [["media/cabinet_1.jpg", "Cabinet President Simulator title screen"], ["media/cabinet_2.jpg", "Cabinet President Simulator election win screen"], ["media/cabinet_3.jpg", "Cabinet President Simulator rally mini-game"]], "ios_url": "https://apps.apple.com/app/apple-store/id6824178071?pt={pt}&ct=playpocket_web&mt=8", "android_url": ""}
+  ],
   "games": [
     {
       "slug": "ball-x-pit",
@@ -585,7 +590,7 @@
       "cover_tag_suffix": " · Subscription",
       "alt": "NYT Games Connections-style word grid on iPhone, with a 75% off sale banner above the puzzle",
       "summary": "The New York Times puzzle app: Wordle, Connections, Strands, Spelling Bee, the Mini and more. We played Connections. Smart puzzles, but the app asked us to subscribe right after our first game.",
-      "deep_review": "The puzzles are the good part. Connections hands you a grid of words and asks what ties them together, and it feels clever when a group clicks. The app around it is pushier. A sale banner sat above our puzzle the whole time, and a subscription ask came after one round, which is where it lost us. Connections played free for us. The archive of past puzzles is for subscribers, and the iOS listing says the app contains ads.",
+      "deep_review": "The puzzles are the good part. Connections hands you a grid of words and asks what ties them together, and it feels clever when a group clicks. The app around it is pushier. A sale banner sat above our puzzle the whole time, and a subscription ask came after one round, which is where it lost us. Connections played free for us. The board we played was Connections 3x3, a weekly bonus puzzle: its first set is free and later ones are for subscribers, while the regular daily Connections is free to play. The archive of past puzzles is for subscribers, and the iOS listing says the app contains ads.",
       "score": "3.8",
       "grade": "Watch",
       "grade_class": "watch",
@@ -624,7 +629,7 @@
           "a": "Free to download. A Games subscription is sold in the app, with monthly plans listed at $4.99 to $5.99 on the US App Store (Dec 18, 2026). Subscribers get the archive of more than 10,000 past puzzles."
         }
       ],
-      "updated_date": "2026-12-19"
+      "updated_date": "2026-12-22"
     },
     {
       "slug": "stardew-valley",

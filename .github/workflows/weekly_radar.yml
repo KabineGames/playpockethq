@@ -50,7 +50,7 @@ jobs:
           git config user.name "playpocket-radar-bot"
           git config user.email "bot@playpockethq.com"
           echo "before=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          SITE_FILES="index.html offline-games.html no-pay-to-win.html how-we-test.html 404.html sitemap.xml feed.xml llms.txt games go"
+          SITE_FILES="index.html game-finder.html our-games.html offline-games.html no-pay-to-win.html how-we-test.html 404.html sitemap.xml feed.xml llms.txt games go"
           if [ "$BUILD_OUTCOME" = "success" ]; then
             git add briefs/ $SITE_FILES
             MSG="chore(radar): weekly brief + site rebuild $(date -u +%G-W%V) [no-indexnow]"

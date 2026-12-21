@@ -58,6 +58,24 @@ def check_brief() -> None:
     print(f"[site_guard] brief OK: {week}, {len(items)} items")
 
 
+def check_pages(index: str) -> None:
+    """Game Finder, our games and every store link on the homepage must match data/games.json."""
+    data = json.loads(DATA.read_text(encoding="utf-8"))
+    for name in ("game-finder.html", "our-games.html"):
+        if not (ROOT / name).exists() or f'href="{name}"' not in index:
+            fail(f"{name} is missing or not linked from the homepage")
+    finder = (ROOT / "game-finder.html").read_text(encoding="utf-8")
+    for g in data["games"]:
+        if f'"slug": "{g["slug"]}"' not in finder:
+            fail(f"game-finder.html does not know {g['slug']}")
+    own = (ROOT / "our-games.html").read_text(encoding="utf-8")
+    if "/5 PP score" in own or '"reviewRating"' in own:
+        fail("our-games.html carries a score; our own games are never rated")
+    for link in sorted(set(re.findall(r'href="/(go/[a-z0-9-]+\.html)"', index))):
+        if not (ROOT / link).exists():
+            fail(f"homepage links to {link}, which was not built")
+
+
 def check_built() -> None:
     brief = load_brief()
     site = json.loads(DATA.read_text(encoding="utf-8"))["site"]
@@ -80,6 +98,7 @@ def check_built() -> None:
         fail("Cloudflare Web Analytics beacon missing from index.html")
     if not feed.lstrip().startswith("<?xml") or "</rss>" not in feed:
         fail("feed.xml looks truncated")
+    check_pages(index)
     print(f"[site_guard] build OK: {week} news on homepage, feed, llms.txt; pt and beacon present")
 
 
