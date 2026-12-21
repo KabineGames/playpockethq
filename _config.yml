@@ -1,0 +1,17 @@
+# GitHub Pages publishes this branch root through Jekyll. Everything listed here stays
+# in the repo (the weekly radar workflow still runs these scripts from the root) but is
+# not copied to playpockethq.com. Files and folders starting with "_" or "." are skipped
+# by Jekyll anyway. Keep CNAME, robots.txt, the IndexNow key .txt, sitemap.xml, feed.xml,
+# llms.txt, media/, games/ and go/ published.
+exclude:
+  - agent.py
+  - build_site.py
+  - game_finder.py
+  - site_guard.py
+  - indexnow_ping.py
+  - make_og.py
+  - weekly_radar.yml
+  - data/
+  - briefs/
+  - eski/
+  - "index (4).html"
