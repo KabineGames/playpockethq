@@ -317,6 +317,19 @@ COMMON_CSS = r"""
 
     /* Channels & Footer */
     .channels { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    /* Latest videos */
+    .vid-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+    .vid { padding: 22px var(--pad); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+    .vid video { display: block; width: 100%; max-width: 260px; max-height: 460px; aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); border: 1px solid var(--line-strong); }
+    .vid h3 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.28; }
+    .vid-links { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .vid-links a { color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .vid-links a:hover { color: var(--accent); border-color: var(--accent); }
+    @media (min-width: 760px) {
+      .vid-grid { grid-template-columns: repeat(3, 1fr); }
+      .vid { border-right: 1px solid var(--line); }
+      .vid:last-child { border-right: none; }
+    }
     .channel-link { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); border-right: 1px solid var(--line); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: .12s; }
     .channel-link:last-child { border-right: none; }
     .channel-link small { color: var(--muted); font-size: 11px; display: block; margin-top: 3px; }
@@ -1093,6 +1106,30 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
           <li>Promo codes welcome. Bribes are not.</li>
         </ul>
         <a class="btn primary" href="mailto:{esc(site['email'])}?subject=Game%20submission%20%E2%80%94%20PlayPocket">Submit your game <span>→</span></a>
+      </div>
+    </section>
+
+    <section id="videos" aria-labelledby="videos-h">
+      <div class="sec-head">
+        <h2 id="videos-h">Latest<br>videos</h2>
+        <p>Short, honest looks at what mobile games really cost.</p>
+      </div>
+      <div class="vid-grid">
+        <article class="vid">
+          <video controls muted playsinline preload="none" poster="media/reels/posters/christmas-games-real-prices.jpg" aria-label="Christmas games, real prices"><source src="media/reels/christmas-games-real-prices.mp4" type="video/mp4"></video>
+          <h3>Christmas games, real prices</h3>
+          <div class="vid-links">Coming Dec 22</div>
+        </article>
+        <article class="vid">
+          <video controls muted playsinline preload="none" poster="media/reels/posters/hook-b-real-cost.jpg" aria-label="3 mobile games and what they really cost"><source src="media/reels/hook-b-real-cost.mp4" type="video/mp4"></video>
+          <h3>3 mobile games and what they really cost</h3>
+          <div class="vid-links">Watch on <a href="https://www.youtube.com/shorts/yyEZdtOEMhA" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@playpockethq/video/7721540811376086280" target="_blank" rel="noopener">TikTok</a></div>
+        </article>
+        <article class="vid">
+          <video controls muted playsinline preload="none" poster="media/reels/posters/winter-cozy-games.jpg" aria-label="3 cozy phone games for cold nights"><source src="media/reels/winter-cozy-games.mp4" type="video/mp4"></video>
+          <h3>3 cozy phone games for cold nights</h3>
+          <div class="vid-links">Watch on <a href="https://www.youtube.com/shorts/YlolpgKW22U" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@playpockethq/video/7721169724263992583" target="_blank" rel="noopener">TikTok</a></div>
+        </article>
       </div>
     </section>
 
