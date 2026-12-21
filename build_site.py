@@ -1306,9 +1306,9 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
           <span class="go">Find my game →</span>
         </a>
         <a class="hub-card" href="offline-games.html">
-          <div class="kicker">Curated Hub · Airplane Mode Verified</div>
+          <div class="kicker">Curated Hub · Plays Offline</div>
           <h3>Best Offline Mobile Games ({esc(site['hero_year'])})</h3>
-          <p>Every iOS and Android game we have personally tested in airplane mode—playable on flights, commutes and dead zones.</p>
+          <p>iOS and Android games that play without internet, with a clear note on what still needs it. Good for flights, commutes and dead zones.</p>
           <span class="go">Explore {offline_count} offline picks →</span>
         </a>
         <a class="hub-card" href="no-pay-to-win.html">
@@ -1379,11 +1379,6 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     <section id="studio" aria-labelledby="studio-h">
       <div class="strip"><span><b>Studio Dispatch</b> // From the team behind PlayPocket</span><span class="acc">Ad · Our own game · Labeled</span></div>
 {render_own_game(own, site, "h3", heading_id="studio-h")}
-      <div class="lab">
-        <span class="tag y">In the lab</span>
-        <div><b>Boardroom</b><p>Our next game: climb the corporate ladder or build your own startup. More soon.</p></div>
-        <a class="btn" href="{esc(site['instagram'])}" target="_blank" rel="noopener">Get updates ↗</a>
-      </div>
       <div class="strip"><span><b>Our games</b> // Made by us, never scored by us</span><a href="our-games.html" style="text-decoration:none;color:var(--accent)">All our games →</a></div>
     </section>
 
@@ -1892,10 +1887,10 @@ def main() -> None:
             slug="offline-games.html",
             active_nav="offline",
             h1_html=f"Best Offline<br>Mobile Games ({esc(site['hero_year'])})",
-            title=f"Best Offline Mobile Games for iOS & Android ({site['hero_year']}) — Airplane Mode Tested · PlayPocket",
-            desc="Hand-tested offline mobile games for iOS and Android that genuinely run in airplane mode with no forced internet checks or pay-to-win traps.",
+            title=f"Best Offline Mobile Games for iOS & Android ({site['hero_year']}): Play in Airplane Mode · PlayPocket",
+            desc="Offline mobile games for iOS and Android that we played, with honest labels for what works in airplane mode and what still needs internet.",
             kicker="Best Offline Mobile Games",
-            intro="Every game below was tested in airplane mode. No silent login walls, no forced Wi-Fi checks.",
+            intro="These games play offline, fully or mostly. Where a label says per developer, that part is the developer's word and not our own airplane mode test.",
             filtered_games=offline_games,
             site=site,
             today_iso=today_iso,
