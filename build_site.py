@@ -49,6 +49,8 @@ FAVICON_URI = (
     "%3C/svg%3E"
 )
 
+from site_look import LOOK_CSS, LOOK_JS
+
 COMMON_CSS = r"""
     :root {
       --bg: #080A09;
@@ -70,7 +72,6 @@ COMMON_CSS = r"""
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 108px; }
     html, body { background: var(--bg); color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.45; }
-    body { background-image: radial-gradient(rgba(255,255,255,.055) 1px, transparent 1px); background-size: 28px 28px; }
     a { color: inherit; }
     img, video { display: block; max-width: 100%; }
     .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; }
@@ -124,38 +125,12 @@ COMMON_CSS = r"""
     .tag.g { color: var(--accent); border-color: rgba(30,215,96,.4); }
     .tag.y { color: var(--warn); border-color: rgba(245,197,66,.4); }
 
-    /* Hero */
-    .hero { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
-    .hero-copy { padding: 52px var(--pad) 42px; border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: relative; overflow: hidden; }
-    .hero-copy::after { content: ""; position: absolute; width: 520px; height: 520px; right: -260px; top: -220px; background: radial-gradient(circle, rgba(30,215,96,.14), transparent 65%); pointer-events: none; }
-    .hero h1 { font-size: clamp(38px, 5vw, 64px); font-weight: 900; letter-spacing: -.045em; line-height: .92; text-transform: uppercase; margin-top: 16px; }
-    .year { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 0 .14em; margin-top: .08em; box-shadow: 0 0 40px rgba(30,215,96,.35); }
-    .hero-sub { font-size: clamp(16px, 1.65vw, 20px); color: var(--soft); max-width: 470px; line-height: 1.48; }
-    .hero-sub b { color: var(--fg); font-weight: 600; }
-    .cover { padding: 24px 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-content: center; background: var(--surface); }
-    .cover-card { border: 1px solid var(--line-strong); border-radius: 14px; padding: 8px; background: #0B0F0D; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s; }
-    .cover-card:hover { border-color: var(--accent); }
-    .cover-game { display: flex; flex-direction: column; gap: 8px; text-decoration: none; flex: 1; }
-    .cover-game img { border-radius: 8px; aspect-ratio: 1/1; object-fit: cover; object-position: 50% 30%; width: 100%; height: auto; }
-    .cover-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 2px; }
-    .cover-info b { font-size: 13.5px; font-weight: 700; line-height: 1.22; }
-    .cover-info small { font-family: var(--mono); font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
-    .cover-info small i { font-style: normal; color: var(--accent); font-weight: 600; }
-    .cover-all { grid-column: 1 / -1; text-align: center; padding: 13px; border: 1px solid var(--line-strong); font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-    .cover-all:hover { border-color: var(--accent); color: var(--accent); }
-
     /* Store buttons: both by default, phones only see their own store when a game is on both */
     .stores { display: flex; gap: 6px; flex-wrap: wrap; }
     .st { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 8px; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: .15s; }
     .st:hover { background: var(--fg); border-color: var(--fg); }
     .is-ios .stores.both .st-android, .is-android .stores.both .st-ios { display: none; }
     .stores.big .st { flex: 0 1 auto; padding: 14px 18px; font-size: 12px; letter-spacing: .08em; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
-    .stat { padding: 20px var(--pad); border-right: 1px solid var(--line); }
-    .stat:last-child { border-right: none; }
-    .stat b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
-    .stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .stat b.acc { color: var(--accent); }
 
     /* Filters & Toolbar */
     .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 0 var(--pad) 22px; }
@@ -371,8 +346,8 @@ COMMON_CSS = r"""
     .foot-links a:hover { color: var(--accent); border-color: var(--accent); }
 
     @media (max-width: 980px) {
-      .hero, .news-grid, .studio, .two, .hubs, .deep-body, .related { grid-template-columns: 1fr; }
-      .hero-copy, .studio-main, .two > div:first-child, .hub-card:not(:last-child), .related a { border-right: none; border-bottom: 1px solid var(--line); }
+      .news-grid, .studio, .two, .hubs, .deep-body, .related { grid-template-columns: 1fr; }
+      .studio-main, .two > div:first-child, .related a { border-right: none; border-bottom: 1px solid var(--line); }
       .related a:nth-child(n+3) { border-top: none; }
       .game { grid-template-columns: 72px 1fr; }
       .game-main { border-right: none; }
@@ -386,31 +361,6 @@ COMMON_CSS = r"""
       :root { --pad: 18px; }
       .mast-top { grid-template-columns: 1fr auto; }
       .mast-mid { display: none; }
-      /* Phone hero: headline, two shortcuts, then the newest games as rows with their store button */
-      .hero { display: flex; flex-direction: column; }
-      .hero-copy { display: contents; }
-      .hero-copy::after { display: none; }
-      .hero-copy > div:first-child { padding: 18px var(--pad) 0; }
-      .hero-copy > .btn-row { order: 1; padding: 14px var(--pad); flex-wrap: nowrap; gap: 8px; }
-      .hero-copy > .btn-row .btn { flex: 1 1 0; justify-content: space-between; padding: 12px; font-size: 11px; letter-spacing: .04em; gap: 6px; white-space: nowrap; }
-      .cover { order: 2; }
-      .hero-sub { order: 3; padding: 18px var(--pad) 22px; font-size: 15px; max-width: none; border-top: 1px solid var(--line); }
-      .hero h1 { font-size: min(6.85vw, 38px); margin-top: 8px; line-height: 1.04; }
-      .hero .wide { display: none; }
-      .cover { padding: 0; gap: 0; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); }
-      .cover-card { flex-direction: row; align-items: center; gap: 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 9px var(--pad); background: none; }
-      .cover-game { flex-direction: row; align-items: center; gap: 12px; min-width: 0; }
-      .cover-game img { width: 56px; height: 62px; aspect-ratio: auto; flex: none; }
-      .cover-info { padding: 0; }
-      .cover-info b { font-size: 15px; }
-      .cover-card .stores { flex: none; flex-direction: column; }
-      .cover-card .st, .vid-games .st { min-height: 44px; padding: 0 12px; }
-      .cover-card .both .st, .vid-games .both .st { min-height: 32px; }
-      .is-ios .cover-card .stores .st, .is-android .cover-card .stores .st, .is-ios .vid-games .stores .st, .is-android .vid-games .stores .st { min-height: 44px; }
-      .cover-all { border: 0; padding: 16px; color: var(--accent); }
-      .vid { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px var(--pad); }
-      .vid-games li { grid-template-columns: minmax(0, 1fr); }
-      .vid-games .stores { flex-direction: row; }
       .stores.big .st { flex: 1 1 0; min-height: 48px; }
       .game-main.split { grid-template-areas: "h h" "d d" "m p" "m v" "s s" "a a"; }
       .studio-main .cta-btn { display: flex; margin: 4px 0; }
@@ -419,9 +369,6 @@ COMMON_CSS = r"""
       .game-side .get.dup { display: none; }
       .cmp-table { min-width: 860px; }
       .cmp-table td, .cmp-table th { padding: 11px 12px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat { border-bottom: 1px solid var(--line); }
-      .stat:nth-child(2n) { border-right: none; }
       .sec-head { grid-template-columns: 1fr; padding-top: 34px; }
       .lead { grid-template-columns: 1fr; }
       .lead-box { display: none; }
@@ -445,7 +392,6 @@ COMMON_CSS = r"""
     }
     @media (prefers-reduced-motion: reduce) {
       .ticker-track { animation: none; }
-      .cover-card, .cover-card:hover { transition: none; }
       html { scroll-behavior: auto; }
     }
 """
@@ -486,6 +432,11 @@ def newest_first(games: list[dict]) -> list[dict]:
 def newest_issue(games: list[dict]) -> list[dict]:
     ordered = newest_first(games)
     return [g for g in ordered if g["issue"] == ordered[0]["issue"]]
+
+
+def top_games(games: list[dict], n: int = 3) -> list[dict]:
+    """Highest PP Scores first; on a tie the cleaner, then the cheaper game wins. Hero cards and the share image use this."""
+    return sorted(games, key=lambda g: (-float(g["score"]), g["grade"] != "Clean", g["price_usd"] or 0))[:n]
 
 
 def short_price(g: dict) -> str:
@@ -577,6 +528,11 @@ def own_store_url(o: dict, site: dict, store: str) -> str:
     return (o.get(f"{store}_url") or "").replace("{pt}", site["cabinet_pt"])
 
 
+def news_badge(n: dict, cls: str = "") -> str:
+    """Store price and rating mean something to a reader; our internal radar number does not."""
+    return "" if n["badge"].startswith("Radar ") else f'<span class="tag{cls}">{esc(n["badge"])}</span>'
+
+
 def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
     if BRIEF_JSON.exists():
         try:
@@ -615,7 +571,7 @@ def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
                         "box_label": "Radar score",
                         "box_sub": brief.get("week", "Weekly"),
                     })
-                return out, f"Auto-synced by PlayPocket Radar ({brief.get('week', 'Live')}) · News is reported, tested picks live in the Radar ↑"
+                return out, f"Updated every week by PlayPocket Radar ({brief.get('week', 'Live')}) · News is reported from the source, games are scored only after we play them"
         except Exception:
             pass
     return fallback_news, "News is reported, not tested · Tested picks live in the Radar ↑"
@@ -700,7 +656,7 @@ def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict
   </script>
 {analytics_snippet(site)}
   <script>/* show the store that matches the phone */(function(u,c){{if(/iPhone|iPod|iPad/.test(u))c.add('is-ios');else if(/Android/.test(u))c.add('is-android');}})(navigator.userAgent,document.documentElement.classList);</script>
-  <style>{COMMON_CSS}  </style>
+  <style>{COMMON_CSS}{LOOK_CSS}  </style>
 </head>"""
 
 
@@ -720,7 +676,7 @@ def render_masthead(site: dict, prefix: str = "", active: str = "") -> str:
     </div>
     <nav class="nav" aria-label="Sections">
       <a href="{radar_href}"><span>01</span>Radar</a>
-      <a href="{prefix}game-finder.html" class="{'on' if active == 'finder' else ''}"><span>02</span>Finder</a>
+      <a href="{prefix}game-finder.html" class="hot{' on' if active == 'finder' else ''}"><span>02</span>Game Finder</a>
       <a href="{prefix}offline-games.html" class="{'on' if active == 'offline' else ''}"><span>03</span>Offline</a>
       <a href="{prefix}no-pay-to-win.html" class="{'on' if active == 'nop2w' else ''}"><span>04</span>No P2W</a>
       <a href="{news_href}"><span>05</span>News</a>
@@ -732,7 +688,7 @@ def render_masthead(site: dict, prefix: str = "", active: str = "") -> str:
 
 def render_footer(site: dict, prefix: str = "") -> str:
     return f"""    <div class="strip"><span><b>Newsletter</b> // PlayPocket Weekly</span><span>One email every Friday</span></div>
-    <nav class="channels" aria-label="Newsletter">
+    <nav class="channels news-letter" aria-label="Newsletter">
       <a class="channel-link" href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener"><span>Get 3 games that actually work offline<small>Tested in airplane mode, honest minus included. No spam, unsubscribe anytime.</small></span><span>Subscribe ↗</span></a>
     </nav>
     <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>New hand-tested picks every week</span></div>
@@ -777,7 +733,7 @@ def render_game_card(g: dict, site: dict, prefix: str = "", link_to_review: bool
     review_href = f"{prefix}games/{g['slug']}.html"
     review_full = f"{site['domain']}/games/{g['slug']}.html"
     title_html = f'<a href="{review_href}">{esc(g["name"])}</a>' if link_to_review else esc(g["name"])
-    review_btn = f'<a class="mini-link" href="{review_href}">Full Fair-Play review &amp; FAQ →</a>' if link_to_review else ""
+    review_btn = f'<a class="mini-link" href="{review_href}">Full review &amp; FAQ →</a>' if link_to_review else ""
     tags_str = " ".join(g["tags"])
     # Review pages carry the big store buttons in their header instead.
     stores = render_stores(g["slug"], g["name"], True, True) if link_to_review else ""
@@ -795,16 +751,18 @@ def render_game_card(g: dict, site: dict, prefix: str = "", link_to_review: bool
           {stores}
           <div class="card-actions">
             {review_btn}
-            <button type="button" class="mini-link share-btn" data-title="{esc(g['name'])} — PlayPocket Fair-Play Check" data-url="{esc(review_full)}">Share pick ↗</button>
+            <button type="button" class="mini-link share-btn" data-title="{esc(g['name'])} — PlayPocket Fair-Play Check" data-url="{esc(review_full)}">Share ↗</button>
           </div>
         </div>
         <aside class="game-side">
-          <div class="spec-title"><span>Fair-Play check</span><span>{esc(g['fairplay_score'])}</span></div>
+          <details class="chk" open>
+          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>{esc(g['fairplay_score'])}</span></summary>
           <div class="spec"><span>Price</span><span class="{esc(g['price_status'])}">{esc(g['price_label'])}</span></div>
           <div class="spec"><span>Ads</span><span class="{esc(g['ads_status'])}">{esc(g['ads_label'])}</span></div>
           <div class="spec"><span>Energy / timers</span><span class="{esc(g['timers_status'])}">{esc(g['timers_label'])}</span></div>
           <div class="spec"><span>Offline</span><span class="{esc(g['offline_status'])}">{esc(g['offline_label'])}</span></div>
           <div class="spec"><span>Pay-to-win risk</span><span class="{esc(g['p2w_status'])}">{esc(g['p2w_label'])}</span></div>
+          </details>
           <div class="minus"><b>HONEST MINUS</b>{esc(g['honest_minus'])}</div>
           <div class="get{' dup' if stores else ''}">
             <a href="{GO_PREFIX}go/{esc(g['slug'])}-ios.html" target="_blank" rel="noopener" aria-label="Get {esc(g['name'])} on App Store">App Store <span>↗</span></a>
@@ -829,12 +787,13 @@ def render_comparison_table(games: list[dict], prefix: str = "") -> str:
             f'</tr>'
         )
     return (
+        f'      <details class="cmp-fold" open><summary>Compare all {len(games)} side by side</summary>\n'
         '      <div class="cmp-wrap" aria-label="Quick Fair-Play comparison">\n'
         '        <table class="cmp-table">\n'
         '          <thead><tr><th>Game</th><th>Genre</th><th>Real Cost</th><th>Offline</th><th>Forced Ads</th><th>PP Score</th><th>Fair-Play</th></tr></thead>\n'
         '          <tbody>\n' + "\n".join(rows) + '\n          </tbody>\n'
         '        </table>\n'
-        '      </div>'
+        '      </div></details>'
     )
 
 
@@ -978,7 +937,7 @@ SHARED_JS = r"""
     });
   })();
 </script>
-"""
+""" + LOOK_JS
 
 
 def render_own_game(o: dict, site: dict, tag: str = "h2", heading_id: str = "") -> str:
@@ -1010,7 +969,7 @@ def render_own_game(o: dict, site: dict, tag: str = "h2", heading_id: str = "") 
           <div class="spec"><span>Genre</span><span>{esc(o['genre'])}</span></div>
           <div class="spec"><span>Price</span><span>{esc(o['price'])}</span></div>
           <div class="spec"><span>Made by</span><span>The PlayPocket team</span></div>
-          <div class="spec"><span>Rated by us?</span><span class="mid">Never — conflict of interest</span></div>
+          <div class="spec"><span>Rated by us?</span><span class="mid">Never. It's our own game.</span></div>
 {btns}
         </div>
       </div>"""
@@ -1169,23 +1128,34 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         og_path=HOME_OG if (ROOT / HOME_OG).exists() else "media/og-vol01.jpg",
     )
 
-    ticker_links = [f'<a href="#radar">Radar {esc(issue_vol)} — {len(games)} mobile games we played, scored honestly</a>']
+    ticker_links = [f'<a href="#radar">Radar {esc(issue_vol)}: {len(games)} mobile games checked for real price, ads and offline play</a>']
     ticker_links += [f'<a href="#news">{esc(n["title"])}</a>' for n in news[:4]]
 
+    # Hero: the three highest scores up front (what a visitor came for), then the newest ones not already shown.
+    best = top_games(games)
+    recent = [g for g in games if g not in best][:3]
     cover_cards = []
-    for i, g in enumerate(fresh[:6]):
+    for i, g in enumerate(best + recent):
         thumb = f"media/thumb/{g['slug']}.webp"  # made by make_og.py
-        srcset = f' srcset="{thumb} 232w, {esc(g["cover_src"])} 464w" sizes="(max-width: 640px) 56px, 170px"' if (ROOT / thumb).exists() else ""
-        loading = 'loading="eager" fetchpriority="high"' if i < 3 else 'loading="lazy" decoding="async"'
+        srcset = f' srcset="{thumb} 232w, {esc(g["cover_src"])} 464w" sizes="(max-width: 980px) 240px, {"230px" if i < 3 else "58px"}"' if (ROOT / thumb).exists() else ""
+        loading = 'fetchpriority="high"' if i < 3 else 'loading="lazy" decoding="async"'
+        flag = "" if i < 3 else '<span class="new">New</span>'
         cover_cards.append(
             f'        <div class="cover-card">\n'
             f'          <a class="cover-game" href="games/{esc(g["slug"])}.html">\n'
-            f'            <img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="464" height="660" {loading} />\n'
-            f'            <span class="cover-info"><b>{esc(g["name"])}</b><small><i>{esc(g["score"])}/5</i> · {esc(short_price(g))}</small></span>\n'
+            f'            <span class="cover-top"><b><i>{esc(g["score"])}</i>/5</b>{flag or f'<span class="g {esc(g["grade_class"])}">{esc(g["grade"])}</span>'}</span>\n'
+            f'            <span class="cover-pic"><img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="464" height="660" {loading} /><span class="cover-name">{esc(g["name"].split(": ")[0])}</span></span>\n'
+            f'            <span class="cover-tag"><span class="n">{esc(g["name"].split(": ")[0])}</span><span class="p">{esc(short_price(g))}</span></span>\n'
             f'          </a>\n'
             f'          {render_stores(g["slug"], g["name"], True, True)}\n'
             f'        </div>'
         )
+    first = best[0]
+    shuffle_data = json.dumps(
+        [{"s": g["slug"], "n": g["name"], "r": g["score"], "p": short_price(g), "m": g["honest_minus"], "c": g["cover_src"],
+          "t": f"media/thumb/{g['slug']}.webp" if (ROOT / f"media/thumb/{g['slug']}.webp").exists() else g["cover_src"]} for g in games],
+        ensure_ascii=False,
+    ).replace("</", "<\\/")
 
     lead = news[0]
     ld_mon, ld_day, ld_yr, ld_short = date_parts(lead["published"])
@@ -1198,7 +1168,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
             f'            <div class="story-body">\n'
             f'              <h4>{esc(n["title"])}</h4>\n'
             f'              <p>{esc(n["summary"])}</p>\n'
-            f'              <div class="meta-row"><span class="tag {esc(n["cat_cls"])}">{esc(n["cat_label"])}</span><span class="tag">{esc(n["badge"])}</span><a class="src" href="{esc(n["link"])}" target="_blank" rel="noopener">{esc(n["source"])} ↗</a></div>\n'
+            f'              <div class="meta-row"><span class="tag {esc(n["cat_cls"])}">{esc(n["cat_label"])}</span>{news_badge(n)}<a class="src" href="{esc(n["link"])}" target="_blank" rel="noopener">{esc(n["source"])} ↗</a></div>\n'
             f'            </div>\n'
             f'          </li>'
         )
@@ -1216,7 +1186,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         batch = [g for g in games if g["issue"] == vol]
         issue_rows.append(
             f'        <a class="issue" href="#g-{esc(batch[0]["slug"])}"><span class="n">{esc(vol.replace(" ", "").upper())}</span>'
-            f'<div><b>{len(batch)} mobile games we played</b><small>{esc(pretty_date(max(g["tested_date"] for g in batch)))} · {esc(" · ".join(g["name"] for g in batch))}</small></div><span>→</span></a>'
+            f'<div><b>{len(batch)} games, scored and checked</b><small>{esc(pretty_date(max(g["tested_date"] for g in batch)))} · {esc(" · ".join(g["name"] for g in batch))}</small></div><span>→</span></a>'
         )
     own = data["own_games"][0]  # newest own game leads the studio block; the full list is on our-games.html
 
@@ -1237,44 +1207,70 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div>
-          <div class="kicker"><span>Radar {esc(issue_vol)} · {esc(issue_date)}<span class="wide"> · iOS &amp; Android</span></span></div>
+        <div class="say">
+          <div class="kicker"><span>iPhone &amp; Android · updated {esc(issue_date)}</span></div>
           <h1>{esc(site['hero_title'])} <span class="year">[ {esc(site['hero_year'])} ]</span></h1>
         </div>
-        <p class="hero-sub">Hand-tested offline and indie mobile games, scored honestly. <b>Every game is checked for real price, ads, timers and offline play.</b></p>
+        <p class="hero-sub">We play every game first. Then you get <b>the real price, the ads, offline or not, and the one bad thing.</b></p>
         <div class="btn-row">
-          <a class="btn primary" href="game-finder.html">Game Finder <span>→</span></a>
-          <a class="btn" href="#videos">From our videos <span>↓</span></a>
+          <a class="btn primary" href="game-finder.html">Find my game <span>→</span></a>
+          <a class="btn" href="#videos">Saw it in a video? <span>↓</span></a>
+        </div>
+        <div class="trust">
+          <div><b>{len(games):02d}</b><span>games we played</span></div>
+          <div><b class="acc">00</b><span>paid scores, ever</span></div>
+          <div><b>05</b><span>money checks each</span></div>
+          <div><b>100%</b><span>own games labeled</span></div>
         </div>
       </div>
-      <div class="cover" aria-label="Featured games">
+      <div class="deck" aria-label="Highest scores and newest games">
 {chr(10).join(cover_cards)}
-        <a class="cover-all" href="#radar">All {len(games)} games we played ↓</a>
+        <a class="deck-end" href="#radar">See all {len(games)} games <span>price, ads, offline →</span></a>
+      </div>
+    </section>
+
+    <section class="pick" aria-label="Pick a game">
+      <div class="panel shuffle" id="shuffle">
+        <div class="reel"><img src="{esc(first['cover_src'])}" alt="{esc(first['alt'])}" width="464" height="660" loading="lazy" decoding="async" /></div>
+        <div class="head">
+          <div class="kicker">One tap</div>
+          <h2>Can't decide?<br>Shuffle.</h2>
+        </div>
+        <div class="shuffle-out" aria-live="polite">
+          <h3><a href="games/{esc(first['slug'])}.html">{esc(first['name'])}</a></h3>
+          <div class="line">{esc(first['score'])}/5 · {esc(short_price(first))}</div>
+          <p class="but"><b>The catch: </b>{esc(first['honest_minus'])}</p>
+        </div>
+        <div class="btn-row"><button class="btn primary" type="button">Pick one for me <span>↻</span></button><span class="seen">{len(games)} games in the bag</span></div>
+        <script type="application/json" id="shuffleData">{shuffle_data}</script>
+      </div>
+      <div class="panel ask">
+        <div class="kicker">Game Finder · 5 quick questions</div>
+        <h2>How long do you usually play?</h2>
+        <div class="ask-opts">
+          <a href="game-finder.html?a=1">A few minutes at a time <span>→</span></a>
+          <a href="game-finder.html?a=2">Half an hour or more <span>→</span></a>
+          <a href="game-finder.html?a=3">It depends <span>→</span></a>
+        </div>
+        <div class="ask-foot">Four more questions, then up to three games that fit. No sign up.</div>
       </div>
     </section>
 
     <section id="videos" aria-labelledby="videos-h">
       <div class="sec-head">
-        <h2 id="videos-h">Latest<br>videos</h2>
-        <p>Short, honest looks at what mobile games really cost. Every game in the clip is linked to its store.</p>
+        <h2 id="videos-h">Saw it in<br>a video?</h2>
+        <p>Every game from our clips is here, with its real price and a direct link to your store.</p>
       </div>
       <div class="vid-grid">
 {chr(10).join(render_video(v, games, site) for v in videos)}
       </div>
     </section>
 
-    <div class="stats">
-      <div class="stat"><b>{len(games):02d}</b><span>Games tested &amp; indexed</span></div>
-      <div class="stat"><b class="acc">00</b><span>Paid scores. Ever.</span></div>
-      <div class="stat"><b>05</b><span>Fair-Play checks per game</span></div>
-      <div class="stat"><b>100%</b><span>Own games labeled</span></div>
-    </div>
-
     <section id="radar" aria-labelledby="radar-h">
-      <div class="strip"><span><b>Radar</b> // {esc(issue_vol)} · Fair-Play Mobile Game Database</span><span class="acc">We play before we post</span></div>
+      <div class="strip"><span><b>Radar</b> // {esc(issue_vol)} · {len(games)} games, one honest check</span><span class="acc">We play before we post</span></div>
       <div class="sec-head">
-        <h2 id="radar-h">Tested<br>Radar Picks</h2>
-        <p>Compare real unlock prices, offline support and ad load at a glance, or open any game's dedicated Fair-Play review page.</p>
+        <h2 id="radar-h">What they<br>really cost</h2>
+        <p>Price, ads, waiting times, offline play and pay to win, checked the same way for every game. Tap a name for the full review.</p>
       </div>
 
 {render_comparison_table(games)}
@@ -1289,6 +1285,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
       </div>
 
 {radar_cards}
+      <button class="btn show-more" id="showMore" type="button">Show {len(games) - 5} more games</button>
 
       <div class="vote">
         <h3>Which one <em>first?</em></h3>
@@ -1299,20 +1296,14 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
       </div>
 
       <div class="hubs" aria-label="Browse curated hubs">
-        <a class="hub-card" href="game-finder.html">
-          <div class="kicker">Game Finder · 5 questions</div>
-          <h3>Not sure what to play?</h3>
-          <p>Answer five quick questions and get up to three games we played, each with its price label, honest minus and store link.</p>
-          <span class="go">Find my game →</span>
-        </a>
         <a class="hub-card" href="offline-games.html">
-          <div class="kicker">Curated Hub · Plays Offline</div>
+          <div class="kicker">No internet needed</div>
           <h3>Best Offline Mobile Games ({esc(site['hero_year'])})</h3>
           <p>iOS and Android games that play without internet, with a clear note on what still needs it. Good for flights, commutes and dead zones.</p>
           <span class="go">Explore {offline_count} offline picks →</span>
         </a>
         <a class="hub-card" href="no-pay-to-win.html">
-          <div class="kicker">Curated Hub · Clean 5/5 Standard</div>
+          <div class="kicker">Skill beats money</div>
           <h3>No Pay-to-Win Mobile Games ({esc(site['hero_year'])})</h3>
           <p>Zero energy timers, zero wallet walls, zero forced ads between rounds. Pay once or play free with honest terms.</p>
           <span class="go">Explore {nop2w_count} clean picks →</span>
@@ -1323,7 +1314,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     <section id="news" aria-labelledby="news-h">
       <div class="sec-head">
         <h2 id="news-h">Pocket<br>News</h2>
-        <p>Weekly mobile game releases, PC-to-mobile ports, Apple Arcade drops and free deals. Pre-rendered statically every week with original source links.</p>
+        <p>New releases, price changes and the stories behind the games on your phone. Every story links to its original source.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter news">
         <button class="chip on" data-f="all">All</button>
@@ -1337,9 +1328,9 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
             <div class="meta-row"><span class="tag {esc(lead['cat_cls'])}">{esc(lead['cat_label'])}</span><span class="tag">{esc(ld_short)}</span><span class="tag">iOS · Android</span></div>
             <h3>{esc(lead['title'])}</h3>
             <p>{esc(lead['summary'])}</p>
-            <div class="meta-row"><span class="tag g">{esc(lead['badge'])}</span><a class="src" href="{esc(lead['link'])}" target="_blank" rel="noopener">Source: {esc(lead['source'])} ↗</a></div>
+            <div class="meta-row">{news_badge(lead, " g")}<a class="src" href="{esc(lead['link'])}" target="_blank" rel="noopener">Source: {esc(lead['source'])} ↗</a></div>
           </div>
-          <div class="lead-box" aria-hidden="true"><b>{esc(lead.get('box_num', '01'))}</b><span>{esc(lead.get('box_label', 'Top story'))}</span><span style="color:var(--muted)">{esc(lead.get('box_sub', today_iso))}</span></div>
+          <div class="lead-box" aria-hidden="true"><b>{esc(ld_short)}</b><span>Top story this week</span></div>
         </article>
         <ol class="stream">
 {chr(10).join(stream_items)}
@@ -1355,7 +1346,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         <p>App Store and Google Play ratings tell you if a game is fun. They don't tell you when it starts asking for money. This does.</p>
       </div>
       <div class="fp-grid">
-        <div class="fp"><i>01</i><h4>Price</h4><p>Free, free trial, premium or subscription — and the real unlock price.</p></div>
+        <div class="fp"><i>01</i><h4>Price</h4><p>Free, free trial, premium or subscription, and what the full game really costs.</p></div>
         <div class="fp"><i>02</i><h4>Ads</h4><p>None, optional rewarded ads, or forced ads between rounds.</p></div>
         <div class="fp"><i>03</i><h4>Timers</h4><p>Energy bars, cooldowns or wait-or-pay walls.</p></div>
         <div class="fp"><i>04</i><h4>Offline</h4><p>Does it run on a plane, on the metro, in airplane mode?</p></div>
@@ -1479,7 +1470,7 @@ def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) 
 
     <div class="sec-head">
       <h1>{esc(g['name'])}<br>Fair-Play Review</h1>
-      <p>Tested on mobile on {esc(g['tested_date'])}. {updated_stamp(game_updated(g))}. Separate fun score ({esc(g['score'])}/5) and monetization verdict ({esc(g['grade'])}). <a href="../how-we-test.html" style="color:var(--accent)">How we test</a></p>
+      <p>Played on a phone on {esc(pretty_date(g['tested_date']))}. {updated_stamp(game_updated(g))}. Fun score {esc(g['score'])}/5, money check: {esc(g['grade'])}. <a href="../how-we-test.html" style="color:var(--accent)">How we test</a></p>
       {render_stores(g["slug"], g["name"], True, True, "big")}
     </div>
 

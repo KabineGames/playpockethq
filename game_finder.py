@@ -11,6 +11,9 @@ No cookies, no storage, no third-party scripts beyond the site's Cloudflare beac
 from __future__ import annotations
 
 import json
+from pathlib import Path
+
+from site_look import LOOK_JS
 
 # Soft ranking only. Tags come from games.json.
 MOOD_TAGS = {
@@ -55,6 +58,8 @@ def catalog(games: list[dict]) -> list[dict]:
         out.append(
             {
                 "slug": g["slug"],
+                "cover": g["cover_src"],
+                "thumb": f"media/thumb/{g['slug']}.webp" if (Path(__file__).resolve().parent / "media" / "thumb" / f"{g['slug']}.webp").exists() else g["cover_src"],
                 "name": g["name"],
                 "genre": g["genre"],
                 "score": g["score"],
@@ -86,24 +91,35 @@ PAGE_CSS = r"""
     .gf-q { font-size: clamp(26px, 6.4vw, 40px); font-weight: 900; letter-spacing: -.03em; line-height: 1.02; margin-bottom: 8px; }
     .gf-hint { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
     .gf-opts { display: grid; gap: 10px; max-width: 640px; }
-    .gf-opt { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 18px; min-height: 58px; background: var(--surface); color: var(--fg); border: 1px solid var(--line-strong); font: 600 16px/1.3 var(--sans); cursor: pointer; transition: .15s; }
+    .gf-opt { display: flex; justify-content: space-between; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 18px 20px; min-height: 64px; color: var(--fg); font-family: var(--sans); font-size: 17px; font-weight: 700; cursor: pointer; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.02) 50%, rgba(30,215,96,.09)), #0B100D; box-shadow: inset 0 1px 0 rgba(255,255,255,.15); transition: .15s; }
     .gf-opt span { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .1em; }
-    .gf-opt:hover, .gf-opt:focus-visible { border-color: var(--accent); background: var(--surface-2); }
+    .gf-opt:hover, .gf-opt:focus-visible { border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 26px rgba(30,215,96,.3); transform: translateX(3px); }
     .gf-back { margin-top: 18px; background: none; border: 0; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: 10px 0; }
     .gf-back:hover { color: var(--fg); }
     .gf-res-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
     .gf-res-head h2 { font-size: clamp(28px, 6vw, 44px); font-weight: 900; letter-spacing: -.04em; line-height: .98; text-transform: uppercase; }
     .gf-answers { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); line-height: 1.7; }
-    .gf-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); }
-    .gf-card { padding: 22px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; background: var(--surface); }
-    .gf-card:last-child { border-right: 0; }
+    .gf-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gf-card { padding: 14px; border: 1px solid rgba(120,255,170,.24); border-radius: 20px; display: flex; flex-direction: column; gap: 12px; background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(12,17,14,.95) 24%, rgba(9,13,11,.97) 76%, rgba(30,215,96,.14)), #0B100D; }
+    .gf-pic { display: block; border-radius: 13px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+    .gf-pic img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 30%; }
+
+    /* The question on one side, every game we played on the other: the ones that do not fit go dark */
+    .gf-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+    .gf-pool { border: 1px solid rgba(120,255,170,.22); border-radius: 22px; padding: 18px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(13,18,15,.94) 30%, rgba(30,215,96,.12)), #0B100D; box-shadow: 0 24px 60px -34px rgba(30,215,96,.6); }
+    .gf-left { display: flex; align-items: baseline; gap: 10px; font-size: 15px; font-weight: 600; color: var(--soft); margin-bottom: 14px; }
+    .gf-left b { font-size: 34px; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+    .gf-wall { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+    .gf-wall span { position: relative; display: block; border-radius: 10px; overflow: hidden; border: 1px solid rgba(30,215,96,.65); box-shadow: 0 0 16px -4px rgba(30,215,96,.65); transition: opacity .45s, filter .45s, border-color .45s, box-shadow .45s, transform .45s; }
+    .gf-wall img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; object-position: 50% 30%; }
+    .gf-wall .out { opacity: .26; filter: grayscale(1); border-color: var(--line-strong); box-shadow: none; transform: scale(.93); }
     .gf-rank { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--accent); text-transform: uppercase; }
     .gf-rank.near { color: var(--warn); }
     .gf-card h3 { font-size: 24px; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; }
     .gf-card h3 a { text-decoration: none; }
     .gf-card h3 a:hover { color: var(--accent); }
     .gf-genre { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-    .gf-pay { font-family: var(--mono); font-size: 12px; color: var(--soft); border: 1px solid var(--line-strong); padding: 8px 10px; }
+    .gf-pay { font-family: var(--mono); font-size: 12px; color: var(--soft); border: 1px solid rgba(120,255,170,.22); border-radius: 10px; padding: 9px 12px; }
     .gf-why { font-size: 14.5px; line-height: 1.55; color: var(--fg); }
     .gf-why b { color: var(--accent); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; display: block; margin-bottom: 4px; }
     .gf-card .minus { margin: 0; }
@@ -118,8 +134,8 @@ PAGE_CSS = r"""
     .gf-note a { color: var(--accent); }
     @media (max-width: 860px) {
       .gf-list { grid-template-columns: 1fr; }
-      .gf-card { border-right: 0; border-bottom: 1px solid var(--line); }
-      .gf-card:last-child { border-bottom: 0; }
+      .gf-stage { grid-template-columns: 1fr; gap: 18px; }
+      .gf-pool { padding: 14px; order: -1; }
     }
     @media (max-width: 640px) {
       .gf { padding: 18px var(--pad) 26px; }
@@ -128,7 +144,14 @@ PAGE_CSS = r"""
       .gf-progress { margin-bottom: 10px; }
       .gf-bar { margin-bottom: 18px; }
       .gf-hint { margin-bottom: 14px; }
-      .gf-opt { padding: 14px 16px; min-height: 54px; }
+      .gf-opt { padding: 14px 16px; min-height: 56px; font-size: 16px; }
+      .gf-left { margin-bottom: 10px; font-size: 14px; }
+      .gf-left b { font-size: 26px; }
+      .gf-stage { gap: 14px; }
+      .gf-pool { padding: 11px 12px; border-radius: 16px; }
+      .gf-wall { grid-template-columns: repeat(12, 1fr); gap: 4px; }
+      .gf-wall img { aspect-ratio: 3/4; }
+      .gf-wall span { border-radius: 5px; }
       .gf-share .btn { flex: 1 1 100%; justify-content: space-between; }
     }
 """
@@ -251,6 +274,26 @@ PAGE_JS = r"""
     return out;
   }
 
+  // Every game, with the ones the answers so far rule out going dark
+  var wasIn = null;
+  function pool() {
+    var a = {}, n = 0, box = el('div', 'gf-pool'), top = el('div', 'gf-left'), wall = el('div', 'gf-wall'), now = {};
+    answers.forEach(function (x, i) { a[Q[i].key] = Q[i].opts[x][0]; });
+    GAMES.forEach(function (g) {
+      var ok = passes(g, a), s = el('span'), im = el('img');
+      now[g.slug] = ok; if (ok) n++;
+      im.src = g.thumb; im.alt = g.name; im.width = 232; im.height = 309; s.title = g.name; s.appendChild(im); wall.appendChild(s);
+      var before = wasIn ? wasIn[g.slug] : true;
+      if (!before) s.className = 'out';
+      if (before !== ok) requestAnimationFrame(function () { requestAnimationFrame(function () { s.className = ok ? '' : 'out'; }); });
+    });
+    wasIn = now;
+    top.appendChild(el('b', '', String(n)));
+    top.appendChild(el('span', '', n === 0 ? 'fit everything. We will show the closest ones.' : answers.length ? 'of ' + GAMES.length + ' games still fit' : 'games in the pool. Answer and watch it shrink.'));
+    box.appendChild(top); box.appendChild(wall);
+    return box;
+  }
+
   function showQuestion() {
     var i = answers.length;
     app.innerHTML = '';
@@ -261,8 +304,9 @@ PAGE_JS = r"""
     var bar = el('div', 'gf-bar'), fill = el('i');
     fill.style.width = (i / Q.length * 100) + '%';
     bar.appendChild(fill); app.appendChild(bar);
-    var h = el('h2', 'gf-q', Q[i].q); h.tabIndex = -1; app.appendChild(h);
-    app.appendChild(el('p', 'gf-hint', Q[i].hint));
+    var stage = el('div', 'gf-stage'), side = el('div'); stage.appendChild(side); app.appendChild(stage);
+    var h = el('h2', 'gf-q', Q[i].q); h.tabIndex = -1; side.appendChild(h);
+    side.appendChild(el('p', 'gf-hint', Q[i].hint));
     var opts = el('div', 'gf-opts'); opts.setAttribute('role', 'group'); opts.setAttribute('aria-label', Q[i].q);
     Q[i].opts.forEach(function (o, n) {
       var b = el('button', 'gf-opt'); b.type = 'button';
@@ -271,11 +315,12 @@ PAGE_JS = r"""
       b.addEventListener('click', function () { answers.push(n); answers.length === Q.length ? finish() : showQuestion(); });
       opts.appendChild(b);
     });
-    app.appendChild(opts);
+    side.appendChild(opts);
+    stage.appendChild(pool());
     if (i > 0) {
       var back = el('button', 'gf-back', '← Back'); back.type = 'button';
       back.addEventListener('click', function () { answers.pop(); showQuestion(); });
-      app.appendChild(back);
+      side.appendChild(back);
     }
     h.focus({ preventScroll: true });
   }
@@ -315,6 +360,7 @@ PAGE_JS = r"""
       var list = el('div', 'gf-list');
       picks.forEach(function (g, n) {
         var c = el('article', 'gf-card');
+        var pl = el('a', 'gf-pic'), pi = el('img'); pl.href = 'games/' + g.slug + '.html'; pi.src = g.cover; pi.alt = g.name; pi.width = 464; pi.height = 348; pl.appendChild(pi); c.appendChild(pl);
         c.appendChild(el('div', 'gf-rank' + (g._miss ? ' near' : ''), g._miss ? 'Close match' : '#' + (n + 1) + ' for you'));
         var h3 = el('h3'), link = el('a', '', g.name); link.href = 'games/' + g.slug + '.html'; h3.appendChild(link); c.appendChild(h3);
         c.appendChild(el('div', 'gf-genre', g.genre));
@@ -343,7 +389,7 @@ PAGE_JS = r"""
       btn('Copy link', false, copy);
       btn('Download card (PNG)', false, function () { drawCard(picks); });
     }
-    btn('Start over', false, function () { answers = []; try { history.replaceState(null, '', location.pathname); } catch (e) {} showQuestion(); });
+    btn('Start over', false, function () { answers = []; wasIn = null; try { history.replaceState(null, '', location.pathname); } catch (e) {} showQuestion(); });
     function copy() {
       var done = function () { msg.textContent = 'Link copied'; };
       if (navigator.clipboard) navigator.clipboard.writeText(shareUrl).then(done, function () { msg.textContent = shareUrl; });
@@ -374,7 +420,7 @@ PAGE_JS = r"""
     var ctx = cv.getContext('2d');
     var go = function () {
       ctx.fillStyle = '#080A09'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,.07)';
+      ctx.fillStyle = 'rgba(30,215,96,.30)';
       for (var gx = 14; gx < W; gx += 36) for (var gy = 14; gy < H; gy += 36) ctx.fillRect(gx, gy, 2, 2);
       var glow = ctx.createRadialGradient(0, 0, 0, 0, 0, 700);
       glow.addColorStop(0, 'rgba(30,215,96,.16)'); glow.addColorStop(1, 'rgba(30,215,96,0)');
@@ -431,7 +477,10 @@ PAGE_JS = r"""
   window.ppDrawCard = drawCard;
 
   var start = parseCode(new URLSearchParams(location.search).get('a'));
-  if (start) { answers = start; showResults(); } else showQuestion();
+  // The homepage asks the first question itself and links here with that one answer (?a=1)
+  var first = /^[1-9]$/.test(new URLSearchParams(location.search).get('a') || '') ? +new URLSearchParams(location.search).get('a') - 1 : -1;
+  if (start) { answers = start; showResults(); }
+  else { if (first > -1 && first < Q[0].opts.length) answers = [first]; showQuestion(); }
 })();
 </script>
 """
@@ -470,7 +519,7 @@ def build_game_finder_page(site, games, render_head, render_masthead, render_foo
     </nav>
     <div class="sec-head">
       <h1>Game <br>Finder</h1>
-      <p>Five quick questions, up to three games. We played and scored all {len(cat)} games in the pool.</p>
+      <p>Tell us how you play and we find you a game. Five quick questions, and we have played every game in here ourselves.</p>
     </div>
     <section class="gf" id="gf" aria-live="polite">
       <noscript><p class="gf-hint">The Game Finder needs JavaScript. You can still browse <a href="./#radar" style="color:var(--accent)">all tested games</a>.</p></noscript>
@@ -480,6 +529,7 @@ def build_game_finder_page(site, games, render_head, render_masthead, render_foo
     </section>
 {render_footer(site)}
 {js}
+{LOOK_JS}
 </body>
 </html>
 """

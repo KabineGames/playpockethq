@@ -85,8 +85,8 @@ def make_thumb(g):
     im.save(out, quality=78, method=6); return out
 
 def make_home(site, games):
-    """Share image for the homepage: headline plus the newest three games, same order as the site."""
-    from build_site import newest_issue
+    """Share image for the homepage: headline plus the three highest scores, same as the hero."""
+    from build_site import top_games, newest_first
     im = base(); d = ImageDraw.Draw(im)
     L, sh = 70, 400
     d.ellipse((L, 52, L+14, 66), fill=GREEN)
@@ -99,9 +99,11 @@ def make_home(site, games):
         else: lines.append(cur); cur = w
     lines.append(cur); y = 150
     for ln in lines: d.text((L, y), ln, font=tf, fill=WHITE); y += 88
+    yr = f"[ {site['hero_year']} ]"; tw = d.textlength(yr, font=tf)
+    d.rounded_rectangle((L, y+10, L+tw+28, y+100), radius=10, fill=GREEN); d.text((L+14, y+6), yr, font=tf, fill=BG)
     d.text((L, H-78), "playpockethq.com", font=font("arialbd.ttf", 28), fill=GREEN)
     x = W - 70
-    for g in reversed(newest_issue(games)[:3]):
+    for g in reversed(top_games(newest_first(games))):
         shot = Image.open(ROOT / g["cover_src"]).convert("RGB"); sw = round(shot.width * sh / shot.height)
         sw = min(sw, 205); shot = shot.resize((round(shot.width * sh / shot.height), sh), Image.LANCZOS)
         off = (shot.width - sw) // 2; shot = shot.crop((off, 0, off + sw, sh)); x -= sw

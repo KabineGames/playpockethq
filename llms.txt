@@ -2,7 +2,7 @@
 
 > Independent mobile game curation and news publication testing iOS & Android games for real unlock price, forced ads, energy timers, offline playability, and pay-to-win risk.
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 Method: every game is played on a real phone; PP Score (fun, out of 5, strict: 4.4 ceiling, rare stated exceptions: Subway Surfers City 4.6) is separate from a 5-point Fair-Play money check (price, ads, timers, offline, pay-to-win). Games below 3.0 are not listed; from 3.0 up every game gets an honest score, good or not. Our own studio's games are labeled as ads and never scored. Full method: https://playpockethq.com/how-we-test.html
 

@@ -7,6 +7,7 @@ exclude:
   - agent.py
   - build_site.py
   - game_finder.py
+  - site_look.py
   - site_guard.py
   - indexnow_ping.py
   - make_og.py
