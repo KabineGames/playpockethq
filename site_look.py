@@ -18,7 +18,7 @@ LOOK_CSS = r"""
       radial-gradient(46vw 46vh at -8% 38%, rgba(30,215,96,.13), transparent 70%),
       radial-gradient(60vw 40vh at 62% 112%, rgba(30,215,96,.15), transparent 70%); }
     body::after { z-index: -2; background-image: radial-gradient(rgba(30,215,96,.29) 1.1px, transparent 1.6px); background-size: 26px 26px; background-position: 13px 13px; }
-    .frame::before { z-index: -1; background-image: radial-gradient(rgba(120,255,170,.72) 1.3px, rgba(30,215,96,.16) 2px, transparent 3px); background-size: 26px 26px; background-position: 13px 13px;
+    .frame::before { z-index: -1; background-image: radial-gradient(rgba(120,255,170,1) 1.5px, rgba(30,215,96,.34) 2.2px, transparent 3.6px); background-size: 26px 26px; background-position: 13px 13px;
       -webkit-mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); }
     .frame { max-width: 1240px; background: linear-gradient(180deg, rgba(8,10,9,.30), rgba(8,10,9,.52)); border-color: rgba(30,215,96,.14); }
 
@@ -52,7 +52,7 @@ LOOK_CSS = r"""
     /* ---------- Hero, desktop: promise on the left, a fan of covers on the right ---------- */
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-bottom: 1px solid var(--line); }
     /* a soft dark patch under the words: dots and pointer light stay around them, not behind them */
-    .hero-copy { background: radial-gradient(78% 74% at 40% 50%, rgba(8,10,9,.86) 52%, transparent); }
+    .hero-copy { background: radial-gradient(78% 74% at 40% 50%, rgba(8,10,9,.62) 52%, transparent); }
     .hero-copy { padding: 48px 12px 40px var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 26px; }
     .hero h1 { font-size: clamp(38px, 5vw, 72px); font-weight: 900; letter-spacing: -.045em; line-height: .93; text-transform: uppercase; margin-top: 18px; }
     .year { display: inline-block; background: linear-gradient(180deg, #45F08A, var(--accent)); color: var(--accent-ink); padding: 0 .14em; margin-top: .08em; border-radius: .08em; box-shadow: 0 0 46px rgba(30,215,96,.5); }
@@ -119,6 +119,18 @@ LOOK_CSS = r"""
       .cover-card:nth-child(n+4) .cover-tag, .cover-card:nth-child(n+4) .stores { display: none; }
     }
     @media (min-width: 981px) and (max-width: 1240px) { .cover-card .stores { flex-direction: column; } }
+    /* a game you hold sideways says so on its screen */
+    .side { position: absolute; z-index: 2; left: 50%; bottom: 4.5%; transform: translateX(-50%); padding: 4px 9px; border-radius: 99px; background: rgba(6,9,7,.84); border: 1px solid rgba(120,255,170,.34); color: #EAF7EF; font-family: var(--mono); font-size: 10px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+    .reel .side, .reel.spin .side { display: none; }
+    .reel.land:not(.spin) .side { display: block; }
+    @media (min-width: 981px) { .cover-card:nth-child(n+4) .side { display: none; } }
+    @media (min-width: 981px) and (max-width: 1240px) {
+      .cover-card:nth-child(n+4) { padding: 8px; }
+      .cover-card:nth-child(n+4) .cover-game { grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
+      .cover-card:nth-child(n+4) .cover-name { font-size: 12px; letter-spacing: -.03em; }
+      .cover-card:nth-child(n+4) .cover-top { gap: 5px; font-size: 10px; }
+      .cover-card:nth-child(n+4) .cover-top .new { padding: 1px 5px; font-size: 10px; }
+    }
     .deck-end { display: none; }
 
     /* ---------- Two ways to pick: shuffle, or the first Game Finder question ---------- */
@@ -311,7 +323,7 @@ LOOK_CSS = r"""
       .game-main.split { grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; }
       .media.port, .split > .media { width: 124px; }
       .media .phone { --r: 23px; --bz: 5px; }
-      .media-label { font-size: 9.5px; letter-spacing: .04em; margin-top: 8px; }
+      .media-label { font-size: 11px; letter-spacing: .02em; margin-top: 8px; color: var(--soft); }
       .split > p { align-self: start; font-size: 14px; line-height: 1.5; }
       .split > .stores .st { min-height: 50px; font-size: 13px; letter-spacing: .02em; }
       .mini-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -427,7 +439,7 @@ LOOK_JS = r"""
       reel.classList.remove('hit'); if (n) reel.classList.add('spin');
       (function step(i) {
         if (i >= n) {
-          reel.classList.remove('spin'); img.src = pick.c; img.alt = pick.n; draw(pick); void reel.offsetWidth; reel.classList.add('hit');
+          reel.classList.remove('spin'); img.src = pick.c; img.alt = pick.n; reel.classList.toggle('land', !!pick.l); draw(pick); void reel.offsetWidth; reel.classList.add('hit');
           seen[pick.s] = 1; var c = Object.keys(seen).length;
           note.textContent = c < list.length ? c + ' of ' + list.length + ' seen' : 'That was all ' + list.length + '. Go again?';
           btn.firstChild.textContent = 'Another one '; busy = false; return;

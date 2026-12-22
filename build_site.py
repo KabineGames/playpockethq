@@ -689,9 +689,9 @@ def render_masthead(site: dict, prefix: str = "", active: str = "") -> str:
 def render_footer(site: dict, prefix: str = "") -> str:
     return f"""    <div class="strip"><span><b>Newsletter</b> // PlayPocket Weekly</span><span>One email every Friday</span></div>
     <nav class="channels news-letter" aria-label="Newsletter">
-      <a class="channel-link" href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener"><span>Get 3 games that actually work offline<small>Tested in airplane mode, honest minus included. No spam, unsubscribe anytime.</small></span><span>Subscribe ↗</span></a>
+      <a class="channel-link" href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener"><span>Get 3 games that actually work offline<small>Real price and honest minus included. No spam, unsubscribe anytime.</small></span><span>Subscribe ↗</span></a>
     </nav>
-    <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>New hand-tested picks every week</span></div>
+    <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>Short clips, real prices</span></div>
     <nav class="channels" aria-label="Social channels">
       <a class="channel-link" href="{esc(site['instagram'])}" target="_blank" rel="noopener"><span>Instagram<small>Carousels &amp; Reels</small></span><span>↗</span></a>
       <a class="channel-link" href="{esc(site['youtube'])}" target="_blank" rel="noopener"><span>YouTube<small>Shorts &amp; gameplay</small></span><span>↗</span></a>
@@ -1139,12 +1139,13 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         srcset = f' srcset="{thumb} 240w, {esc(g["cover_src"])} 480w" sizes="(max-width: 980px) 170px, {"200px" if i < 3 else "40px"}"' if (ROOT / thumb).exists() else ""
         loading = 'fetchpriority="high"' if i < 3 else 'loading="lazy" decoding="async"'
         flag = "" if i < 3 else '<span class="new">New</span>'
+        side = '<span class="side">Plays sideways</span>' if g.get("landscape") else ""
         label = "Pushy shop" if g["grade_class"] == "watch" else g["grade"]  # "Watch" next to a score reads as "watch it"
         grade = f'<span class="g {esc(g["grade_class"])}">{esc(label)}</span>'
         cover_cards.append(
             f'        <div class="cover-card">\n'
             f'          <a class="cover-game" href="games/{esc(g["slug"])}.html">\n'
-            f'            <span class="phone"><img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="480" height="960" {loading} /></span>\n'
+            f'            <span class="phone"><img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="480" height="960" {loading} />{side}</span>\n'
             f'            <span class="cover-text"><span class="cover-name">{esc(g["name"].split(": ")[0])}</span>\n'
             f'            <span class="cover-top"><b><i>{esc(g["score"])}</i>/5</b>{flag or grade}</span>\n'
             f'            <span class="cover-tag">{esc(short_price(g))}</span></span>\n'
@@ -1155,7 +1156,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     first = best[0]
     shuffle_data = json.dumps(
         [{"s": g["slug"], "n": g["name"], "r": g["score"], "p": short_price(g), "m": g["honest_minus"], "c": g["cover_src"],
-          "i": bool(g.get("ios_url")), "a": bool(g.get("android_url")),
+          "l": bool(g.get("landscape")), "i": bool(g.get("ios_url")), "a": bool(g.get("android_url")),
           "t": f"media/thumb/{g['slug']}.webp" if (ROOT / f"media/thumb/{g['slug']}.webp").exists() else g["cover_src"]} for g in games],
         ensure_ascii=False,
     ).replace("</", "<\\/")
@@ -1234,7 +1235,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
 
     <section class="pick" aria-label="Pick a game">
       <div class="panel shuffle" id="shuffle">
-        <div class="reel phone"><img src="{esc(first['cover_src'])}" alt="{esc(first['alt'])}" width="480" height="960" loading="lazy" decoding="async" /></div>
+        <div class="reel phone{' land' if first.get('landscape') else ''}"><img src="{esc(first['cover_src'])}" alt="{esc(first['alt'])}" width="480" height="960" loading="lazy" decoding="async" /><span class="side">Plays sideways</span></div>
         <div class="head">
           <div class="kicker">One tap</div>
           <h2>Can't decide?<br>Shuffle.</h2>
@@ -1681,7 +1682,7 @@ def build_method_page(site: dict, games: list[dict]) -> str:
       <div class="fp"><i>01</i><h4>Price</h4><p>Free, free trial, premium or subscription, and the real unlock price.</p></div>
       <div class="fp"><i>02</i><h4>Ads</h4><p>None, optional rewarded ads, or forced ads between rounds.</p></div>
       <div class="fp"><i>03</i><h4>Timers</h4><p>Energy bars, cooldowns or wait-or-pay walls.</p></div>
-      <div class="fp"><i>04</i><h4>Offline</h4><p>We switch on airplane mode and see whether the game still runs.</p></div>
+      <div class="fp"><i>04</i><h4>Offline</h4><p>Yes means it plays without internet. If that is only the developer's word, the label says so. If nobody says, it reads Unclear.</p></div>
       <div class="fp"><i>05</i><h4>Pay-to-win</h4><p>Can money buy power over other players or past real skill?</p></div>
     </div>
     <div class="grades">

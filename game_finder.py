@@ -61,7 +61,7 @@ def catalog(games: list[dict]) -> list[dict]:
                 "cover": g["cover_src"],
                 "thumb": f"media/thumb/{g['slug']}.webp" if (Path(__file__).resolve().parent / "media" / "thumb" / f"{g['slug']}.webp").exists() else g["cover_src"],
                 "name": g["name"],
-                "genre": g["genre"],
+                "genre": g["genre"] + (" · plays sideways" if g.get("landscape") else ""),
                 "score": g["score"],
                 "grade": g["grade"],
                 "gradeClass": g["grade_class"],
