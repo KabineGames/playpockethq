@@ -118,7 +118,7 @@ LOOK_CSS = r"""
       .cover-card:nth-child(n+4) .cover-top { font-size: 11px; }
       .cover-card:nth-child(n+4) .cover-tag, .cover-card:nth-child(n+4) .stores { display: none; }
     }
-    @media (min-width: 981px) and (max-width: 1240px) { .cover-card .stores { flex-direction: column; } }
+    @media (max-width: 1240px) { .cover-card .stores { flex-direction: column; } }
     /* a game you hold sideways says so on its screen */
     .side { position: absolute; z-index: 2; left: 50%; bottom: 4.5%; transform: translateX(-50%); padding: 4px 9px; border-radius: 99px; background: rgba(6,9,7,.84); border: 1px solid rgba(120,255,170,.34); color: #EAF7EF; font-family: var(--mono); font-size: 10px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
     .reel .side, .reel.spin .side { display: none; }
