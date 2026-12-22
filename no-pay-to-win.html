@@ -88,7 +88,7 @@
               "https://apps.apple.com/app/id1206723870",
               "https://play.google.com/store/apps/details?id=com.DanVogt.DATAWING"
             ],
-            "image": "https://playpockethq.com/media/datawing_still.jpg",
+            "image": "https://playpockethq.com/media/screen/data-wing.webp",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -133,7 +133,7 @@
               "https://apps.apple.com/app/id6444525702",
               "https://play.google.com/store/apps/details?id=com.poncle.vampiresurvivors"
             ],
-            "image": "https://playpockethq.com/media/vampiresurvivors_still.jpg",
+            "image": "https://playpockethq.com/media/screen/vampire-survivors.webp",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -178,7 +178,7 @@
               "https://apps.apple.com/app/id6738703497",
               "https://play.google.com/store/apps/details?id=com.devolverdigital.ballxpit"
             ],
-            "image": "https://playpockethq.com/media/ballxpit_still.jpg",
+            "image": "https://playpockethq.com/media/screen/ball-x-pit.webp",
             "offers": {
               "@type": "Offer",
               "price": "9.99",
@@ -223,7 +223,7 @@
               "https://apps.apple.com/app/id1006393168",
               "https://play.google.com/store/apps/details?id=air.com.midjiwan.polytopia"
             ],
-            "image": "https://playpockethq.com/media/polytopia_still.jpg",
+            "image": "https://playpockethq.com/media/screen/polytopia.webp",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -268,7 +268,7 @@
               "https://apps.apple.com/app/id6475040075",
               "https://play.google.com/store/apps/details?id=com.toppluva.grandmountain2"
             ],
-            "image": "https://playpockethq.com/media/grandmountain2_still.jpg",
+            "image": "https://playpockethq.com/media/screen/grand-mountain-adventure-2.webp",
             "offers": {
               "@type": "Offer",
               "price": "7.99",
@@ -313,7 +313,7 @@
               "https://apps.apple.com/app/id1406710800",
               "https://play.google.com/store/apps/details?id=com.chucklefish.stardewvalley"
             ],
-            "image": "https://playpockethq.com/media/stardewvalley_still.jpg",
+            "image": "https://playpockethq.com/media/screen/stardew-valley.webp",
             "offers": {
               "@type": "Offer",
               "price": "4.99",
@@ -695,12 +695,12 @@
     body { background: none; }
     body::before, body::after, .frame::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; pointer-events: none; }
     body::before { z-index: -3; background:
-      radial-gradient(58vw 52vh at 88% -8%, rgba(30,215,96,.26), transparent 70%),
+      radial-gradient(58vw 52vh at 88% -8%, rgba(30,215,96,.20), transparent 70%),
       radial-gradient(46vw 46vh at -8% 38%, rgba(30,215,96,.13), transparent 70%),
       radial-gradient(60vw 40vh at 62% 112%, rgba(30,215,96,.15), transparent 70%); }
-    body::after { z-index: -2; background-image: radial-gradient(rgba(30,215,96,.42) 1.15px, transparent 1.7px); background-size: 26px 26px; background-position: 13px 13px; }
-    .frame::before { z-index: -1; background-image: radial-gradient(rgba(120,255,170,1) 1.5px, rgba(30,215,96,.35) 2.2px, transparent 3.6px); background-size: 26px 26px; background-position: 13px 13px;
-      -webkit-mask-image: radial-gradient(250px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); mask-image: radial-gradient(250px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); }
+    body::after { z-index: -2; background-image: radial-gradient(rgba(30,215,96,.29) 1.1px, transparent 1.6px); background-size: 26px 26px; background-position: 13px 13px; }
+    .frame::before { z-index: -1; background-image: radial-gradient(rgba(120,255,170,.72) 1.3px, rgba(30,215,96,.16) 2px, transparent 3px); background-size: 26px 26px; background-position: 13px 13px;
+      -webkit-mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); }
     .frame { max-width: 1240px; background: linear-gradient(180deg, rgba(8,10,9,.30), rgba(8,10,9,.52)); border-color: rgba(30,215,96,.14); }
 
     /* ---------- Header and glass tabs ---------- */
@@ -732,6 +732,8 @@
 
     /* ---------- Hero, desktop: promise on the left, a fan of covers on the right ---------- */
     .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-bottom: 1px solid var(--line); }
+    /* a soft dark patch under the words: dots and pointer light stay around them, not behind them */
+    .hero-copy { background: radial-gradient(78% 74% at 40% 50%, rgba(8,10,9,.86) 52%, transparent); }
     .hero-copy { padding: 48px 12px 40px var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 26px; }
     .hero h1 { font-size: clamp(38px, 5vw, 72px); font-weight: 900; letter-spacing: -.045em; line-height: .93; text-transform: uppercase; margin-top: 18px; }
     .year { display: inline-block; background: linear-gradient(180deg, #45F08A, var(--accent)); color: var(--accent-ink); padding: 0 .14em; margin-top: .08em; border-radius: .08em; box-shadow: 0 0 46px rgba(30,215,96,.5); }
@@ -739,58 +741,65 @@
     .hero-sub b { color: var(--fg); font-weight: 600; }
     .hero .btn { padding: 17px 20px; font-size: 13px; }
     .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .trust div { padding: 13px 12px; border: 1px solid rgba(120,255,170,.16); border-radius: 14px; background: rgba(13,17,15,.72); }
+    .trust a { padding: 13px 12px; border: 1px solid rgba(120,255,170,.16); border-radius: 14px; background: rgba(13,17,15,.72); }
     .trust b { display: block; font-size: 25px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
     .trust b.acc { color: var(--accent); }
     .trust span { display: block; margin-top: 7px; font-size: 12px; line-height: 1.3; color: var(--soft); }
 
-    .deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 0; align-content: center; padding: 40px 40px 34px 30px; }
-    .cover-card { position: relative; border-radius: 20px; padding: 9px; border: 1px solid rgba(120,255,170,.30);
-      background: linear-gradient(165deg, rgba(255,255,255,.15), rgba(16,24,20,.94) 26%, rgba(9,13,11,.97) 72%, rgba(30,215,96,.22)), #0B100D;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 50px -18px rgba(0,0,0,.95), 0 0 34px -10px rgba(30,215,96,.45);
-      transition: transform .28s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .2s; }
-    .cover-card:hover, .cover-card:focus-within { border-color: var(--accent); z-index: 5; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 30px 60px -18px rgba(0,0,0,.95), 0 0 50px -4px rgba(30,215,96,.6); }
+    /* ---------- One phone for every game screen ---------- */
+    .phone { --bz: 6px; --r: 30px; position: relative; display: block; aspect-ratio: 1/2; padding: var(--bz); border-radius: var(--r);
+      background: linear-gradient(135deg, #7E8B84, #2A322E 14%, #121614 38%, #0C0F0D 62%, #29312D 88%, #6D7973);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 3px #050706, 0 22px 44px -18px rgba(0,0,0,.95), 0 0 40px -12px rgba(30,215,96,.55); }
+    .phone img, .phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--bz)); background: #000; color: transparent; font-size: 0; }
+    .phone::before { content: ""; position: absolute; z-index: 2; top: calc(var(--bz) + 1.7%); left: 50%; width: 27%; height: 2.7%; transform: translateX(-50%); border-radius: 99px; background: #000; box-shadow: inset -5px 0 0 -3px #16211c; pointer-events: none; }
+    /* side buttons */
+    .phone::after { content: ""; position: absolute; inset: 0 -2px; pointer-events: none; background:
+      linear-gradient(#56625B, #39423D) 0 17%/2px 4% no-repeat, linear-gradient(#56625B, #39423D) 0 26%/2px 8% no-repeat, linear-gradient(#56625B, #39423D) 0 37%/2px 8% no-repeat, linear-gradient(#56625B, #39423D) 100% 28%/2px 12% no-repeat; }
+
+    /* words and buttons stay above the soft shadow a phone throws */
+    .cover-text, .cover-card .stores, .vid-text, .media-label { position: relative; z-index: 1; }
+
+    .deck { display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: 24px 14px; align-content: center; padding: 34px 40px 28px 26px; }
+    .cover-card { position: relative; min-width: 0; }
     .cover-game { display: block; text-decoration: none; }
-    .cover-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 5px 9px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--soft); }
+    .cover-card .phone { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
+    .cover-card:hover .phone, .cover-card:focus-within .phone { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #050706, 0 28px 54px -18px rgba(0,0,0,.95), 0 0 60px -6px rgba(30,215,96,.75); }
+    .cover-text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: center; margin-top: 14px; }
+    .cover-name { grid-column: 1 / -1; font-size: 17px; font-weight: 900; letter-spacing: -.025em; line-height: 1.08; }
+    .cover-game:hover .cover-name { color: var(--accent); }
+    .cover-top { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--soft); }
     .cover-top b { color: var(--fg); font-weight: 600; white-space: nowrap; }
     .cover-top b i { font-style: normal; color: var(--accent); }
     .cover-top .g { font-weight: 600; color: #7CF7AC; }
     .cover-top .g.watch, .cover-top .g.trap { color: var(--warn); }
-    .cover-top .new { background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 2px 7px; border-radius: 6px; }
-    .cover-pic { position: relative; display: block; border-radius: 13px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(255,255,255,.10); }
-    .cover-pic img { width: 100%; height: auto; aspect-ratio: 464/640; object-fit: cover; object-position: 50% 30%; }
-    .cover-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,.10), transparent 22%, transparent 52%, rgba(4,7,5,.93)); }
-    .cover-name { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 11px; font-size: 19px; font-weight: 900; letter-spacing: -.02em; line-height: 1.06; text-shadow: 0 2px 12px rgba(0,0,0,.9); }
-    .cover-tag { display: block; margin-top: 9px; padding: 7px 8px; text-align: center; font-family: var(--mono); font-size: 11px; font-weight: 600; line-height: 1.3; color: #7CF7AC; border: 1px solid rgba(30,215,96,.36); background: rgba(30,215,96,.09); border-radius: 10px; }
-    .cover-card .stores { margin-top: 8px; flex-wrap: nowrap; }
-    .cover-card .st { padding: 9px 4px; font-size: 10px; letter-spacing: 0; min-width: 0; }
+    .cover-top .new { background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 11px; padding: 1px 7px; border-radius: 6px; }
+    .cover-tag { grid-column: 1 / -1; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--soft); }
+    .cover-card .stores { margin-top: 10px; flex-wrap: nowrap; gap: 6px; }
+    .cover-card .st { padding: 9px 2px; font-size: 10px; letter-spacing: 0; min-width: 0; }
 
     @media (min-width: 981px) {
-      .cover-card:nth-child(1) { order: 2; z-index: 3; margin: 0 -9px; }
-      .cover-card:nth-child(2) { order: 1; transform: rotate(-5deg) translate(-7px, 14px); align-self: center; }
-      .cover-card:nth-child(3) { order: 3; transform: rotate(5deg) translate(7px, 14px); align-self: center; }
-      .cover-card:nth-child(1):hover { transform: translateY(-8px); }
-      .cover-card:nth-child(2):hover, .cover-card:nth-child(2):focus-within { transform: rotate(-1deg) translate(-2px, 2px) scale(1.04); }
-      .cover-card:nth-child(3):hover, .cover-card:nth-child(3):focus-within { transform: rotate(1deg) translate(2px, 2px) scale(1.04); }
-      .cover-card:nth-child(2) .cover-name, .cover-card:nth-child(3) .cover-name { font-size: 16px; }
-      .cover-card:nth-child(3) .cover-name { left: 16px; }
-      .cover-card:nth-child(3) .cover-top { padding-left: 14px; }
-      .cover-card:nth-child(2) .stores, .cover-card:nth-child(3) .stores { flex-direction: column; gap: 5px; }
-      .cover-card:nth-child(1) .cover-name { font-size: 23px; }
+      .cover-card:nth-child(1) { order: 2; z-index: 3; }
+      .cover-card:nth-child(2) { order: 1; align-self: end; }
+      .cover-card:nth-child(3) { order: 3; align-self: end; }
+      .cover-card:nth-child(1) .phone { --r: 36px; --bz: 7px; }
+      .cover-card:nth-child(2) .phone { transform: rotate(-5deg) translate(5px, -6px); }
+      .cover-card:nth-child(3) .phone { transform: rotate(5deg) translate(-5px, -6px); }
+      .cover-card:nth-child(1):hover .phone { transform: translateY(-8px); }
+      .cover-card:nth-child(2):hover .phone, .cover-card:nth-child(2):focus-within .phone { transform: rotate(-1deg) translate(0, -10px) scale(1.03); }
+      .cover-card:nth-child(3):hover .phone, .cover-card:nth-child(3):focus-within .phone { transform: rotate(1deg) translate(0, -10px) scale(1.03); }
+      .cover-card:nth-child(1) .cover-name { font-size: clamp(15px, 1.33vw, 19px); }
       /* the three newest, small */
-      .cover-card:nth-child(n+4) { order: 4; margin: 0 5px; padding: 8px; border-radius: 14px; }
-      .cover-card:nth-child(n+4):hover { transform: translateY(-4px); }
-      .cover-card:nth-child(n+4) .cover-game { display: grid; grid-template-columns: 58px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 11px; align-items: center; }
-      .cover-card:nth-child(n+4) .cover-pic { grid-row: 1 / 3; grid-column: 1; overflow: visible; background: none; box-shadow: none; position: static; }
-      .cover-card:nth-child(n+4) .cover-pic img { aspect-ratio: 1/1; border-radius: 10px; }
-      .cover-card:nth-child(n+4) .cover-pic::after { display: none; }
-      .cover-card:nth-child(n+4) .cover-top { grid-column: 2; grid-row: 1; padding: 0; justify-content: flex-start; align-self: end; font-size: 10.5px; }
-      .cover-card:nth-child(n+4) .cover-name { position: static; display: none; }
-      .cover-card:nth-child(n+4) .cover-tag { grid-column: 2; grid-row: 2; margin: 4px 0 0; padding: 0; border: 0; background: none; text-align: left; align-self: start; font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--fg); line-height: 1.2; }
-      .cover-card:nth-child(n+4) .cover-tag .p, .cover-card:nth-child(n+4) .stores { display: none; }
+      .cover-card:nth-child(n+4) { order: 4; padding: 9px 11px; border: 1px solid rgba(120,255,170,.24); border-radius: 16px; background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(12,17,14,.94) 34%, rgba(30,215,96,.12)), #0B100D; transition: transform .2s, border-color .2s; }
+      .cover-card:nth-child(n+4):hover { transform: translateY(-4px); border-color: var(--accent); }
+      .cover-card:nth-child(n+4) .cover-game { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; align-items: center; }
+      .cover-card:nth-child(n+4) .phone { --r: 9px; --bz: 3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 0 18px -6px rgba(30,215,96,.6); }
+      .cover-card:nth-child(n+4) .phone::after { display: none; }
+      .cover-card:nth-child(n+4) .cover-text { margin: 0; }
+      .cover-card:nth-child(n+4) .cover-name { font-size: 14px; }
+      .cover-card:nth-child(n+4) .cover-top { font-size: 11px; }
+      .cover-card:nth-child(n+4) .cover-tag, .cover-card:nth-child(n+4) .stores { display: none; }
     }
-    .cover-tag .n { display: none; }
-    @media (min-width: 981px) { .cover-card:nth-child(n+4) .cover-tag .n { display: inline; } }
+    @media (min-width: 981px) and (max-width: 1240px) { .cover-card .stores { flex-direction: column; } }
     .deck-end { display: none; }
 
     /* ---------- Two ways to pick: shuffle, or the first Game Finder question ---------- */
@@ -798,13 +807,11 @@
     .panel { border: 1px solid rgba(120,255,170,.22); border-radius: 22px; padding: 24px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(13,18,15,.92) 30%, rgba(10,14,12,.94) 70%, rgba(30,215,96,.13)), #0B100D; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px -34px rgba(30,215,96,.6); }
     .panel h2 { font-size: clamp(27px, 3.1vw, 40px); font-weight: 900; letter-spacing: -.04em; line-height: .98; text-transform: uppercase; margin-top: 12px; }
     .panel > p { color: var(--soft); font-size: 15px; line-height: 1.5; margin-top: 10px; }
-    .shuffle { display: grid; grid-template-columns: 178px minmax(0, 1fr); column-gap: 24px; align-items: center; }
-    .reel { grid-row: 1 / 4; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(120,255,170,.36); background: #000; box-shadow: 0 0 34px -8px rgba(30,215,96,.55); }
-    .reel img { width: 100%; height: auto; aspect-ratio: 464/660; object-fit: cover; }
-    .reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4,7,5,.7), transparent 26%, transparent 74%, rgba(4,7,5,.7)); }
-    .reel.spin img { filter: blur(1.6px) brightness(1.1); transform: scale(1.06); }
+    .shuffle { display: grid; grid-template-columns: 164px minmax(0, 1fr); column-gap: 28px; align-items: center; }
+    .reel { grid-row: 1 / 4; }
+    .reel.spin img { filter: blur(1.6px) brightness(1.12); }
     .reel.hit { animation: hit .7s ease-out; }
-    @keyframes hit { 0% { box-shadow: 0 0 0 0 rgba(69,240,138,.95), 0 0 80px 10px rgba(30,215,96,.9); transform: scale(1.05); } 100% { box-shadow: 0 0 0 26px rgba(69,240,138,0), 0 0 34px -8px rgba(30,215,96,.55); transform: none; } }
+    @keyframes hit { 0% { box-shadow: 0 0 0 0 rgba(69,240,138,.95), 0 0 80px 10px rgba(30,215,96,.9); transform: scale(1.05); } 100% { box-shadow: 0 0 0 26px rgba(69,240,138,0), 0 0 40px -12px rgba(30,215,96,.55); transform: none; } }
     .shuffle-out { margin: 14px 0 16px; min-height: 134px; }
     .shuffle-out h3 { font-size: 23px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
     .shuffle-out h3 a { text-decoration: none; }
@@ -822,12 +829,14 @@
     .ask-foot { margin-top: auto; padding-top: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
 
     /* ---------- Sections ---------- */
-    .sec-head { background: none; }
+    .sec-head { background: linear-gradient(90deg, rgba(8,10,9,.78), rgba(8,10,9,.5)); }
     .sec-head p { color: var(--soft); border-left-color: var(--accent); }
     .strip { background: rgba(13,17,15,.78); }
     .vid-grid { border-top: 0; padding: 0 var(--pad) 26px; gap: 16px; }
     .vid, .vid:last-child, .vid:nth-child(3n) { padding: 16px; border: 1px solid rgba(120,255,170,.18); border-radius: 20px; background: linear-gradient(170deg, rgba(255,255,255,.07), rgba(13,17,15,.92) 24%, rgba(10,14,12,.94)), #0B100D; }
-    .vid video { max-width: none; max-height: 520px; border-radius: 14px; border-color: rgba(120,255,170,.26); }
+    .reel-phone { aspect-ratio: auto; width: min(100%, 250px); margin: 0 auto; }
+    .reel-phone::before { display: none; }
+    .vid .reel-phone video { max-width: none; max-height: none; height: auto; aspect-ratio: 9/16; border: 0; border-radius: calc(var(--r) - var(--bz)); }
     .vid h3 { font-size: 19px; font-weight: 900; letter-spacing: -.02em; }
     .cmp-wrap { margin: 0 var(--pad) 22px; border: 1px solid rgba(120,255,170,.18); border-radius: 18px; background: rgba(11,15,13,.93); }
     .cmp-fold > summary { display: none; }
@@ -835,9 +844,10 @@
     .game:hover, .game:target { border-color: rgba(30,215,96,.6); box-shadow: 0 0 44px -14px rgba(30,215,96,.55); }
     .game .get.dup { display: none; }
     .game-idx { padding-left: 22px; }
-    .media { border-color: rgba(120,255,170,.3); border-radius: 15px; box-shadow: 0 0 26px -10px rgba(30,215,96,.5); }
-    .media.port { width: 200px; }
-    .game-main.split { grid-template-columns: 200px 1fr; }
+    .media { border: 0; border-radius: 0; background: none; overflow: visible; }
+    .media.port { width: 172px; aspect-ratio: auto; padding: 4px 3px 0; }
+    .media-label { position: static; display: block; margin-top: 10px; padding: 0; background: none; text-align: center; line-height: 1.5; color: var(--muted); }
+    .game-main.split { grid-template-columns: 172px 1fr; column-gap: 26px; }
     .grade { border-radius: 7px; }
     .chk > summary { list-style: none; cursor: default; }
     .chk > summary::-webkit-details-marker { display: none; }
@@ -872,6 +882,15 @@
 
     .show-more { display: none; }
 
+    /* Solid ground under words and controls, so no dot shows through them */
+    .btn:not(.primary), .st, .chip:not(.on), .search-input, .trust > *, .cmp-fold > summary { background-color: #0A0F0C; }
+    .no-match { margin: 6px var(--pad) 26px; padding: 18px 20px; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: #0A0F0C; font-size: 16px; }
+    .no-match a { color: var(--accent); font-weight: 700; white-space: nowrap; }
+    .no-match[hidden] { display: none; }
+    .shuffle-out .stores { margin-top: 12px; max-width: 300px; }
+    .trust a { text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+    .trust a:hover { border-color: var(--accent); transform: translateY(-3px); }
+
     /* Cards rise in as they arrive (added by script only below the first screen) */
     .rv { opacity: .25; transform: translateY(22px); }
     .rv.in { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
@@ -884,22 +903,37 @@
       .deck { order: 2; }
       .hero-copy > .btn-row { order: 3; padding: 6px var(--pad) 16px; }
       .trust { order: 4; margin: 0 var(--pad) 22px; }
+      .hero-copy > .say, .hero-sub { background: linear-gradient(90deg, rgba(8,10,9,.82) 70%, rgba(8,10,9,.35)); }
       /* one swipe row */
       .deck { display: flex; gap: 14px; padding: 20px var(--pad) 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
       .deck::-webkit-scrollbar { display: none; }
-      .cover-card { flex: 0 0 auto; width: 236px; scroll-snap-align: start; }
+      .cover-card { flex: 0 0 auto; width: 176px; scroll-snap-align: start; }
       .deck-end { flex: 0 0 auto; width: 170px; scroll-snap-align: end; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px; text-decoration: none; border: 1px dashed rgba(120,255,170,.45); border-radius: 20px; background: rgba(30,215,96,.07); font-size: 22px; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
       .deck-end span { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
       .pick { grid-template-columns: 1fr; }
       .game { grid-template-columns: 72px 1fr; }
       .hubs { grid-template-columns: repeat(2, 1fr); }
+      .nav { gap: 6px; }
+      .nav a { padding-left: 6px; padding-right: 6px; letter-spacing: .02em; }
+      /* long tables fold, five games first */
+      .cmp-fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 54px; margin: 0 var(--pad) 14px; padding: 0 18px; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(30,215,96,.07)); font-weight: 700; font-size: 15px; list-style: none; cursor: pointer; }
+      .strip + .cmp-fold > summary { margin-top: 14px; }
+      .cmp-fold > summary::-webkit-details-marker { display: none; }
+      .cmp-fold > summary::after, .chk > summary::after { content: "+"; font-family: var(--mono); font-size: 20px; color: var(--accent); line-height: 1; }
+      .cmp-fold[open] > summary::after, .chk[open] > summary::after { content: "–"; }
+      .game-side { display: flex; flex-direction: column; }
+      .game-side .minus { order: -1; margin: 14px 16px; }
+      .chk > summary { cursor: pointer; min-height: 52px; align-items: center; padding: 0 16px; border-top: 1px solid var(--line); border-bottom: 0; color: var(--fg); font-size: 12px; letter-spacing: .03em; }
+      .chk > summary > span:nth-child(2) { display: none; }
+      #radar.cut .game:nth-of-type(n+6) { display: none; }
+      .show-more { display: flex; justify-content: center; align-items: center; width: calc(100% - 2 * var(--pad)); min-height: 56px; margin: 0 var(--pad) 18px; }
     }
 
     /* ---------- Phone ---------- */
     @media (max-width: 640px) {
       html { scroll-padding-top: 74px; }
       body::after, .frame::before { background-size: 22px 22px; background-position: 11px 11px; }
-      body::after { background-image: radial-gradient(rgba(30,215,96,.46) 1px, transparent 1.6px); }
+      body::after { background-image: radial-gradient(rgba(30,215,96,.22) 1px, transparent 1.5px); }
       .frame::before { -webkit-mask-image: linear-gradient(115deg, transparent 18%, #000 44%, #000 52%, transparent 78%); mask-image: linear-gradient(115deg, transparent 18%, #000 44%, #000 52%, transparent 78%); opacity: .3; animation: breathe 6s ease-in-out infinite; }
       .frame { border: 0; background: linear-gradient(180deg, rgba(8,10,9,.12), rgba(8,10,9,.40)); }
       /* the logo row scrolls away, the tabs stay */
@@ -912,25 +946,28 @@
       .hero-copy > .say { padding-top: 16px; }
       .hero-sub { font-size: 15.5px; line-height: 1.42; padding-top: 10px; }
       .deck { padding-top: 16px; padding-bottom: 16px; }
-      .cover-card { width: 62vw; max-width: 262px; }
-      .cover-pic img { aspect-ratio: 1/.94; }
-      .cover-name { font-size: 21px; }
-      .cover-tag { font-size: 12px; }
+      .cover-card { width: 36vw; max-width: 150px; }
+      .cover-card .phone { --r: 26px; --bz: 5px; }
+      .cover-text { margin-top: 9px; padding: 3px 0 2px; border-radius: 8px; background: rgba(8,10,9,.86); }
+      .sec-head p, .no-match { background-color: rgba(8,10,9,.9); }
+      .cover-name { font-size: 14px; }
+      .cover-tag { font-size: 11px; }
       .cover-card .st { min-height: 44px; font-size: 12px; letter-spacing: .02em; }
       .is-ios .cover-card .st, .is-android .cover-card .st, .is-ios .vid-games .st, .is-android .vid-games .st { min-height: 44px; }
       .hero-copy > .btn-row { flex-wrap: nowrap; gap: 10px; }
       .hero-copy > .btn-row .btn { flex: 1 1 0; justify-content: center; padding: 12px 8px; font-size: 13px; letter-spacing: 0; gap: 8px; white-space: nowrap; }
       .trust { gap: 8px; }
-      .trust div { padding: 11px 8px; border-radius: 12px; text-align: center; }
+      .trust a { padding: 11px 8px; border-radius: 12px; text-align: center; }
       .trust b { font-size: 21px; }
       .trust span { font-size: 11px; margin-top: 5px; line-height: 1.22; }
       .pick { padding: 14px var(--pad); gap: 14px; }
       .panel { padding: 18px; border-radius: 20px; }
       .panel h2 { font-size: 31px; }
-      .shuffle { grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; row-gap: 0; }
+      .shuffle .phone { --r: 23px; --bz: 5px; }
+      .shuffle { grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; row-gap: 0; }
       .shuffle > .head { grid-column: 1 / -1; margin-bottom: 14px; }
       .reel { grid-row: 2; }
-      .shuffle-out { margin: 0; min-height: 176px; align-self: start; }
+      .shuffle-out { margin: 0; min-height: 236px; align-self: start; }
       .shuffle-out h3 { font-size: 21px; }
       .shuffle > .btn-row { grid-column: 1 / -1; margin-top: 14px; }
       .shuffle > .btn-row .btn { flex: 1 1 100%; justify-content: center; min-height: 54px; font-size: 14px; }
@@ -940,14 +977,9 @@
       .vid-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; scroll-padding-left: var(--pad); scrollbar-width: none; }
       .vid-grid::-webkit-scrollbar { display: none; }
       .vid, .vid:last-child, .vid:nth-child(3n) { flex: 0 0 82vw; display: flex; flex-direction: column; scroll-snap-align: start; padding: 14px; gap: 14px; }
-      .vid video { max-height: none; aspect-ratio: 4 / 5; }
+      .reel-phone { width: 206px; }
       .vid-games li { grid-template-columns: minmax(0, 1fr) auto; }
       .vid-games .both .st { min-height: 44px; }
-      .cmp-fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 54px; margin: 0 var(--pad) 14px; padding: 0 18px; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(30,215,96,.07)); font-weight: 700; font-size: 15px; list-style: none; cursor: pointer; }
-      .strip + .cmp-fold > summary { margin-top: 14px; }
-      .cmp-fold > summary::-webkit-details-marker { display: none; }
-      .cmp-fold > summary::after, .chk > summary::after { content: "+"; font-family: var(--mono); font-size: 20px; color: var(--accent); line-height: 1; }
-      .cmp-fold[open] > summary::after, .chk[open] > summary::after { content: "–"; }
       .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .filters::-webkit-scrollbar { display: none; }
       .filters .chip { flex: none; min-height: 44px; font-size: 12px; letter-spacing: .02em; }
@@ -957,18 +989,13 @@
       .game { grid-template-columns: 1fr; margin-bottom: 14px; }
       .game-idx { display: none; }
       .game-main { padding: 16px; }
-      .game-main.split { grid-template-columns: 132px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; }
-      .media.port { width: 132px; }
-      .split > .media { width: 132px; }
+      .game-main.split { grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; }
+      .media.port, .split > .media { width: 124px; }
+      .media .phone { --r: 23px; --bz: 5px; }
+      .media-label { font-size: 9.5px; letter-spacing: .04em; margin-top: 8px; }
       .split > p { align-self: start; font-size: 14px; line-height: 1.5; }
       .split > .stores .st { min-height: 50px; font-size: 13px; letter-spacing: .02em; }
       .mini-link { display: inline-flex; align-items: center; min-height: 44px; }
-      .game-side { display: flex; flex-direction: column; }
-      .game-side .minus { order: -1; margin: 14px 16px; }
-      .chk > summary { cursor: pointer; min-height: 52px; align-items: center; padding: 0 16px; border-top: 1px solid var(--line); border-bottom: 0; color: var(--fg); font-size: 12px; letter-spacing: .03em; }
-      .chk > summary > span:nth-child(2) { display: none; }
-      #radar.cut .game:nth-of-type(n+6) { display: none; }
-      .show-more { display: flex; justify-content: center; align-items: center; width: calc(100% - 2 * var(--pad)); min-height: 56px; margin: 0 var(--pad) 18px; }
       .spec { padding: 12px 16px; border-bottom: 0; border-top: 1px solid var(--line); grid-template-columns: 96px minmax(0, 1fr); }
       .hubs { grid-template-columns: 1fr; }
       .story p { display: none; }
@@ -977,7 +1004,7 @@
       .fp { display: grid; grid-template-columns: 26px 104px minmax(0, 1fr); gap: 8px; align-items: center; padding: 12px 14px; }
       .fp h4 { font-size: 15px; }
       .gr { padding: 12px 14px; align-items: center; gap: 14px; }
-      .gr .grade { width: 64px; text-align: center; padding: 6px 0; }
+      .gr .grade { width: 92px; text-align: center; padding: 6px 0; }
       .pledges { grid-template-columns: 1fr 1fr; gap: 8px; }
       .pledge { padding: 14px; }
       .fp, .gr, .pledge { border-right: 1px solid rgba(120,255,170,.16) !important; }
@@ -985,10 +1012,10 @@
       .news-letter .channel-link > span:last-child { text-align: center; }
       .cta-btn { margin: 4px 0; }
     }
-    @keyframes breathe { 0%, 100% { opacity: .10; } 50% { opacity: .5; } }
+    @keyframes breathe { 0%, 100% { opacity: .08; } 50% { opacity: .34; } }
     @media (prefers-reduced-motion: reduce) {
       .frame::before, .reel.hit { animation: none; }
-      .cover-card, .nav a, .hub-card, .rv, .rv.in { transition: none; }
+      .cover-card, .cover-card .phone, .gf-pic .phone, .nav a, .hub-card, .rv, .rv.in { transition: none; }
       .rv { opacity: 1; transform: none; }
     }
   </style>
@@ -1005,7 +1032,7 @@
       <div class="mast-right"><a href="https://instagram.com/playpockethq" target="_blank" rel="noopener">Follow ↗</a></div>
     </div>
     <nav class="nav" aria-label="Sections">
-      <a href="./#radar"><span>01</span>Radar</a>
+      <a href="./#radar"><span>01</span>All Games</a>
       <a href="game-finder.html" class="hot"><span>02</span>Game Finder</a>
       <a href="offline-games.html" class=""><span>03</span>Offline</a>
       <a href="no-pay-to-win.html" class="on"><span>04</span>No P2W</a>
@@ -1042,9 +1069,7 @@
         <div class="game-main split">
           <h3><a href="games/data-wing.html">DATA WING</a></h3>
           <div class="game-dev">Dan Vogt · Neon Arcade Racer</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/datawing_still.jpg" alt="DATA WING free offline neon drift racing gameplay on mobile" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/data-wing.webp" alt="DATA WING free offline neon drift racing gameplay on mobile" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
           <p>A neon racing game where bouncing off the walls makes you faster. The whole story is free. No ads, nothing to buy.</p>
           <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/data-wing-ios.html" target="_blank" rel="noopener" aria-label="Get DATA WING on App Store">App Store ↗</a><a class="st st-android" href="/go/data-wing-android.html" target="_blank" rel="noopener" aria-label="Get DATA WING on Google Play">Google Play ↗</a></div>
@@ -1074,9 +1099,7 @@
         <div class="game-main split">
           <h3><a href="games/vampire-survivors.html">Vampire Survivors</a></h3>
           <div class="game-dev">poncle · Bullet-Heaven Roguelite</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/vampiresurvivors_still.jpg" alt="Vampire Survivors free offline mobile roguelite gameplay with waves of enemies" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/vampire-survivors.webp" alt="Vampire Survivors free offline mobile roguelite gameplay with waves of enemies" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture</span></div>
           <p>You only move. Your weapons fire on their own, and twenty minutes in the screen is full of them. Free, works offline, and the only ads are ones you ask for.</p>
           <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/vampire-survivors-ios.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on App Store">App Store ↗</a><a class="st st-android" href="/go/vampire-survivors-android.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on Google Play">Google Play ↗</a></div>
@@ -1106,9 +1129,7 @@
         <div class="game-main split">
           <h3><a href="games/ball-x-pit.html">BALL x PIT</a></h3>
           <div class="game-dev">Kenny Sun &amp; Friends · Devolver Digital · Brick-Breaker Roguelite</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/ballxpit_still.jpg" alt="BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/ball-x-pit.webp" alt="BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
           <p>A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.</p>
           <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/ball-x-pit-ios.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on App Store">App Store ↗</a><a class="st st-android" href="/go/ball-x-pit-android.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on Google Play">Google Play ↗</a></div>
@@ -1138,9 +1159,7 @@
         <div class="game-main split">
           <h3><a href="games/polytopia.html">The Battle of Polytopia</a></h3>
           <div class="game-dev">Midjiwan AB · Turn-Based 4X Strategy</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/polytopia_still.jpg" alt="The Battle of Polytopia offline turn-based strategy isometric map on mobile" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/polytopia.webp" alt="The Battle of Polytopia offline turn-based strategy on iPhone: a small island city with forests and mountains around it" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture</span></div>
           <p>A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.</p>
           <div class="verdict"><span class="score">4.2<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/polytopia-ios.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on App Store">App Store ↗</a><a class="st st-android" href="/go/polytopia-android.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on Google Play">Google Play ↗</a></div>
@@ -1170,9 +1189,7 @@
         <div class="game-main split">
           <h3><a href="games/grand-mountain-adventure-2.html">Grand Mountain Adventure 2</a></h3>
           <div class="game-dev">Toppluva · three snowboarding brothers from Sweden · Open-World Skiing &amp; Snowboarding</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/grandmountain2_still.jpg" alt="Grand Mountain Adventure 2 offline skiing game: skier carving down a snowy slope" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/grand-mountain-adventure-2.webp" alt="Grand Mountain Adventure 2 offline skiing game on iPhone: a skier leaving a long trail in fresh snow above pine trees" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
           <p>Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.</p>
           <div class="verdict"><span class="score">4.1<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/grand-mountain-adventure-2-ios.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on App Store">App Store ↗</a><a class="st st-android" href="/go/grand-mountain-adventure-2-android.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on Google Play">Google Play ↗</a></div>
@@ -1202,9 +1219,7 @@
         <div class="game-main split">
           <h3><a href="games/stardew-valley.html">Stardew Valley</a></h3>
           <div class="game-dev">ConcernedApe · Farming RPG</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            <img src="media/stardewvalley_still.jpg" alt="Stardew Valley on mobile: the farmer standing by the farmhouse on day one, overgrown field around" width="464" height="660" loading="lazy" decoding="async" />
-          </div>
+          <div class="media port"><div class="phone"><img src="media/screen/stardew-valley.webp" alt="Stardew Valley on mobile: the farmer standing by the farmhouse on day one, overgrown field around" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
           <p>The farming RPG on your phone: fix up the farm, fish, mine and get to know the town. $4.99 once, no in-app purchases. On a touchscreen it took us a while to get comfortable.</p>
           <div class="verdict"><span class="score">3.7<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
           <div class="stores both"><a class="st st-ios" href="/go/stardew-valley-ios.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on App Store">App Store ↗</a><a class="st st-android" href="/go/stardew-valley-android.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on Google Play">Google Play ↗</a></div>
@@ -1286,14 +1301,15 @@
     if (!cards.length) return;
     var activeTag = 'all';
     function run() {
-      var q = search ? search.value.trim().toLowerCase() : '';
+      var q = search ? search.value.trim().toLowerCase() : '', shown = 0;
       cards.forEach(function (el) {
         var tags = (el.dataset.tags || '').split(' ');
         var name = el.dataset.name || '';
         var tagOk = (activeTag === 'all' || tags.indexOf(activeTag) !== -1);
         var qOk = (!q || name.indexOf(q) !== -1 || tags.join(' ').indexOf(q) !== -1);
-        el.hidden = !(tagOk && qOk);
+        el.hidden = !(tagOk && qOk); if (!el.hidden) shown++;
       });
+      var none = document.getElementById('radarNone'); if (none) none.hidden = shown > 0;
     }
     rChips.forEach(function (c) {
       c.addEventListener('click', function () {
@@ -1363,7 +1379,7 @@
 <script>
 (function () {
   var doc = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var phone = matchMedia('(max-width: 640px)').matches;
+  var phone = matchMedia('(max-width: 980px)').matches; // phones and tablets
 
   // Dots light up around the pointer
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -1433,6 +1449,12 @@
       var h = document.createElement('h3'), a = document.createElement('a'); a.href = 'games/' + g.s + '.html'; a.textContent = g.n; h.appendChild(a); out.appendChild(h);
       var l = document.createElement('div'); l.className = 'line'; l.textContent = g.r + '/5 · ' + g.p; out.appendChild(l);
       var b = document.createElement('p'); b.className = 'but'; var s = document.createElement('b'); s.textContent = 'The catch: '; b.appendChild(s); b.appendChild(document.createTextNode(g.m)); out.appendChild(b);
+      var d = document.createElement('div'); d.className = 'stores' + (g.i && g.a ? ' both' : '');
+      [['ios', 'App Store', g.i], ['android', 'Google Play', g.a]].forEach(function (o) {
+        if (!o[2]) return;
+        var k = document.createElement('a'); k.className = 'st st-' + o[0]; k.href = 'go/' + g.s + '-' + o[0] + '.html'; k.target = '_blank'; k.rel = 'noopener'; k.setAttribute('aria-label', 'Get ' + g.n + ' on ' + o[1]); k.textContent = o[1] + ' ↗'; d.appendChild(k);
+      });
+      out.appendChild(d);
     }
     btn.addEventListener('click', function () {
       if (busy) return; busy = true; preload();
@@ -1443,7 +1465,7 @@
         if (i >= n) {
           reel.classList.remove('spin'); img.src = pick.c; img.alt = pick.n; draw(pick); void reel.offsetWidth; reel.classList.add('hit');
           seen[pick.s] = 1; var c = Object.keys(seen).length;
-          note.textContent = c < list.length ? c + ' of ' + list.length + ' seen' : 'That was all ' + list.length + '. New games join every week.';
+          note.textContent = c < list.length ? c + ' of ' + list.length + ' seen' : 'That was all ' + list.length + '. Go again?';
           btn.firstChild.textContent = 'Another one '; busy = false; return;
         }
         k = (k + 1) % list.length; img.src = list[k].t; setTimeout(step, 48 + i * i * 1.5, i + 1);

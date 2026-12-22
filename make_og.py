@@ -37,15 +37,26 @@ def fit(d, text, f_name, max_w, start, variation=None):
         s -= 4
     return font(f_name, s, variation)
 
+def phone(im, shot, x, y, w):
+    """Draw a phone with the capture on its screen, top left corner at x, y. Same frame as .phone on the site."""
+    h, bz, k = w * 2, max(5, round(w * .032)), 3
+    f = Image.new("RGBA", ((w + 4) * k, h * k), (0, 0, 0, 0)); d = ImageDraw.Draw(f); r = round(w * .155) * k
+    for top, tall in ((.26, .08), (.37, .08)): d.rectangle((0, h*k*top, 3*k, h*k*(top+tall)), fill=(74, 86, 80, 255))
+    d.rectangle(((w+1)*k, h*k*.28, (w+4)*k, h*k*.40), fill=(74, 86, 80, 255))
+    d.rounded_rectangle((2*k, 0, (w+2)*k-1, h*k-1), radius=r, fill=(118, 132, 125, 255))
+    d.rounded_rectangle((2*k+k*3//2, k*3//2, (w+2)*k-1-k*3//2, h*k-1-k*3//2), radius=r-k, fill=(8, 11, 9, 255))
+    f = f.resize((w + 4, h), Image.LANCZOS); im.paste(f, (x - 2, y), f)
+    s = shot.resize((w - 2*bz, h - 2*bz), Image.LANCZOS); m = Image.new("L", (s.width*k, s.height*k), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, m.width-1, m.height-1), radius=r - bz*k, fill=255); im.paste(s, (x+bz, y+bz), m.resize(s.size, Image.LANCZOS))
+    iw, ih, iy = round(w*.27), round(h*.024), y + bz + round(h*.016)
+    ImageDraw.Draw(im).rounded_rectangle((x+(w-iw)//2, iy, x+(w+iw)//2, iy+ih), radius=ih//2, fill=(0, 0, 0))
+
+
 def make(g):
     im = base(); d = ImageDraw.Draw(im)
     shot = Image.open(ROOT / g["cover_src"]).convert("RGB")
-    sh = 510; sw = round(shot.width * sh / shot.height)
-    shot = shot.resize((sw, sh), Image.LANCZOS)
-    sx, sy = W - sw - 70, (H - sh) // 2
-    d.rounded_rectangle((sx-6, sy-6, sx+sw+6, sy+sh+6), radius=22, outline=GREEN, width=3)
-    mask = Image.new("L", (sw, sh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw, sh), radius=18, fill=255)
-    im.paste(shot, (sx, sy), mask)
+    sw, sh = 266, 532; sx, sy = W - sw - 80, (H - sh) // 2
+    phone(im, shot, sx, sy, sw)
     L = 70; maxw = sx - L - 50
     d.ellipse((L, 62, L+14, 76), fill=GREEN)
     d.text((L+26, 57), "PLAYPOCKET // FAIR-PLAY REVIEW", font=font("consolab.ttf", 22), fill=WHITE)
@@ -80,7 +91,7 @@ def make(g):
 
 def make_thumb(g):
     im = Image.open(ROOT / g["cover_src"]).convert("RGB")
-    im = im.resize((232, round(im.height * 232 / im.width)), Image.LANCZOS)
+    im = im.resize((240, round(im.height * 240 / im.width)), Image.LANCZOS)
     out = ROOT / "media" / "thumb" / f"{g['slug']}.webp"; out.parent.mkdir(exist_ok=True)
     im.save(out, quality=78, method=6); return out
 
@@ -91,25 +102,21 @@ def make_home(site, games):
     L, sh = 70, 400
     d.ellipse((L, 52, L+14, 66), fill=GREEN)
     d.text((L+26, 47), "PLAYPOCKET // HQ", font=font("consolab.ttf", 22), fill=WHITE)
-    tf = font("bahnschrift.ttf", 88, "Bold Condensed")
+    tf = font("bahnschrift.ttf", 80, "Bold Condensed")
     words, lines, cur = site["hero_title"].upper().split(), [], ""
     for w in words:
         t = (cur + " " + w).strip()
         if d.textlength(t, font=tf) <= 400: cur = t
         else: lines.append(cur); cur = w
-    lines.append(cur); y = 150
-    for ln in lines: d.text((L, y), ln, font=tf, fill=WHITE); y += 88
+    lines.append(cur); y = 116
+    for ln in lines: d.text((L, y), ln, font=tf, fill=WHITE); y += 78
     yr = f"[ {site['hero_year']} ]"; tw = d.textlength(yr, font=tf)
-    d.rounded_rectangle((L, y+10, L+tw+28, y+100), radius=10, fill=GREEN); d.text((L+14, y+6), yr, font=tf, fill=BG)
-    d.text((L, H-78), "playpockethq.com", font=font("arialbd.ttf", 28), fill=GREEN)
+    d.rounded_rectangle((L, y+12, L+tw+28, y+94), radius=10, fill=GREEN); d.text((L+14, y+8), yr, font=tf, fill=BG)
+    d.text((L, H-72), "playpockethq.com", font=font("arialbd.ttf", 28), fill=GREEN)
     x = W - 70
     for g in reversed(top_games(newest_first(games))):
-        shot = Image.open(ROOT / g["cover_src"]).convert("RGB"); sw = round(shot.width * sh / shot.height)
-        sw = min(sw, 205); shot = shot.resize((round(shot.width * sh / shot.height), sh), Image.LANCZOS)
-        off = (shot.width - sw) // 2; shot = shot.crop((off, 0, off + sw, sh)); x -= sw
-        mask = Image.new("L", (sw, sh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, sw, sh), radius=16, fill=255)
-        im.paste(shot, (x, 90), mask)
-        d.rounded_rectangle((x-3, 87, x+sw+3, 90+sh+3), radius=18, outline=GREEN, width=2)
+        shot = Image.open(ROOT / g["cover_src"]).convert("RGB"); sw = 206; sh = 412; x -= sw
+        phone(im, shot, x, 84, sw)
         d.text((x + sw/2, 90+sh+18), f"{g['score']}/5", font=font("arialbd.ttf", 26), fill=GREEN, anchor="ma")
         x -= 22
     out = ROOT / "media" / "og" / "home.jpg"

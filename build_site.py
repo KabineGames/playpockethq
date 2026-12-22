@@ -499,7 +499,7 @@ def render_video(v: dict, games: list[dict], site: dict) -> str:
 {chr(10).join(rows)}
             </ul>""" if rows else ""
     return f"""        <article class="vid">
-          <video controls muted preload="none" poster="{esc(poster)}" aria-label="{esc(v['title'])}"><source src="{esc(src)}" type="video/mp4"></video>
+          <div class="phone reel-phone"><video controls muted preload="none" poster="{esc(poster)}" aria-label="{esc(v['title'])}"><source src="{esc(src)}" type="video/mp4"></video></div>
           <div class="vid-text">
             <h3>{esc(v['title'])}</h3>
             <div class="vid-links">{lead} {links_html}</div>{games_html}
@@ -675,7 +675,7 @@ def render_masthead(site: dict, prefix: str = "", active: str = "") -> str:
       <div class="mast-right"><a href="{esc(site['instagram'])}" target="_blank" rel="noopener">Follow ↗</a></div>
     </div>
     <nav class="nav" aria-label="Sections">
-      <a href="{radar_href}"><span>01</span>Radar</a>
+      <a href="{radar_href}"><span>01</span>All Games</a>
       <a href="{prefix}game-finder.html" class="hot{' on' if active == 'finder' else ''}"><span>02</span>Game Finder</a>
       <a href="{prefix}offline-games.html" class="{'on' if active == 'offline' else ''}"><span>03</span>Offline</a>
       <a href="{prefix}no-pay-to-win.html" class="{'on' if active == 'nop2w' else ''}"><span>04</span>No P2W</a>
@@ -726,7 +726,7 @@ def render_game_card(g: dict, site: dict, prefix: str = "", link_to_review: bool
         )
     else:
         media_html = (
-            f'<img src="{esc(media_src)}" alt="{esc(g["alt"])}" width="464" height="660" '
+            f'<img src="{esc(media_src)}" alt="{esc(g["alt"])}" width="480" height="960" '
             f'loading="lazy" decoding="async" />'
         )
 
@@ -743,9 +743,7 @@ def render_game_card(g: dict, site: dict, prefix: str = "", link_to_review: bool
         <div class="game-main split">
           <h3>{title_html}</h3>
           <div class="game-dev">{esc(g['dev'])} · {esc(g['genre'])}</div>
-          <div class="media port"><span class="media-label">Our capture</span>
-            {media_html}
-          </div>
+          <div class="media port"><div class="phone">{media_html}</div><span class="media-label">Our capture{"<br>Plays sideways" if g.get("landscape") else ""}</span></div>
           <p>{esc(g['summary'])}</p>
           <div class="verdict"><span class="score">{esc(g['score'])}<small>/5 PP score</small></span><span class="grade {esc(g['grade_class'])}">{esc(g['grade'])}</span></div>
           {stores}
@@ -864,14 +862,15 @@ SHARED_JS = r"""
     if (!cards.length) return;
     var activeTag = 'all';
     function run() {
-      var q = search ? search.value.trim().toLowerCase() : '';
+      var q = search ? search.value.trim().toLowerCase() : '', shown = 0;
       cards.forEach(function (el) {
         var tags = (el.dataset.tags || '').split(' ');
         var name = el.dataset.name || '';
         var tagOk = (activeTag === 'all' || tags.indexOf(activeTag) !== -1);
         var qOk = (!q || name.indexOf(q) !== -1 || tags.join(' ').indexOf(q) !== -1);
-        el.hidden = !(tagOk && qOk);
+        el.hidden = !(tagOk && qOk); if (!el.hidden) shown++;
       });
+      var none = document.getElementById('radarNone'); if (none) none.hidden = shown > 0;
     }
     rChips.forEach(function (c) {
       c.addEventListener('click', function () {
@@ -1137,15 +1136,18 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     cover_cards = []
     for i, g in enumerate(best + recent):
         thumb = f"media/thumb/{g['slug']}.webp"  # made by make_og.py
-        srcset = f' srcset="{thumb} 232w, {esc(g["cover_src"])} 464w" sizes="(max-width: 980px) 240px, {"230px" if i < 3 else "58px"}"' if (ROOT / thumb).exists() else ""
+        srcset = f' srcset="{thumb} 240w, {esc(g["cover_src"])} 480w" sizes="(max-width: 980px) 170px, {"200px" if i < 3 else "40px"}"' if (ROOT / thumb).exists() else ""
         loading = 'fetchpriority="high"' if i < 3 else 'loading="lazy" decoding="async"'
         flag = "" if i < 3 else '<span class="new">New</span>'
+        label = "Pushy shop" if g["grade_class"] == "watch" else g["grade"]  # "Watch" next to a score reads as "watch it"
+        grade = f'<span class="g {esc(g["grade_class"])}">{esc(label)}</span>'
         cover_cards.append(
             f'        <div class="cover-card">\n'
             f'          <a class="cover-game" href="games/{esc(g["slug"])}.html">\n'
-            f'            <span class="cover-top"><b><i>{esc(g["score"])}</i>/5</b>{flag or f'<span class="g {esc(g["grade_class"])}">{esc(g["grade"])}</span>'}</span>\n'
-            f'            <span class="cover-pic"><img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="464" height="660" {loading} /><span class="cover-name">{esc(g["name"].split(": ")[0])}</span></span>\n'
-            f'            <span class="cover-tag"><span class="n">{esc(g["name"].split(": ")[0])}</span><span class="p">{esc(short_price(g))}</span></span>\n'
+            f'            <span class="phone"><img src="{esc(g["cover_src"])}"{srcset} alt="{esc(g["alt"])}" width="480" height="960" {loading} /></span>\n'
+            f'            <span class="cover-text"><span class="cover-name">{esc(g["name"].split(": ")[0])}</span>\n'
+            f'            <span class="cover-top"><b><i>{esc(g["score"])}</i>/5</b>{flag or grade}</span>\n'
+            f'            <span class="cover-tag">{esc(short_price(g))}</span></span>\n'
             f'          </a>\n'
             f'          {render_stores(g["slug"], g["name"], True, True)}\n'
             f'        </div>'
@@ -1153,6 +1155,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     first = best[0]
     shuffle_data = json.dumps(
         [{"s": g["slug"], "n": g["name"], "r": g["score"], "p": short_price(g), "m": g["honest_minus"], "c": g["cover_src"],
+          "i": bool(g.get("ios_url")), "a": bool(g.get("android_url")),
           "t": f"media/thumb/{g['slug']}.webp" if (ROOT / f"media/thumb/{g['slug']}.webp").exists() else g["cover_src"]} for g in games],
         ensure_ascii=False,
     ).replace("</", "<\\/")
@@ -1211,16 +1214,16 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
           <div class="kicker"><span>iPhone &amp; Android · updated {esc(issue_date)}</span></div>
           <h1>{esc(site['hero_title'])} <span class="year">[ {esc(site['hero_year'])} ]</span></h1>
         </div>
-        <p class="hero-sub">We play every game first. Then you get <b>the real price, the ads, offline or not, and the one bad thing.</b></p>
+        <p class="hero-sub">We play a game before we score it. You get <b>the real price, the ads, offline or not, and the one bad thing.</b></p>
         <div class="btn-row">
           <a class="btn primary" href="game-finder.html">Find my game <span>→</span></a>
           <a class="btn" href="#videos">Saw it in a video? <span>↓</span></a>
         </div>
         <div class="trust">
-          <div><b>{len(games):02d}</b><span>games we played</span></div>
-          <div><b class="acc">00</b><span>paid scores, ever</span></div>
-          <div><b>05</b><span>money checks each</span></div>
-          <div><b>100%</b><span>own games labeled</span></div>
+          <a href="#radar"><b>{len(games)}</b><span>games we played</span></a>
+          <a href="offline-games.html"><b>{offline_count}</b><span>work offline</span></a>
+          <a href="no-pay-to-win.html"><b>{nop2w_count}</b><span>not pay to win</span></a>
+          <a href="how-we-test.html"><b class="acc">0</b><span>paid scores, ever</span></a>
         </div>
       </div>
       <div class="deck" aria-label="Highest scores and newest games">
@@ -1231,7 +1234,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
 
     <section class="pick" aria-label="Pick a game">
       <div class="panel shuffle" id="shuffle">
-        <div class="reel"><img src="{esc(first['cover_src'])}" alt="{esc(first['alt'])}" width="464" height="660" loading="lazy" decoding="async" /></div>
+        <div class="reel phone"><img src="{esc(first['cover_src'])}" alt="{esc(first['alt'])}" width="480" height="960" loading="lazy" decoding="async" /></div>
         <div class="head">
           <div class="kicker">One tap</div>
           <h2>Can't decide?<br>Shuffle.</h2>
@@ -1240,6 +1243,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
           <h3><a href="games/{esc(first['slug'])}.html">{esc(first['name'])}</a></h3>
           <div class="line">{esc(first['score'])}/5 · {esc(short_price(first))}</div>
           <p class="but"><b>The catch: </b>{esc(first['honest_minus'])}</p>
+          {render_stores(first['slug'], first['name'], bool(first.get('ios_url')), bool(first.get('android_url')))}
         </div>
         <div class="btn-row"><button class="btn primary" type="button">Pick one for me <span>↻</span></button><span class="seen">{len(games)} games in the bag</span></div>
         <script type="application/json" id="shuffleData">{shuffle_data}</script>
@@ -1259,7 +1263,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     <section id="videos" aria-labelledby="videos-h">
       <div class="sec-head">
         <h2 id="videos-h">Saw it in<br>a video?</h2>
-        <p>Every game from our clips is here, with its real price and a direct link to your store.</p>
+        <p>Every game from these clips, with its real price and a direct link to your store.</p>
       </div>
       <div class="vid-grid">
 {chr(10).join(render_video(v, games, site) for v in videos)}
@@ -1267,7 +1271,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
     </section>
 
     <section id="radar" aria-labelledby="radar-h">
-      <div class="strip"><span><b>Radar</b> // {esc(issue_vol)} · {len(games)} games, one honest check</span><span class="acc">We play before we post</span></div>
+      <div class="strip"><span><b>Radar</b> // {esc(issue_vol)} · {len(games)} games, price and ads checked</span><span class="acc">We play before we post</span></div>
       <div class="sec-head">
         <h2 id="radar-h">What they<br>really cost</h2>
         <p>Price, ads, waiting times, offline play and pay to win, checked the same way for every game. Tap a name for the full review.</p>
@@ -1279,10 +1283,11 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         <button class="chip on" data-rf="all">All ({len(games)})</button>
         <button class="chip" data-rf="offline">Offline ({offline_count})</button>
         <button class="chip" data-rf="no-p2w">No Pay-to-Win ({nop2w_count})</button>
-        <button class="chip" data-rf="no-ads">Zero Ads</button>
+        <button class="chip" data-rf="no-ads">No forced ads</button>
         <button class="chip" data-rf="free">Free</button>
         <input class="search-input" id="radarSearch" type="search" placeholder="Search tested games..." aria-label="Search tested games" />
       </div>
+      <p class="no-match" id="radarNone" role="status" hidden>No game here matches that. <a href="game-finder.html">Let Game Finder pick one →</a></p>
 
 {radar_cards}
       <button class="btn show-more" id="showMore" type="button">Show {len(games) - 5} more games</button>
@@ -1355,7 +1360,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
       <div class="grades">
         <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
         <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
-        <div class="gr"><span class="grade watch">Watch</span><p>The store pushes hard. Play with eyes open.</p></div>
+        <div class="gr"><span class="grade watch">Watch out</span><p>The store pushes hard. Play with eyes open.</p></div>
         <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</p></div>
       </div>
       <div class="pledges">
@@ -1682,7 +1687,7 @@ def build_method_page(site: dict, games: list[dict]) -> str:
     <div class="grades">
       <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
       <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
-      <div class="gr"><span class="grade watch">Watch</span><p>The store pushes hard. Play with eyes open.</p></div>
+      <div class="gr"><span class="grade watch">Watch out</span><p>The store pushes hard. Play with eyes open.</p></div>
       <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</p></div>
     </div>
 

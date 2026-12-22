@@ -14,12 +14,96 @@
     "tiktok": "https://tiktok.com/@playpockethq"
   },
   "videos": [
-    {"title": "Christmas games, real prices", "published": "2026-12-22T19:00:00+03:00", "file": "christmas-games-real-prices", "youtube": "", "tiktok": "", "games": [{"slug": "the-grinch", "name": "The Grinch", "cost": "Free to start · $6.99 full game", "ios_url": "https://apps.apple.com/app/id6714480504", "android_url": "https://play.google.com/store/apps/details?id=com.CasualBrothers.TheGrinchChristmasAdventures"}, {"slug": "christmas-farm", "name": "Christmas Farm", "cost": "Free with ads · optional $7.99/mo sub", "ios_url": "https://apps.apple.com/app/id1190224797", "android_url": "https://play.google.com/store/apps/details?id=com.foranj.newyeartale"}, {"slug": "christmas-sweeper-3", "name": "Christmas Sweeper 3", "cost": "Free with ads · in-app shop", "ios_url": "https://apps.apple.com/app/id1057340661", "android_url": "https://play.google.com/store/apps/details?id=air.com.smileygamer.christmassweeper3"}]},
-    {"title": "3 mobile games and what they really cost", "published": "2026-12-21T03:02:29+03:00", "file": "hook-b-real-cost", "youtube": "https://www.youtube.com/shorts/yyEZdtOEMhA", "tiktok": "https://www.tiktok.com/@playpockethq/video/7721540811376086280", "games": ["ball-x-pit", "grand-mountain-adventure-2", "data-wing"]},
-    {"title": "3 cozy phone games for cold nights", "published": "2026-12-20T03:02:45+03:00", "file": "winter-cozy-games", "youtube": "https://www.youtube.com/shorts/YlolpgKW22U", "tiktok": "https://www.tiktok.com/@playpockethq/video/7721169724263992583", "games": ["forest-island", "homescapes", "subway-surfers-city"]}
+    {
+      "title": "Christmas games, real prices",
+      "published": "2026-12-22T19:00:00+03:00",
+      "file": "christmas-games-real-prices",
+      "youtube": "",
+      "tiktok": "",
+      "games": [
+        {
+          "slug": "the-grinch",
+          "name": "The Grinch",
+          "cost": "Free to start · $6.99 full game",
+          "ios_url": "https://apps.apple.com/app/id6714480504",
+          "android_url": "https://play.google.com/store/apps/details?id=com.CasualBrothers.TheGrinchChristmasAdventures"
+        },
+        {
+          "slug": "christmas-farm",
+          "name": "Christmas Farm",
+          "cost": "Free with ads · optional $7.99/mo sub",
+          "ios_url": "https://apps.apple.com/app/id1190224797",
+          "android_url": "https://play.google.com/store/apps/details?id=com.foranj.newyeartale"
+        },
+        {
+          "slug": "christmas-sweeper-3",
+          "name": "Christmas Sweeper 3",
+          "cost": "Free with ads · in-app shop",
+          "ios_url": "https://apps.apple.com/app/id1057340661",
+          "android_url": "https://play.google.com/store/apps/details?id=air.com.smileygamer.christmassweeper3"
+        }
+      ]
+    },
+    {
+      "title": "3 mobile games and what they really cost",
+      "published": "2026-12-21T03:02:29+03:00",
+      "file": "hook-b-real-cost",
+      "youtube": "https://www.youtube.com/shorts/yyEZdtOEMhA",
+      "tiktok": "https://www.tiktok.com/@playpockethq/video/7721540811376086280",
+      "games": [
+        "ball-x-pit",
+        "grand-mountain-adventure-2",
+        "data-wing"
+      ]
+    },
+    {
+      "title": "3 cozy phone games for cold nights",
+      "published": "2026-12-20T03:02:45+03:00",
+      "file": "winter-cozy-games",
+      "youtube": "https://www.youtube.com/shorts/YlolpgKW22U",
+      "tiktok": "https://www.tiktok.com/@playpockethq/video/7721169724263992583",
+      "games": [
+        "forest-island",
+        "homescapes",
+        "subway-surfers-city"
+      ]
+    }
   ],
   "own_games": [
-    {"slug": "cabinet", "name": "Cabinet: President Simulator", "updated": "2026-12-22", "released": "2026-11-06", "genre": "Career sim", "platforms": ["iOS"], "price": "Free · ad-supported", "text": "Climb from local politician to head of state, one weekly decision at a time. Handle crises, win elections, keep your approval alive.", "tags": ["Political sim", "18 mini-games", "12 countries", "6 languages"], "images": [["media/cabinet_1.jpg", "Cabinet President Simulator title screen"], ["media/cabinet_2.jpg", "Cabinet President Simulator election win screen"], ["media/cabinet_3.jpg", "Cabinet President Simulator rally mini-game"]], "ios_url": "https://apps.apple.com/app/apple-store/id6824178071?pt={pt}&ct=playpocket_web&mt=8", "android_url": ""}
+    {
+      "slug": "cabinet",
+      "name": "Cabinet: President Simulator",
+      "updated": "2026-12-22",
+      "released": "2026-11-06",
+      "genre": "Career sim",
+      "platforms": [
+        "iOS", "Android"
+      ],
+      "price": "Free · ad-supported",
+      "text": "Climb from local politician to head of state, one weekly decision at a time. Handle crises, win elections, keep your approval alive.",
+      "tags": [
+        "Political sim",
+        "18 mini-games",
+        "12 countries",
+        "6 languages"
+      ],
+      "images": [
+        [
+          "media/cabinet_1.jpg",
+          "Cabinet President Simulator title screen"
+        ],
+        [
+          "media/cabinet_2.jpg",
+          "Cabinet President Simulator election win screen"
+        ],
+        [
+          "media/cabinet_3.jpg",
+          "Cabinet President Simulator rally mini-game"
+        ]
+      ],
+      "ios_url": "https://apps.apple.com/app/apple-store/id6824178071?pt={pt}&ct=playpocket_web&mt=8",
+      "android_url": "https://play.google.com/store/apps/details?id=com.kabinegame.app"
+    }
   ],
   "games": [
     {
@@ -35,8 +119,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/ballxpit_still.jpg",
-      "cover_src": "media/ballxpit_still.jpg",
+      "media_src": "media/screen/ball-x-pit.webp",
+      "cover_src": "media/screen/ball-x-pit.webp",
       "cover_tag_prefix": "Try free · ",
       "cover_tag_main": "$9.99",
       "alt": "BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit",
@@ -82,7 +166,8 @@
           "a": "No. It delivers the full brick-breaker roguelite loop, ball-fusion combo system, and between-run base building."
         }
       ],
-      "updated_date": "2026-12-17"
+      "updated_date": "2026-12-17",
+      "landscape": true
     },
     {
       "slug": "dicero",
@@ -98,8 +183,8 @@
       ],
       "media_type": "video",
       "media_src": "media/dicero.mp4",
-      "poster_src": "media/dicero_poster.jpg",
-      "cover_src": "media/dicero_still.jpg",
+      "poster_src": "media/screen/dicero.webp",
+      "cover_src": "media/screen/dicero.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · IAP",
@@ -107,7 +192,7 @@
       "summary": "Your attack power is a dice roll. Reroll for pairs, straights and full houses, stack skills that add dice and multipliers, and clear short runs. Easy to learn, surprisingly crunchy.",
       "deep_review": "Dicero! nails the one-handed portrait loop: each turn plays like a tactical mini-poker hand where rerolling for straights and full houses triggers escalating skill chains. The money side is classic Habby free-to-play: a stamina wait after a handful of runs, gacha events and gem funds. Our fun score (4.3/5) is kept separate from that Watch verdict.",
       "score": "4.3",
-      "grade": "Watch",
+      "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
@@ -159,11 +244,11 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/grandmountain2_still.jpg",
-      "cover_src": "media/grandmountain2_still.jpg",
+      "media_src": "media/screen/grand-mountain-adventure-2.webp",
+      "cover_src": "media/screen/grand-mountain-adventure-2.webp",
       "cover_tag_prefix": "Try free · ",
       "cover_tag_main": "$7.99",
-      "alt": "Grand Mountain Adventure 2 offline skiing game: skier carving down a snowy slope",
+      "alt": "Grand Mountain Adventure 2 offline skiing game on iPhone: a skier leaving a long trail in fresh snow above pine trees",
       "summary": "Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.",
       "deep_review": "Few mobile sports games feel this tactile. Toppluva's sequel expands the open-mountain sandbox with responsive carving physics, ski lifts, paragliding, and a stress-free Zen Mode. You can explore the entire first mountain for free before deciding whether the $7.99 one-time unlock is worth it—with zero ads or stamina bars getting in your way.",
       "score": "4.1",
@@ -206,7 +291,8 @@
           "a": "No. It scores 5/5 (Clean) on the PlayPocket Fair-Play Index with zero forced ads and zero waiting timers."
         }
       ],
-      "updated_date": "2026-12-17"
+      "updated_date": "2026-12-17",
+      "landscape": true
     },
     {
       "slug": "data-wing",
@@ -221,8 +307,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/datawing_still.jpg",
-      "cover_src": "media/datawing_still.jpg",
+      "media_src": "media/screen/data-wing.webp",
+      "cover_src": "media/screen/data-wing.webp",
       "cover_tag_prefix": "100% ",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · 0 Ads",
@@ -265,7 +351,8 @@
           "a": "Yes. It runs 100% offline in airplane mode without requiring an internet connection."
         }
       ],
-      "updated_date": "2026-12-17"
+      "updated_date": "2026-12-17",
+      "landscape": true
     },
     {
       "slug": "vampire-survivors",
@@ -280,8 +367,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/vampiresurvivors_still.jpg",
-      "cover_src": "media/vampiresurvivors_still.jpg",
+      "media_src": "media/screen/vampire-survivors.webp",
+      "cover_src": "media/screen/vampire-survivors.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · Offline",
@@ -339,12 +426,12 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/polytopia_still.jpg",
-      "cover_src": "media/polytopia_still.jpg",
+      "media_src": "media/screen/polytopia.webp",
+      "cover_src": "media/screen/polytopia.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · 0 Ads",
-      "alt": "The Battle of Polytopia offline turn-based strategy isometric map on mobile",
+      "alt": "The Battle of Polytopia offline turn-based strategy on iPhone: a small island city with forests and mountains around it",
       "summary": "A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.",
       "deep_review": "You start with one city and grow it by exploring, researching and taking over your neighbors. A match is short enough for a layover. Single player runs offline with no ads and no wait timers. Extra tribes are one-time purchases.",
       "score": "4.2",
@@ -398,8 +485,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/subwaysurferscity_still.jpg",
-      "cover_src": "media/subwaysurferscity_still.jpg",
+      "media_src": "media/screen/subway-surfers-city.webp",
+      "cover_src": "media/screen/subway-surfers-city.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · IAP",
@@ -407,7 +494,7 @@
       "summary": "The endless runner, rebuilt. Dodge trains, grab coins, unlock new districts of Subway City. We hadn't played Subway Surfers in years and it still pulled us back for one more run.",
       "deep_review": "This is the one game on PlayPocket scored above our 4.4 ceiling. The old loop is all here: run, jump, roll, one more go. City adds a City Tour mode, districts to unlock and surfers and boards with their own abilities. It takes a little while for a run to build real speed, but once it does it's hard to put down. The shop is big, though. Paid surfers, boards, keys and revive packs go from $0.99 up to $99.99, and the store listing says the game contains ads.",
       "score": "4.6",
-      "grade": "Watch",
+      "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
@@ -460,16 +547,16 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/homescapes_still.jpg",
-      "cover_src": "media/homescapes_still.jpg",
+      "media_src": "media/screen/homescapes.webp",
+      "cover_src": "media/screen/homescapes.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · IAP",
-      "alt": "Homescapes donut shop on iPhone: Austin the butler carrying cash past the sell counter",
+      "alt": "Homescapes donut shop on iPhone: Austin the butler behind a stack of donuts at the sell counter",
       "summary": "Playrix's cafe game. The store page pitches match-3 levels and a cafe to fix up; what we played was a donut shop run by Austin the butler. Bake, sell, hire help. Simple, cozy, good for a short break.",
       "deep_review": "Homescapes is a snack, in a good way. You walk Austin around a small shop, stack donuts, ring them up at the counter and spend the cash on more staff. No thinking needed, which is the appeal on a tired evening. The part to keep an eye on is the shop: coins and packs run from $0.99 to $15.99, and Playrix's own listing says some randomized items can be bought with real money. On the US App Store the app is listed as Homescapes: Cafe Makeover.",
       "score": "4.2",
-      "grade": "Watch",
+      "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
@@ -507,7 +594,8 @@
           "a": "Yes. On the US App Store, Playrix's Homescapes app (id 1195621598) is currently listed as Homescapes: Cafe Makeover."
         }
       ],
-      "updated_date": "2026-12-19"
+      "updated_date": "2026-12-19",
+      "landscape": true
     },
     {
       "slug": "forest-island",
@@ -522,8 +610,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/forestisland_still.jpg",
-      "cover_src": "media/forestisland_still.jpg",
+      "media_src": "media/screen/forest-island.webp",
+      "cover_src": "media/screen/forest-island.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · IAP",
@@ -531,7 +619,7 @@
       "summary": "An idle island where you clear the beach, grow habitats and invite animals. Rabbits, ducks and raccoons show up while you tap and wait. Pretty, slow and calm.",
       "deep_review": "Forest Island is more of a calm screen than a game. You collect energy, spend it, and a new animal arrives with a burst of light. That moment is lovely, the art is soft and the sounds are soothing, so it works as a wind-down before bed. There just isn't much to play. Most of the loop is buying the next thing and watching the island fill up. The store lists ads, loot boxes, animal packs and a $6.99 Event Pass.",
       "score": "3.8",
-      "grade": "Watch",
+      "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
@@ -583,16 +671,16 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/nytgames_still.jpg",
-      "cover_src": "media/nytgames_still.jpg",
+      "media_src": "media/screen/nyt-games.webp",
+      "cover_src": "media/screen/nyt-games.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · Subscription",
-      "alt": "NYT Games Connections-style word grid on iPhone, with a 75% off sale banner above the puzzle",
+      "alt": "NYT Games word grid on iPhone: create three groups of three, two words picked",
       "summary": "The New York Times puzzle app: Wordle, Connections, Strands, Spelling Bee, the Mini and more. We played Connections. Smart puzzles, but the app asked us to subscribe right after our first game.",
       "deep_review": "The puzzles are the good part. Connections hands you a grid of words and asks what ties them together, and it feels clever when a group clicks. The app around it is pushier. A sale banner sat above our puzzle the whole time, and a subscription ask came after one round, which is where it lost us. Connections played free for us. The board we played was Connections 3x3, a weekly bonus puzzle: its first set is free and later ones are for subscribers, while the regular daily Connections is free to play. The archive of past puzzles is for subscribers, and the iOS listing says the app contains ads.",
       "score": "3.8",
-      "grade": "Watch",
+      "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
@@ -644,8 +732,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/stardewvalley_still.jpg",
-      "cover_src": "media/stardewvalley_still.jpg",
+      "media_src": "media/screen/stardew-valley.webp",
+      "cover_src": "media/screen/stardew-valley.webp",
       "cover_tag_prefix": "Paid · ",
       "cover_tag_main": "$4.99",
       "cover_tag_suffix": "",
@@ -696,7 +784,8 @@
           "a": "Yes. Single-player Stardew Valley on mobile plays without internet once it is installed; multiplayer is not supported on mobile."
         }
       ],
-      "updated_date": "2026-12-19"
+      "updated_date": "2026-12-19",
+      "landscape": true
     },
     {
       "slug": "maptap",
@@ -711,8 +800,8 @@
         "Android"
       ],
       "media_type": "image",
-      "media_src": "media/maptap_still.jpg",
-      "cover_src": "media/maptap_still.jpg",
+      "media_src": "media/screen/maptap.webp",
+      "cover_src": "media/screen/maptap.webp",
       "cover_tag_prefix": "",
       "cover_tag_main": "Free",
       "cover_tag_suffix": " · Daily",
