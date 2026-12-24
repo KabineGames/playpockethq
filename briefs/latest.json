@@ -1,146 +1,79 @@
 {
-  "week": "2026-W51",
-  "count": 51,
+  "week": "2026-W52",
+  "count": 54,
   "items": [
     {
       "source": "MobileGamer.biz",
-      "title": "AI decompiler makes fresh claims about Clash Royale bots and Matchington Mansion monetisation",
-      "link": "https://mobilegamer.biz/ai-decompiler-makes-fresh-claims-about-clash-royale-bots-and-matchington-mansion-monetisation/",
-      "summary": "The latest video from creator, founder and decompiler Ayoships claims that Clash Royale disguises bots as real players and Matchington Mansion is built around ‘near miss’ monetisation.",
-      "published": "2026-12-15",
+      "title": "New game digest: Minecraft Dungeons, Ananta, Suikoden, Demon Hunter and more",
+      "link": "https://mobilegamer.biz/new-game-digest-minecraft-dungeons-ananta-suikoden-demon-hunter-and-more/",
+      "summary": "There's also a few indie games and the new title from Trip Hawkins' studio Games for a Living in this week's round-up.",
+      "published": "2026-12-18",
+      "pos_hits": [
+        "indie"
+      ],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Minecraft Dungeons",
+        "Ananta",
+        "Suikoden"
+      ],
+      "ios_store": {
+        "track_name": "Minecraft Dungeons",
+        "track_id": 6841177668,
+        "seller": "Mojang AB",
+        "price_usd": 6.99,
+        "formatted_price": "$6.99",
+        "rating": 4.13,
+        "rating_count": 139,
+        "release_date": "2026-12-16",
+        "url": "https://apps.apple.com/us/app/minecraft-dungeons/id6841177668?uo=4"
+      },
+      "score": 65,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "MobileGamer.biz",
+      "title": "Roblox has quietly published five standalone mobile games",
+      "link": "https://mobilegamer.biz/roblox-has-quietly-published-five-standalone-mobile-games/",
+      "summary": "Cook King, Drifters, Nemesis, Starforged and Swarm Rush are all live now on Google Play; only one title, Nemesis, is live on the App Store.",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Clash Royale",
-        "Matchington Mansion"
+        "Roblox",
+        "Roblox has quietly published five"
       ],
       "ios_store": {
-        "track_name": "Clash Royale",
-        "track_id": 1053012308,
-        "seller": "Supercell Oy",
+        "track_name": "Roblox",
+        "track_id": 431946152,
+        "seller": "Roblox Corporation",
         "price_usd": 0.0,
         "formatted_price": "Free",
-        "rating": 4.59,
-        "rating_count": 3906268,
-        "release_date": "2016-03-02",
-        "url": "https://apps.apple.com/us/app/clash-royale/id1053012308?uo=4"
+        "rating": 4.51,
+        "rating_count": 21155063,
+        "release_date": "2011-05-26",
+        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
       },
       "score": 55,
       "bucket": "NEWS_OR_SOFTLAUNCH"
     },
     {
       "source": "MobileGamer.biz",
-      "title": "What the minds behind Clash of Clans did next",
-      "link": "https://mobilegamer.biz/what-the-minds-behind-clash-of-clans-did-next/",
-      "summary": "Field Day is the new game from Bit Odd, the studio formed by Clash of Clans cocreator Lasse Louhento and several other ex-Supercell leaders.",
-      "published": "2026-12-15",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Clash of Clans"
-      ],
-      "ios_store": null,
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Roblox partners with VideoAmp to measure reach of video ads",
-      "link": "https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/",
-      "summary": "Roblox has partnered with media performance platform VideoAmp to measure the reach and incremental reach of video advertising on its platform. VideoAmp will measure Roblox video campaigns at the household level, tracking reach and frequency.",
-      "published": "2026-12-17",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Roblox",
-        "VideoAmp"
-      ],
-      "ios_store": {
-        "track_name": "Roblox",
-        "track_id": 431946152,
-        "seller": "Roblox Corporation",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.51,
-        "rating_count": 21030372,
-        "release_date": "2011-05-26",
-        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Esports Foundation pens Roblox deal to bring Rivals to the Esports Nations Cup",
-      "link": "https://www.pocketgamer.biz/esports-foundation-pen-roblox-deal-to-bring-rivals-to-the-esports-nations-cup/",
-      "summary": "The Esports Foundation has partnered with Roblox to bring shooter game Rivals to the inaugural Esports Nations Cup in November 2027.",
-      "published": "2026-12-17",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Esports Foundation",
-        "Roblox",
-        "Rivals"
-      ],
-      "ios_store": {
-        "track_name": "Roblox",
-        "track_id": 431946152,
-        "seller": "Roblox Corporation",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.51,
-        "rating_count": 21030372,
-        "release_date": "2011-05-26",
-        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Clash Royale is rewarding players for reporting AI bot cheaters",
-      "link": "https://www.pocketgamer.biz/clash-royale-is-rewarding-players-for-reporting-ai-bot-cheaters/",
-      "summary": "Supercell has launched a new Clash Royale campaign that rewards players for reporting accounts they suspect are using bots to cheat.",
-      "published": "2026-12-17",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Clash Royale"
-      ],
-      "ios_store": {
-        "track_name": "Clash Royale",
-        "track_id": 1053012308,
-        "seller": "Supercell Oy",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.59,
-        "rating_count": 3906268,
-        "release_date": "2016-03-02",
-        "url": "https://apps.apple.com/us/app/clash-royale/id1053012308?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "PIF launches Savvy Entertainment with EA's Andrew Wilson as CEO",
-      "link": "https://www.pocketgamer.biz/pif-launches-savvy-entertainment-with-eas-andrew-wilson-as-ceo/",
-      "summary": "Saudi Arabia's Public Investment Fund has unveiled Savvy Entertainment with Electronic Arts chief executive Andrew Wilson named CEO of the new company. Savvy Entertainment is the next stage of Savvy Games Group, which PIF set up in 2021.",
-      "published": "2026-12-16",
+      "title": "The soft launch games you need to know about from Supercell, EA, Moon Active, Zynga, more",
+      "link": "https://mobilegamer.biz/the-soft-launch-games-you-need-to-know-about/",
+      "summary": "Take a peek at the games in testing from the mobile games industry’s top publishers.",
+      "published": "2026-12-21",
       "pos_hits": [
-        "launches"
+        "soft launch"
       ],
       "red_hits": [],
       "launch_in_title": true,
       "candidate_queries": [
-        "Savvy Entertainment",
-        "EA's Andrew Wilson",
-        "PIF"
+        "Supercell",
+        "Moon Active",
+        "Zynga"
       ],
       "ios_store": null,
       "score": 55,
@@ -148,44 +81,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Gamefam Report: 64% of Roblox brand activations came from returning brands",
-      "link": "https://www.pocketgamer.biz/gamefam-report-64-of-roblox-brand-activations-came-from-returning-brands/",
-      "summary": "More than 300 brand activations took place on Roblox in 2026 with 64% coming from brands that had activated on the platform before.",
-      "published": "2026-12-16",
+      "title": "Roblox agrees to pay Texas $75m to settle child safety lawsuit",
+      "link": "https://www.pocketgamer.biz/roblox-agrees-to-pay-texas-75m-to-settle-child-safety-lawsuit/",
+      "summary": "Roblox has agreed to pay Texas $75 million to settle a lawsuit over child safety on its platform. Under the agreed final judgment, Roblox will pay the sum in five annual instalments of $15m, with the first due by February 3rd, 2027.",
+      "published": "2026-12-24",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Gamefam Report",
-        "Roblox"
-      ],
-      "ios_store": {
-        "track_name": "Roblox",
-        "track_id": 431946152,
-        "seller": "Roblox Corporation",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.51,
-        "rating_count": 21030372,
-        "release_date": "2011-05-26",
-        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Sensor Tower: Roblox, Gossip Harbor and Monopoly Go top November grossing charts",
-      "link": "https://www.pocketgamer.biz/sensor-tower-roblox-gossip-harbor-and-monopoly-go-top-november-grossing-charts/",
-      "summary": "Roblox has held on to its place as the world's highest-grossing mobile game in November 2026 across the App Store and Google Play, according to Sensor Tower's latest monthly charts.",
-      "published": "2026-12-15",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Sensor Tower",
         "Roblox",
-        "Gossip Harbor and Monopoly Go"
+        "Texas"
       ],
       "ios_store": {
         "track_name": "Roblox",
@@ -194,7 +99,7 @@
         "price_usd": 0.0,
         "formatted_price": "Free",
         "rating": 4.51,
-        "rating_count": 21030372,
+        "rating_count": 21155063,
         "release_date": "2011-05-26",
         "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
       },
@@ -203,41 +108,11 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Coda partners with Roblox to expand localised Robux purchases across Southeast Asia",
-      "link": "https://www.pocketgamer.biz/coda-partners-with-roblox-to-expand-localised-robux-purchases-across-southeast-asia/",
-      "summary": "Roblox, the global gaming and creation platform and Coda, a global leader in digital monetisation and distribution, today announced a partnership that makes the purchase of Robux available through Codashop’s official website in Cambodia, Indonesia, Laos…",
-      "published": "2026-12-15",
+      "title": "FTC sues Roblox over alleged deception about child safety",
+      "link": "https://www.pocketgamer.biz/ftc-sues-roblox-over-alleged-deception-about-child-safety/",
+      "summary": "The US Federal Trade Commission (FTC) has sued Roblox and its CEO David Baszucki, alleging that the company misled parents about the safety of its platform for children.",
+      "published": "2026-12-22",
       "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Coda",
-        "Roblox",
-        "Robux"
-      ],
-      "ios_store": {
-        "track_name": "Roblox",
-        "track_id": 431946152,
-        "seller": "Roblox Corporation",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.51,
-        "rating_count": 21030372,
-        "release_date": "2011-05-26",
-        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Roblox begins rolling out pre-roll video ads on mobile",
-      "link": "https://www.pocketgamer.biz/roblox-begins-rolling-out-pre-roll-video-ads-on-mobile/",
-      "summary": "Roblox has begun rolling out pre-roll video ads to a small percentage of mobile players in free-to-play games as the platform gives creators another way to earn from their games. First announced at RDC 2026, the short video ads play while a game loads and can",
-      "published": "2026-12-15",
-      "pos_hits": [
-        "free"
-      ],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
@@ -250,7 +125,7 @@
         "price_usd": 0.0,
         "formatted_price": "Free",
         "rating": 4.51,
-        "rating_count": 21030372,
+        "rating_count": 21155063,
         "release_date": "2011-05-26",
         "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
       },
@@ -259,106 +134,17 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Futura Digital launches legal platform to help game studios tackle infringements",
-      "link": "https://www.pocketgamer.biz/futura-digital-launches-legal-platform-to-help-game-studios-tackle-infringements/",
-      "summary": "Futura Digital has launched Futura Beat, a modular legal platform designed to help game studios identify and manage intellectual property infringements and other legal issues.",
-      "published": "2026-12-15",
-      "pos_hits": [
-        "launches"
-      ],
-      "red_hits": [],
-      "launch_in_title": true,
-      "candidate_queries": [
-        "Futura Digital"
-      ],
-      "ios_store": null,
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Women-Led Games launches grants of up to $20,000 for women-led studios",
-      "link": "https://www.pocketgamer.biz/women-led-games-launches-grants-of-up-to-20000-for-women-led-studios/",
-      "summary": "Women-Led Games has launched a new grant programme offering between $5,000 and $20,000 to women-led development teams. The initiative aims to increase women's representation in the games industry.",
-      "published": "2026-12-14",
-      "pos_hits": [
-        "launches"
-      ],
-      "red_hits": [],
-      "launch_in_title": true,
-      "candidate_queries": [
-        "Women-Led Games"
-      ],
-      "ios_store": null,
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Cygames to migrate five games to AWS after Umamusume: Pretty Derby and others enter emergency maintenance",
-      "link": "https://www.pocketgamer.biz/cygames-to-migrate-five-games-to-aws-after-server-security-breaches/",
-      "summary": "Cygames has revealed plans to move five of its major live-service games in Japan to Amazon Web Services (AWS) after its third-party server provider NHN Techorus suffered two security breaches.",
-      "published": "2026-12-14",
+      "title": "Italy investigates Microsoft over Xbox Game Pass cloud gaming limits",
+      "link": "https://www.pocketgamer.biz/italy-investigates-microsoft-over-xbox-game-pass-cloud-gaming-limits/",
+      "summary": "Italy’s competition authority has opened an investigation into Microsoft over changes to Xbox Game Pass. As reported by Reuters, the regulator warned that new hourly limits on its cloud gaming service could restrict subscribers’ ability to play online games.",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Cygames",
-        "Umamusume",
-        "Pretty Derby and"
-      ],
-      "ios_store": {
-        "track_name": "Umamusume: Pretty Derby",
-        "track_id": 6480433538,
-        "seller": "Cygames, Inc.",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.58,
-        "rating_count": 5046,
-        "release_date": "2025-06-25",
-        "url": "https://apps.apple.com/us/app/umamusume-pretty-derby/id6480433538?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Coin Master developer Moon Active to lay off 200 staff",
-      "link": "https://www.pocketgamer.biz/coin-master-developer-moon-active-to-lay-off-200-staff/",
-      "summary": "Coin Master developer Moon Active is set to lay off around 200 staff, according to a report. CalcalisTech claimed the move would account for 10% of the company’s workforce. It’s said to mark the third round of redundancies this year, bringing total job losses",
-      "published": "2026-12-11",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Coin Master",
-        "Moon Active"
-      ],
-      "ios_store": {
-        "track_name": "Coin Master",
-        "track_id": 406889139,
-        "seller": "Moon Active LTD",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 4.79,
-        "rating_count": 1403572,
-        "release_date": "2010-12-11",
-        "url": "https://apps.apple.com/us/app/coin-master/id406889139?uo=4"
-      },
-      "score": 55,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "Pocket Tactics",
-      "title": "GameSir X5 Lite Xbox 25th anniversary controller review - a triumph for console lovers",
-      "link": "https://www.pockettactics.com/gamesir-x5-lite-xbox-25th-anniversary-controller-review",
-      "summary": "Here’s why you should consider getting the GameSir X5 Lite Xbox 25th Anniversary controller.",
-      "published": "2026-12-15",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "GameSir X5 Lite Xbox 25"
+        "Italy",
+        "Microsoft",
+        "Xbox Game Pass"
       ],
       "ios_store": {
         "track_name": "XBOX",
@@ -367,7 +153,7 @@
         "price_usd": 0.0,
         "formatted_price": "Free",
         "rating": 4.68,
-        "rating_count": 1770734,
+        "rating_count": 1772888,
         "release_date": "2013-11-19",
         "url": "https://apps.apple.com/us/app/xbox/id736179781?uo=4"
       },
@@ -376,37 +162,225 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Landfall's Rebecca Lautner to speak at PGC London",
-      "link": "https://www.pocketgamer.biz/landfalls-rebecca-lautner-to-speak-at-pgc-london/",
-      "summary": "Rebecca Lautner, chief business officer at Landfall Games and co-founder of its publishing arm Evil Landfall, will speak at PGC London in January.",
-      "published": "2026-12-15",
+      "title": "Asia dominates as Türkiye breaks into mobile’s most lucrative new games in 2026",
+      "link": "https://www.pocketgamer.biz/asia-dominates-as-trkiye-breaks-into-mobiles-most-lucrative-new-games-in-2026/",
+      "summary": "It’s the end of another year packed full of new game releases. The maturing market has shrunk slightly in player spending compared to 2025, at least between the major stores.",
+      "published": "2026-12-21",
       "pos_hits": [
-        "indie"
+        "launches"
       ],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Landfall's Rebecca Lautner",
-        "PGC London",
-        "Landfall's Rebecca Lautner to speak"
+        "Asia",
+        "Türkiye",
+        "2026"
       ],
       "ios_store": null,
-      "score": 50,
+      "score": 55,
       "bucket": "NEWS_OR_SOFTLAUNCH"
     },
     {
-      "source": "MobileGamer.biz",
-      "title": "On the podcast: EA-Savvy superteam forms, what the Clash creators did next, Scopely’s new investment, Stillfront’s sell-off, more",
-      "link": "https://mobilegamer.biz/subscribe-to-the-mobilegamer-biz-podcast-now/",
-      "summary": "This week’s inside view of the mobile game business.",
-      "published": "2026-12-17",
+      "source": "PocketGamer.biz",
+      "title": "Toon Blast players won 12.8bn levels, Color Block Jam players clear 2.55bn: Zynga reveals 2026 game stats",
+      "link": "https://www.pocketgamer.biz/zynga-reveals-2026-player-stats-across-its-games/",
+      "summary": "Zynga has revealed its biggest player stats of 2026 across 17 of its games as Words With Friends players spelled out 13 billion words this year. The company's Year in Play round-up covers puzzle, sports, farming, strategy and card titles.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "s new investment, Stillfront",
-        "EA-Savvy",
-        "Clash"
+        "Toon Blast",
+        "Color Block Jam",
+        "Zynga"
+      ],
+      "ios_store": {
+        "track_name": "Toon Blast",
+        "track_id": 1176027022,
+        "seller": "Peak Games",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.72,
+        "rating_count": 2842318,
+        "release_date": "2017-08-15",
+        "url": "https://apps.apple.com/us/app/toon-blast/id1176027022?uo=4"
+      },
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Xbox partners with Skydance for Halo movie and Warcraft TV series",
+      "link": "https://www.pocketgamer.biz/xbox-partners-with-skydance-for-halo-movie-and-warcraft-tv-series/",
+      "summary": "Xbox is expanding its partnership with Skydance to bring two of its biggest gaming franchises to film and television, with Halo set to become a feature film and Warcraft getting a television series.",
+      "published": "2026-12-21",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Xbox",
+        "Skydance",
+        "Halo"
+      ],
+      "ios_store": {
+        "track_name": "XBOX",
+        "track_id": 736179781,
+        "seller": "Microsoft Corporation",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.68,
+        "rating_count": 1772816,
+        "release_date": "2013-11-19",
+        "url": "https://apps.apple.com/us/app/xbox/id736179781?uo=4"
+      },
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Roblox acquires Customuse and Flowstate to expand AI capabilities",
+      "link": "https://www.pocketgamer.biz/roblox-acquires-customuse-and-flowstate-to-expand-ai-capabilities/",
+      "summary": "Roblox has acquired AI platforms Customuse and Flowstate as it invests further in tools that help creators build games and improve the technology supporting its platform.",
+      "published": "2026-12-21",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Roblox",
+        "Customuse and Flowstate"
+      ],
+      "ios_store": {
+        "track_name": "Roblox",
+        "track_id": 431946152,
+        "seller": "Roblox Corporation",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.51,
+        "rating_count": 21155063,
+        "release_date": "2011-05-26",
+        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
+      },
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Hot Five: EA and Savvy Games Group merge, the rise of merge-2 and Spyke Games' CEO joins In the Hot Seat",
+      "link": "https://www.pocketgamer.biz/hot-five-savvy-entertainment-merge-the-rise-of-merge-2-and-spyke-games-ceo/",
+      "summary": "To help get you primed and ready for another week in mobile gaming, we’ve curated the biggest stories you need to know from the last seven days. 1) PIF launches Savvy Entertainment with EA's Andrew Wilson as CEO ... [ MORE ]",
+      "published": "2026-12-21",
+      "pos_hits": [
+        "launches"
+      ],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "EA and Savvy Games Group",
+        "2 and Spyke Games' CEO",
+        "In the Hot Seat"
+      ],
+      "ios_store": null,
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "EA and Savvy's future, creator concerns over Roblox ads and Spyke Games' recipe for repeat success | Week in Views",
+      "link": "https://www.pocketgamer.biz/ea-and-savvys-future-creator-concerns-over-roblox-ads-and-spyke-games-recipe-for-repeat-success-week-in-views/",
+      "summary": "The games industry moves quickly and while stories may come and go there are some that we just can't let go of… So, to give those particularly thorny topics a further going over we've created a weekly digest where the members of the PocketGamer.biz team share…",
+      "published": "2026-12-18",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "EA and Savvy",
+        "Roblox",
+        "Spyke Games'"
+      ],
+      "ios_store": {
+        "track_name": "Roblox",
+        "track_id": 431946152,
+        "seller": "Roblox Corporation",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.51,
+        "rating_count": 21155063,
+        "release_date": "2011-05-26",
+        "url": "https://apps.apple.com/us/app/roblox/id431946152?uo=4"
+      },
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "Pocket Tactics",
+      "title": "Free Monopoly Go dice links, new for today (December 2026)",
+      "link": "https://www.pockettactics.com/free-monopoly-go-dice",
+      "summary": "Pick up today's free Monopoly Go links, with the latest working codes to redeem for free dice rolls, rewards, and sticker packs. List checked every day.",
+      "published": "2026-12-23",
+      "pos_hits": [
+        "free"
+      ],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Free Monopoly Go",
+        "December 2026"
+      ],
+      "ios_store": {
+        "track_name": "MONOPOLY GO!",
+        "track_id": 1621328561,
+        "seller": "Scopely, Inc.",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.8,
+        "rating_count": 3934754,
+        "release_date": "2023-04-11",
+        "url": "https://apps.apple.com/us/app/monopoly-go/id1621328561?uo=4"
+      },
+      "score": 55,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Block Blast Lite arrives on iOS after Google Play debut",
+      "link": "https://www.pocketgamer.biz/block-blast-lite-arrives-on-ios-after-google-play-debut/",
+      "summary": "Hungry Studio has launched Block Blast Lite on the App Store, bringing the lightweight version of its hit puzzle game to iOS after it passed 17.5 million downloads on Google Play.",
+      "published": "2026-12-24",
+      "pos_hits": [
+        "arrives on",
+        "ios"
+      ],
+      "red_hits": [],
+      "launch_in_title": true,
+      "candidate_queries": [
+        "Block Blast Lite"
+      ],
+      "ios_store": {
+        "track_name": "Block Blast Lite",
+        "track_id": 6839875988,
+        "seller": "ARETIS LIMITED",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 5.0,
+        "rating_count": 1,
+        "release_date": "2026-12-21",
+        "url": "https://apps.apple.com/us/app/block-blast-lite/id6839875988?uo=4"
+      },
+      "score": 40,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "MobileGamer.biz",
+      "title": "Your 2026 mobilegamer.biz community award winners revealed",
+      "link": "https://mobilegamer.biz/your-2026-mobilegamer-biz-community-award-winners-revealed/",
+      "summary": "Congratulations to Maria Maunula, Dr Ian Griffiths, Callie Jenkins, Bill Robinson, Liam Wiltshire, Lavinia Macovei, Josh Vowles, Yunus Ayyildiz, Simon Hade and Jean-Michel Gauthier.",
+      "published": "2026-12-22",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Your 2026",
+        "Your 2026 mobilegamer.biz community award"
       ],
       "ios_store": null,
       "score": 35,
@@ -414,50 +388,16 @@
     },
     {
       "source": "MobileGamer.biz",
-      "title": "Savvy Entertainment is the new parent company of EA, Scopely and more",
-      "link": "https://mobilegamer.biz/savvy-entertainment-is-the-new-parent-company-of-ea-scopely-niantic-and-more/",
-      "summary": "EA CEO Andrew Wilson is the boss of the new entity, while also retaining control at EA.",
-      "published": "2026-12-16",
+      "title": "NC to acquire rewards platform Scrambly for $126m",
+      "link": "https://mobilegamer.biz/nc-to-acquire-rewards-platform-scrambly-for-126m/",
+      "summary": "The Korean giant’s casual gaming arm VeroPlay will pay $126m for a 70% stake in Italian rewards platform Scrambly, following on from its swoop for JustPlay.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Savvy Entertainment",
-        "Scopely and"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "MobileGamer.biz",
-      "title": "AI is helping puzzle specialist MAG take ‘more shots on goal’",
-      "link": "https://mobilegamer.biz/ai-is-helping-puzzle-specialist-mag-take-more-shots-on-goal/",
-      "summary": "“Five to six concepts per year used to be a high pace for a company our size,” says CEO Daniel Hasselberg. “In the fourth quarter alone, we had six new games in testing.”",
-      "published": "2026-12-16",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "more shots on goal"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "MobileGamer.biz",
-      "title": "Scopely has quietly bought a stake in Godforge maker Fateless",
-      "link": "https://mobilegamer.biz/scopely-has-quietly-bought-a-stake-in-godforge-maker-fateless/",
-      "summary": "Company filings suggest that the Monopoly Go maker has paid about $14m for a ~22% stake, plus a ‘first refusal’ option to buy.",
-      "published": "2026-12-14",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Scopely",
-        "Godforge",
-        "Fateless"
+        "Scrambly",
+        "NC to acquire rewards platform"
       ],
       "ios_store": null,
       "score": 35,
@@ -465,16 +405,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "From a $1.8bn exit to a second hit: Spyke Games CEO Rina Onur Şirinoğlu on starting again",
-      "link": "https://www.pocketgamer.biz/spyke-games-rina-onur-sirinoglu-peak-exit-second-hit/",
-      "summary": "Spyke Games had no name and no game when investors first came calling. It still raised $55 million, on the strength of Peak Games, the studio Rina Onur Şirinoğlu co-founded and Zynga bought for $1.8 billion in 2020.",
-      "published": "2026-12-17",
+      "title": "The top grossing mobile games of 2026",
+      "link": "https://www.pocketgamer.biz/the-top-grossing-mobile-games-of-2026/",
+      "summary": "We’ve already taken a look at this year's top new mobile game releases and biggest trends. Here, we analyse the top revenue generators and hot stories from 2026’s biggest mobile titles.",
+      "published": "2026-12-24",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "From",
-        "Spyke Games CEO Rina Onur"
+        "2026",
+        "The top grossing mobile games"
       ],
       "ios_store": null,
       "score": 35,
@@ -482,15 +422,121 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 2",
-      "link": "https://www.pocketgamer.biz/mobile-mavens-biggest-games-industry-trends-of-2026-part-2/",
-      "summary": "As part of our end-of-year Mobile Mavens series, we've asked industry experts to reflect on the trends that shaped the games industry in 2026. In this second part, we hear from more of our Mavens about the trends that stood out to them this year. ...",
-      "published": "2026-12-17",
+      "title": "The most downloaded mobile games of 2026",
+      "link": "https://www.pocketgamer.biz/the-most-downloaded-mobile-games-of-2026/",
+      "summary": "We’ve just analysed 2026’s top grossing mobile games and the year’s hottest new releases. Here, we take a look at the most downloaded mobile titles and the key stories from the top charts.",
+      "published": "2026-12-24",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Mobile Mavens'",
+        "2026",
+        "The most downloaded mobile games"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Key MENA trends 2026: Saudi ownership era, the publisher debate, Roblox and the role of AI",
+      "link": "https://www.pocketgamer.biz/key-mena-trends-2026-saudi-ownership-era-the-publisher-debate-roblox-and-the-role-of-ai/",
+      "summary": "The MENA games industry spent 2026 turning last year's partnerships and promises into ownership stakes and console releases while studios across the region leaned on AI and the web to build more with less.",
+      "published": "2026-12-24",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Key MENA",
+        "2026",
+        "Saudi"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "The Mobile Mavens' games industry predictions for 2027 | Part 1",
+      "link": "https://www.pocketgamer.biz/the-mobile-mavens-games-industry-predictions-for-2027-part-1/",
+      "summary": "Throughout our end-of-year Mobile Mavens series, we've asked our Mavens to reflect on the games, companies and trends that stood out to them in 2026. Now, we're turning our attention to the year ahead.",
+      "published": "2026-12-24",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "The Mobile Mavens'",
+        "2027",
+        "Part 1"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Moon Active enters sort puzzle genre with Sort Perfect",
+      "link": "https://www.pocketgamer.biz/moon-active-enters-sort-puzzle-genre-with-sort-perfect/",
+      "summary": "Moon Active has entered the sort puzzle genre with Sort Perfect, a new mobile game that challenges players to organise objects into categories and clear each scene.",
+      "published": "2026-12-24",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Moon Active",
+        "Sort Perfect"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Company Spotlight: Photon",
+      "link": "https://www.pocketgamer.biz/company-spotlight-photon-engine/",
+      "summary": "Company name Exit Games GmbH / Exit Games Inc ... [ MORE ]",
+      "published": "2026-12-24",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Company Spotlight",
+        "Photon",
+        "Company Spotlight: Photon"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Company Spotlight: Tebex",
+      "link": "https://www.pocketgamer.biz/company-spotlight-tebex/",
+      "summary": "Company name: Tebex ... [ MORE ]",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Company Spotlight",
+        "Tebex",
+        "Company Spotlight: Tebex"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "The Mobile Mavens' highlights and lowlights of 2026 | Part 2",
+      "link": "https://www.pocketgamer.biz/the-mobile-mavens-highlights-and-lowlights-of-2026-part-2/",
+      "summary": "As part of our end-of-year Mobile Mavens series, we've been asking our Mavens to share their 2026 highlights and lowlights.",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "The Mobile Mavens'",
         "2026",
         "Part 2"
       ],
@@ -500,31 +546,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "EU opens door to faster state aid for games studios",
-      "link": "https://www.pocketgamer.biz/eu-opens-door-to-faster-state-aid-for-game-studios/",
-      "summary": "The European Commission has adopted new state aid rules that will let EU member states support games studios without first notifying Brussels. For the first time, the General Block Exemption Regulation (GBER) explicitly covers games.",
-      "published": "2026-12-17",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "AppLovin makes $1.5bn offer to acquire Criteo",
-      "link": "https://www.pocketgamer.biz/applovin-makes-15bn-offer-to-acquire-criteo/",
-      "summary": "AppLovin has submitted an offer to acquire commerce intelligence platform Criteo for $27.50 per share in a deal worth around $1.5 billion.",
-      "published": "2026-12-17",
+      "title": "Google DeepMind's Rob Davis to speak at PGC London",
+      "link": "https://www.pocketgamer.biz/google-deepmind-ai-research-lab/",
+      "summary": "Google DeepMind senior designer Rob Davis will speak at Pocket Gamer Connects London on January 18th and 19th.",
+      "published": "2026-12-23",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "AppLovin",
-        "Criteo",
-        "AppLovin makes $1.5bn offer to"
+        "Google DeepMind's Rob Davis",
+        "PGC London"
       ],
       "ios_store": null,
       "score": 35,
@@ -532,15 +563,135 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Mobile Mavens' biggest games industry trends of 2026 | Part 1",
-      "link": "https://www.pocketgamer.biz/mobile-mavens-biggest-games-industry-trends-of-2026-part-1/",
-      "summary": "We're continuing our end-of-year Mobile Mavens series, where industry leaders share their thoughts on a range of topics as we reflect on 2026 and prepare for 2027. Next up, we're looking at the trends that have shaped the industry this year.",
-      "published": "2026-12-16",
+      "title": "PGC London 2027: Opportunities beyond mobile",
+      "link": "https://www.pocketgamer.biz/pgc-london-2027-opportunities-beyond-mobile/",
+      "summary": "The UK's biggest B2B event for the games industry, PG Connects London returns on January 18th and 19th, 2027.",
+      "published": "2026-12-23",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Mobile Mavens'",
+        "PGC London 2027",
+        "Opportunities",
+        "PGC London 2027: Opportunities beyond"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "The Angry Birds Movie 3 lands in cinemas this week",
+      "link": "https://www.pocketgamer.biz/the-angry-birds-movie-3-lands-in-cinemas-this-week/",
+      "summary": "The Angry Birds Movie 3 has landed in cinemas today as Rovio's mobile franchise returns to the big screen more than seven years after the second film.",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "The Angry Birds Movie 3"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Roblox CEO David Baszucki hits back at FTC lawsuit",
+      "link": "https://www.pocketgamer.biz/roblox-ceo-david-baszucki-hits-back-at-ftc-lawsuit/",
+      "summary": "Roblox CEO David Baszucki has hit back at the Federal Trade Commission's lawsuit against the company as he calls for industry-wide child safety standards instead.",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Roblox CEO David Baszucki"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "PGC London 2027: The AI Gamechangers Summit seminars",
+      "link": "https://www.pocketgamer.biz/pgc-london-2027-the-ai-gamechangers-summit-seminars/",
+      "summary": "The UK's biggest B2B event for the games industry, PG Connects London returns on January 18th and 19th, 2027.",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "PGC London 2027",
+        "The AI Gamechangers Summit",
+        "PGC London 2027: The AI"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Devolver Digital partners with Entity to bring games to web browsers",
+      "link": "https://www.pocketgamer.biz/devolver-digital-partners-with-entity-to-bring-games-to-web-browsers/",
+      "summary": "Devolver Digital has signed a partnership with Entity to bring some of its PC and console titles to the web gaming platform. The move will allow users to play directly through a compatible browser without downloads or streaming.",
+      "published": "2026-12-23",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Devolver Digital",
+        "Entity"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "The Legend of Zelda movie gets its first official trailer",
+      "link": "https://www.pocketgamer.biz/the-legend-of-zelda-movie-gets-its-first-official-trailer/",
+      "summary": "The Legend of Zelda live-action movie has aired its first trailer ahead of an April 30th, 2027 release date. The film has been directed by the Maze Runner trilogy and Kingdom of the Planet of the Apes director Wes Ball.",
+      "published": "2026-12-22",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "The Legend of Zelda",
+        "The Legend of Zelda movie"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Sort games in 2024 to 2026: Rapid market growth and the changing rules of competition",
+      "link": "https://www.pocketgamer.biz/sort-games-in-20242026-rapid-market-growth-and-the-changing-rules-of-competition/",
+      "summary": "Oxana Fomina is founder at Gradient Universe. In the previous article, I looked at merge-2, a large, mature puzzle subgenre where one game has held nearly half the market for years. Sort works differently. ... [ MORE ]",
+      "published": "2026-12-22",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Sort",
+        "2024",
+        "2026"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "The Mobile Mavens' highlights and lowlights of 2026 | Part 1",
+      "link": "https://www.pocketgamer.biz/the-mobile-mavens-highlights-and-lowlights-of-2026-part-1/",
+      "summary": "Our end-of-year Mobile Mavens series continues, having already explored favourite mobile games, standout companies, and the biggest industry trends in 2026. This time we asked about the Mavens' biggest highlights and lowlights of 2026.",
+      "published": "2026-12-22",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "The Mobile Mavens'",
         "2026",
         "Part 1"
       ],
@@ -550,17 +701,35 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Ubisoft appoints Roger Collum as general manager of Creative House 4",
-      "link": "https://www.pocketgamer.biz/ubisoft-appoints-roger-collum-as-general-manager-of-creative-house-4/",
-      "summary": "Ubisoft has appointed Roger Collum as general manager of Creative House 4 effective January 11th, completing the leadership appointments across all four of its Creative Houses.",
-      "published": "2026-12-16",
+      "title": "From a shuttered shooter to Overwatch 2: Redhill Games COO Katya Dolgova on life as a co-development studio",
+      "link": "https://www.pocketgamer.biz/redhill-games-katya-dolgova-overwatch-2-co-development/",
+      "summary": "Redhill Games closed its first game, the shooter Nine to Five, five months after its Steam launch. It has spent the years since helping to build other people’s, among them Blizzard’s Overwatch 2. “I wouldn’t say that we gave up our own IP.",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Ubisoft",
-        "Roger Collum",
-        "Creative House 4"
+        "From",
+        "Overwatch 2",
+        "Redhill Games COO Katya Dolgova"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "OpenAI touts game-making tools as it opens access to Voyager programme for select studios",
+      "link": "https://www.pocketgamer.biz/openai-touts-game-making-tools-as-it-opens-access-to-voyager-programme-for-select-studios/",
+      "summary": "OpenAI has revealed two games built with its new GPT-Ada model as it opens early access to select studios through its Voyager programme.",
+      "published": "2026-12-22",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "OpenAI",
+        "Voyager",
+        "OpenAI touts game-making tools as"
       ],
       "ios_store": null,
       "score": 35,
@@ -571,7 +740,7 @@
       "title": "Who will you meet at PG Connects London 2027?",
       "link": "https://www.pocketgamer.biz/who-will-you-meet-at-pg-connects-london-2027/",
       "summary": "In the New Year, more than 3,000 attendees from 70+ countries are expected to gather in the UK to Connect and do business at PG Connects London.",
-      "published": "2026-12-16",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
@@ -584,30 +753,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "The rise of merge-2 and what's driving competition in the $2.7bn market",
-      "link": "https://www.pocketgamer.biz/the-rise-of-merge-2-and-whats-driving-competition-in-the-27bn-market/",
-      "summary": "Oxana Fomina is founder at Gradient Universe. In the first article in this series, “The mobile games market in 2026: Why puzzle is growing while the market declines”, I examined the redistribution of revenue across genres and the psychological motives that…",
-      "published": "2026-12-15",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "\"It gave me wrong data that I made decisions on\": How Istikan Studio's Danar Kayfi hands the boring work to AI, and where it failed",
-      "link": "https://www.pocketgamer.biz/istikan-studio-danar-kayfi-ai-boring-work-pgc-jordan/",
-      "summary": "Testing Istikan Studio's strategy game General Idler means playing it 195 times, once from each starting country. Studio manager Danar Kayfi gives that job to AI. Erbil-based Istikan is a team of seven that works in small pods and aims to put out a game every",
-      "published": "2026-12-15",
+      "title": "PGC London 2027: The business of making games",
+      "link": "https://www.pocketgamer.biz/pgc-london-2027-the-business-of-making-games/",
+      "summary": "The UK's biggest B2B event for the games industry, PG Connects London returns on January 18th and 19th, 2027.",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        ": How Istikan Studio",
-        "How Istikan Studio's Danar Kayfi"
+        "PGC London 2027",
+        "PGC London 2027: The business"
       ],
       "ios_store": null,
       "score": 35,
@@ -615,15 +770,17 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Roblox's AI agent now reviews over 30,000 code changes a week",
-      "link": "https://www.pocketgamer.biz/robloxs-ai-agent-now-reviews-over-30000-code-changes-a-week/",
-      "summary": "Roblox has revealed that its AI code review agent now handles more than 30,000 reviews a week and has autonomously approved more than 15% of all merged pull requests over the past month. In the first of a two-part blog post, Roblox said the agent has reviewed",
-      "published": "2026-12-15",
+      "title": "Nitish Mittersain leaves Nazara board",
+      "link": "https://www.pocketgamer.biz/nitish-and-vikash-mittersain-leave-nazara-board/",
+      "summary": "Nazara Technologies founder Nitish Mittersain and chairman Vikash Mittersain have left the company's board after its leadership transition. Both resignations took effect on December 18th, 2026.",
+      "published": "2026-12-22",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Roblox's AI"
+        "Nitish Mittersain",
+        "Nazara",
+        "Nitish Mittersain leaves Nazara board"
       ],
       "ios_store": null,
       "score": 35,
@@ -631,15 +788,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "France lowers video game tax credit threshold and adds live ops support, subject to EU approval",
-      "link": "https://www.pocketgamer.biz/france-lowers-video-game-tax-credit-threshold-and-adds-live-ops-support/",
-      "summary": "The French government has adopted two changes to the country's video game tax credit that will open the scheme to smaller studios and cover new content for live games.",
-      "published": "2026-12-15",
+      "title": "Irish Game Makers Association elects Denman Rooke and Lorna McFall to its board",
+      "link": "https://www.pocketgamer.biz/imirt-elects-denman-rooke-and-lorna-mcfall-to-its-board/",
+      "summary": "The Irish Game Makers Association (IMIRT) has elected Denman Rooke and Lorna McFall to its board, while Elaine Dowman has been voted back for a second term.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "France"
+        "Irish Game Makers Association",
+        "Denman Rooke and Lorna McFall"
       ],
       "ios_store": null,
       "score": 35,
@@ -647,31 +805,17 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "ESA calls for federal tax credit for US game development",
-      "link": "https://www.pocketgamer.biz/esa-calls-for-federal-tax-credit-for-us-game-development/",
-      "summary": "The Entertainment Software Association (ESA) has urged US lawmakers to introduce a federal tax credit for video game development, affirming that the country needs stronger incentives to compete with other major game development markets.",
-      "published": "2026-12-14",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "The Mobile Mavens’ standout games companies of 2026 | Part 2",
-      "link": "https://www.pocketgamer.biz/the-mobile-mavens-standout-games-companies-of-2026-part-2/",
-      "summary": "As part of our end-of-year Mobile Mavens series, we've been asking industry experts which companies stood out to them in 2026 and why. In part two, we hear from more of the Mavens about the companies that caught their attention, whether through successful new",
-      "published": "2026-12-14",
+      "title": "PGC London 2027: Better business for game makers",
+      "link": "https://www.pocketgamer.biz/pgc-london-2027-better-business-for-game-makers/",
+      "summary": "The UK's biggest B2B event for the games industry, PG Connects London returns on January 18th and 19th, 2027.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "The Mobile Mavens",
-        "2026",
-        "Part 2"
+        "PGC London 2027",
+        "Better",
+        "PGC London 2027: Better business"
       ],
       "ios_store": null,
       "score": 35,
@@ -679,16 +823,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Hot Five: Playrix reportedly cutting staff, Infinity Nikki’s second anniversary, and UK social media ban excludes games",
-      "link": "https://www.pocketgamer.biz/hot-five-playrix-reportedly-cutting-staff-infinity-nikkis-second-anniversary-and-uk-social-media-ban-excludes-games/",
-      "summary": "To help get you primed and ready for another week in mobile gaming, we’ve curated the biggest stories you need to know from the last seven days. 1) Playrix reportedly cutting staff from 4,500 to under 900 ... [ MORE ]",
-      "published": "2026-12-14",
+      "title": "Voting ends soon for the Pocket Gamer Awards 2027",
+      "link": "https://www.pocketgamer.biz/voting-ends-soon-for-the-pocket-gamer-awards-2027/",
+      "summary": "The Pocket Gamer Awards are a celebration of the best in mobile games from the publishers of the leading and longest-running mobile games website.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Playrix",
-        "Infinity Nikki"
+        "Voting",
+        "Pocket Gamer Awards 2027"
       ],
       "ios_store": null,
       "score": 35,
@@ -696,16 +840,14 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "The games industry's failure to engage with the EU's Digital Fairness Act | Week in Mobile Games podcast",
-      "link": "https://www.pocketgamer.biz/week-in-mobile-games-podcast-114/",
-      "summary": "PocketGamer.biz head of content Craig Chapple, deputy editor Paige Cook, editorial director for events Mariam Ahmad and data and features editor Aaron Astle talk through the latest games industry news on the 114th episode of the Week in Mobile Games Podcast.",
-      "published": "2026-12-12",
+      "title": "The top mobile games industry trends of the year | Week in Mobile Games podcast",
+      "link": "https://www.pocketgamer.biz/the-top-mobile-games-industry-trends-of-the-year-week-in-mobile-games-podcast/",
+      "summary": "PocketGamer.biz head of content Craig Chapple, deputy editor Paige Cook and data and features editor Aaron Astle talk through the latest games industry news on the 115th episode of the Week in Mobile Games Podcast.",
+      "published": "2026-12-19",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "s failure to engage with the EU",
-        "EU's Digital Fairness Act",
         "Week"
       ],
       "ios_store": null,
@@ -714,15 +856,16 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "AI's existential threat to game studios",
-      "link": "https://www.pocketgamer.biz/ais-existential-threat-to-game-studios/",
-      "summary": "This article was first published in the PocketGamer.biz newsletter. Subscribe for more content like this straight to your inbox here - you'll even get discounts on PGC events. AI’s impact on the games industry continues to grow.",
-      "published": "2026-12-11",
+      "title": "The mobile games industry trends that shaped 2026",
+      "link": "https://www.pocketgamer.biz/the-mobile-games-industry-trends-that-shaped-2026/",
+      "summary": "It’s that time again to reflect on the year in mobile games. Some of the big trends were the same that have been rumbling on for a few years now.",
+      "published": "2026-12-18",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "AI's existential threat to game"
+        "2026",
+        "The mobile games industry trends"
       ],
       "ios_store": null,
       "score": 35,
@@ -730,68 +873,20 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "UK games industry success, the future of loot boxes, Angry Birds' visual identity and the future of family gaming | Week in Views",
-      "link": "https://www.pocketgamer.biz/uk-games-industry-success-the-future-of-loot-boxes-angry-birds-visual-identity-and-the-future-of-family-gaming-week-in-views/",
-      "summary": "The games industry moves quickly and while stories may come and go there are some that we just can't let go of… So, to give those particularly thorny topics a further going over we've created a weekly digest where the members of the PocketGamer.biz team share",
-      "published": "2026-12-11",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Angry Birds'",
-        "Week",
-        "Views"
+      "title": "Netflix tests instantly playable mini-games on Android",
+      "link": "https://www.pocketgamer.biz/netflix-tests-instantly-playable-mini-games-on-android/",
+      "summary": "Netflix has started testing instantly playable mini-games on mobile for select members in the US.",
+      "published": "2026-12-18",
+      "pos_hits": [
+        "android",
+        "free"
       ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Tencent invests another €448 million into Assassin's Creed maker Ubisoft",
-      "link": "https://www.pocketgamer.biz/tencent-invests-another-448-million-into-assassins-creed-maker-ubisoft/",
-      "summary": "Chinese publishing giant Tencent has invested a further €448 million (approximately $483m) into Ubisoft. The Assassin’s Creed maker said the deal was part of plans to strengthen its liquidity.",
-      "published": "2026-12-11",
-      "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Tencent",
-        "Assassin's Creed",
-        "Ubisoft"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "Investors tell African studios to prove retention and discovery before pitching",
-      "link": "https://www.pocketgamer.biz/investors-tell-african-studios-to-prove-retention-and-discovery-before-pitching/",
-      "summary": "A MaliyoCon 2 panel of investors in Lagos called on African studios to prove players want their game before building it by testing demand, retention and discovery as early as possible.",
-      "published": "2026-12-11",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Investors",
-        "African"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "PocketGamer.biz",
-      "title": "A design document in minutes, then hours of fixes: What two Jordanian studios learned about getting value from AI",
-      "link": "https://www.pocketgamer.biz/golden-lynx-maysalward-ai-value-pgc-jordan/",
-      "summary": "Farah Abandah's team at Golden Lynx had an AI agent write a game design document in minutes, then spent hours fixing it. Maysalward founder and CEO Nour Khrais pays about 10 times more for the routine work his studio now hands to AI.",
-      "published": "2026-12-11",
-      "pos_hits": [],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Jordanian"
+        "Netflix",
+        "Android",
+        "Netflix tests instantly playable mini-games"
       ],
       "ios_store": null,
       "score": 35,
@@ -799,19 +894,19 @@
     },
     {
       "source": "Pocket Tactics",
-      "title": "Build an AI codes December 2026",
-      "link": "https://www.pockettactics.com/build-an-ai-codes",
-      "summary": "Redeem these new Roblox Build an AI codes for free GPU crates and cash boosts to fuel your artificial intelligence’s growth.",
-      "published": "2026-12-17",
+      "title": "Shinobi Origins codes December 2026",
+      "link": "https://www.pockettactics.com/shinobi-origins-codes",
+      "summary": "Redeem these new Roblox Shinobi Origins codes for double XP, resests, free spins, ryo, and tons of boosts.",
+      "published": "2026-12-23",
       "pos_hits": [
         "free"
       ],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Build",
+        "Shinobi Origins",
         "December 2026",
-        "Build an AI codes December"
+        "Shinobi Origins codes December 2026"
       ],
       "ios_store": null,
       "score": 35,
@@ -819,19 +914,19 @@
     },
     {
       "source": "Pocket Tactics",
-      "title": "Grow Wings codes December 2026",
-      "link": "https://www.pockettactics.com/grow-wings-codes",
-      "summary": "Redeem these new Roblox Grow Wings codes for free money, feathers, and an array of boosts to help you soar to victory.",
-      "published": "2026-12-15",
+      "title": "Siren Invasion codes December 2026",
+      "link": "https://www.pockettactics.com/siren-invasion-codes",
+      "summary": "Redeem these new Roblox Siren Invasion codes for free cash, XP boosts, and crates to help you survive the horrors waiting for you.",
+      "published": "2026-12-22",
       "pos_hits": [
         "free"
       ],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Grow Wings",
+        "Siren Invasion",
         "December 2026",
-        "Grow Wings codes December 2026"
+        "Siren Invasion codes December 2026"
       ],
       "ios_store": null,
       "score": 35,
@@ -839,36 +934,17 @@
     },
     {
       "source": "Pocket Tactics",
-      "title": "Road to Area 51 codes December 2026",
-      "link": "https://www.pockettactics.com/road-to-area-51-codes",
-      "summary": "Redeem these new Roblox Road to Area 51 codes for free stamps to spend on new classes and supplies.",
-      "published": "2026-12-14",
-      "pos_hits": [
-        "free"
-      ],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Road",
-        "Area 51",
-        "December 2026"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "Pocket Tactics",
-      "title": "Abxylute M6 review - a controller for Xperia Play fans",
-      "link": "https://www.pockettactics.com/abxylute-m6-review",
-      "summary": "In my Abxylute M6 review, I look at whether or not this nifty new controller is worth your time.",
-      "published": "2026-12-14",
+      "title": "The best Switch games 2026",
+      "link": "https://www.pockettactics.com/the-best-switch-games",
+      "summary": "Here's the definitive list of the top Nintendo Switch and Switch 2 games to play right now, from favorites like Astral Chain, to Mario, Zelda, and more.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Abxylute M6",
-        "Xperia Play"
+        "Switch",
+        "2026",
+        "The best Switch games 2026"
       ],
       "ios_store": null,
       "score": 35,
@@ -876,148 +952,98 @@
     },
     {
       "source": "Pocket Tactics",
-      "title": "Chop a Tree and Grow an Egg codes December 2026",
-      "link": "https://www.pockettactics.com/chop-a-tree-and-grow-an-egg-codes",
-      "summary": "Redeem these new Roblox Chop a Tree and Grow an Egg codes for free strength and cash boosts.",
-      "published": "2026-12-14",
-      "pos_hits": [
-        "free"
-      ],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Chop",
-        "Tree and Grow",
-        "December 2026"
-      ],
-      "ios_store": null,
-      "score": 35,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "Pocket Tactics",
-      "title": "Anime Pixel Legends codes December 2026",
-      "link": "https://www.pockettactics.com/anime-pixel-legends-codes",
-      "summary": "Redeem these new Roblox Anime Pixel Legends codes for free gems, ore, and crest tokens to power up your heroes.",
-      "published": "2026-12-17",
-      "pos_hits": [
-        "free"
-      ],
-      "red_hits": [],
-      "launch_in_title": false,
-      "candidate_queries": [
-        "Anime Pixel Legends",
-        "December 2026",
-        "Anime Pixel Legends codes December"
-      ],
-      "ios_store": {
-        "track_name": "Anime Pixel : Legend Heroes",
-        "track_id": 6845871653,
-        "seller": "Loren Vinis",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 0.0,
-        "rating_count": 0,
-        "release_date": "2026-12-13",
-        "url": "https://apps.apple.com/us/app/anime-pixel-legend-heroes/id6845871653?uo=4"
-      },
-      "score": 30,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "Pocket Tactics",
-      "title": "Silver Palace codes December 2026",
-      "link": "https://www.pockettactics.com/silver-palace/codes",
-      "summary": "Redeem these new Silver Palace codes to grab all the ounces and level-up materials that you need to successfully solve your cases.",
-      "published": "2026-12-16",
+      "title": "The best RPGs 2026",
+      "link": "https://www.pockettactics.com/best-rpgs",
+      "summary": "Our list of the best RPG games of all time, from exciting, open-world adventures like Final Fantasy to quaint indies like Deltarune.",
+      "published": "2026-12-21",
       "pos_hits": [],
       "red_hits": [],
       "launch_in_title": false,
       "candidate_queries": [
-        "Silver Palace",
-        "December 2026",
-        "Silver Palace codes December 2026"
+        "RPGs 2026",
+        "The best RPGs 2026"
       ],
-      "ios_store": {
-        "track_name": "Silver Palace",
-        "track_id": 6758292278,
-        "seller": "ELEMENTA GAMES PTE. LTD.",
-        "price_usd": 0.0,
-        "formatted_price": "Free",
-        "rating": 3.72,
-        "rating_count": 1450,
-        "release_date": "2026-12-10",
-        "url": "https://apps.apple.com/us/app/silver-palace/id6758292278?uo=4"
-      },
-      "score": 15,
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "Pocket Tactics",
+      "title": "The best mobile games in 2026",
+      "link": "https://www.pockettactics.com/best-mobile-games",
+      "summary": "These are our picks for the greatest mobile games to help you find something to play, from Pokémon Go to Genshin and everything in between.",
+      "published": "2026-12-21",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "2026",
+        "The best mobile games in"
+      ],
+      "ios_store": null,
+      "score": 35,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "Pocket Tactics",
+      "title": "Gather together this holiday season with these fantastic co-op games",
+      "link": "https://www.pockettactics.com/g2a-coop-games",
+      "summary": "Gather the family around the TV or hop on a voice call with your buddies to experience these co-op games during the long winter months.",
+      "published": "2026-12-18",
+      "pos_hits": [],
+      "red_hits": [],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Gather"
+      ],
+      "ios_store": null,
+      "score": 35,
       "bucket": "NEWS_OR_SOFTLAUNCH"
     },
     {
       "source": "MobileGamer.biz",
-      "title": "Supercell’s Squad Busters goes offline permanently today",
-      "link": "https://mobilegamer.biz/supercells-squad-busters-goes-offline-permanently-today/",
-      "summary": "The team battler’s servers were closed this morning following the game’s removal from the app stores on December 1.",
-      "published": "2026-12-14",
-      "pos_hits": [
-        "offline"
-      ],
+      "title": "NetEase-Bungie collab Destiny: Rising is shutting down",
+      "link": "https://mobilegamer.biz/netease-bungie-collab-destiny-rising-is-shutting-down/",
+      "summary": "The big-name shooter has already been removed from app stores, and servers will close in February 2027.",
+      "published": "2026-12-21",
+      "pos_hits": [],
       "red_hits": [
-        "offline permanently"
+        "shutting down"
       ],
       "launch_in_title": false,
       "candidate_queries": [
-        "Supercell",
-        "Squad Busters",
-        "Supercell’s Squad Busters goes offline"
-      ],
-      "ios_store": null,
-      "score": 10,
-      "bucket": "NEWS_OR_SOFTLAUNCH"
-    },
-    {
-      "source": "Pocket Tactics",
-      "title": "New gacha game Silver Palace is out now",
-      "link": "https://www.pockettactics.com/silver-palace/guide",
-      "summary": "A new gacha is on the horizon, and it looks really good. Check out what we know about Silver Palace and how to pre-register for the game.",
-      "published": "2026-12-14",
-      "pos_hits": [
-        "out now"
-      ],
-      "red_hits": [
-        "gacha"
-      ],
-      "launch_in_title": true,
-      "candidate_queries": [
-        "Silver Palace",
-        "New gacha game Silver Palace"
+        "NetEase-Bungie",
+        "Destiny",
+        "Rising"
       ],
       "ios_store": {
-        "track_name": "Silver Palace",
-        "track_id": 6758292278,
-        "seller": "ELEMENTA GAMES PTE. LTD.",
+        "track_name": "Rising: War for Dominion",
+        "track_id": 1526117209,
+        "seller": "ONE GAME HOLDING LIMITED",
         "price_usd": 0.0,
         "formatted_price": "Free",
-        "rating": 3.72,
-        "rating_count": 1450,
-        "release_date": "2026-12-10",
-        "url": "https://apps.apple.com/us/app/silver-palace/id6758292278?uo=4"
+        "rating": 3.37,
+        "rating_count": 789,
+        "release_date": "2020-08-09",
+        "url": "https://apps.apple.com/us/app/rising-war-for-dominion/id1526117209?uo=4"
       },
-      "score": 10,
+      "score": 0,
       "bucket": "NEWS_OR_SOFTLAUNCH"
     },
     {
       "source": "PocketGamer.biz",
-      "title": "nWay to close after 15 years as Power Rangers games shut down",
-      "link": "https://www.pocketgamer.biz/nway-to-close-after-15-years-as-power-rangers-games-shut-down/",
-      "summary": "Game developer nWay will cease operations after 15 years, with Power Rangers: Legacy Wars and Battle for the Grid set to shut down their online services by the end of the year. The studio confirmed the closure in a farewell message on LinkedIn. ...",
-      "published": "2026-12-16",
+      "title": "Gangstar Mirage City to shut down in February 2027",
+      "link": "https://www.pocketgamer.biz/gangstar-mirage-city-to-shut-down-in-february-2027/",
+      "summary": "Level Infinite and Gameloft will shut down Gangstar Mirage City on February 22nd, 2027, ending its service less than a year after its launch.",
+      "published": "2026-12-24",
       "pos_hits": [],
       "red_hits": [
         "shut down"
       ],
       "launch_in_title": false,
       "candidate_queries": [
-        "Power Rangers"
+        "Gangstar Mirage City",
+        "February 2027"
       ],
       "ios_store": null,
       "score": 0,
@@ -1025,21 +1051,60 @@
     },
     {
       "source": "PocketGamer.biz",
-      "title": "Stay developer Windup Minds to close",
-      "link": "https://www.pocketgamer.biz/stay-developer-windup-minds-to-close/",
-      "summary": "Stay developer Windup Minds is shutting down. Company CEO and founder Bernard Yee took to LinkedIn to share the news, saying the company \"ran out of runway\" despite the team's best efforts. ... [ MORE ]",
-      "published": "2026-12-16",
+      "title": "Tencent to shut down League of Legends Esports Manager",
+      "link": "https://www.pocketgamer.biz/tencent-to-shut-down-league-of-legends-esports-manager/",
+      "summary": "Tencent has revealed that its mobile game League of Legends Esports Manager will shut down on January 26th, 2027 after more than four years in China.",
+      "published": "2026-12-23",
       "pos_hits": [],
       "red_hits": [
-        "shutting down"
+        "shut down"
       ],
       "launch_in_title": false,
       "candidate_queries": [
-        "Stay",
-        "Windup Minds",
-        "Stay developer Windup Minds to"
+        "Tencent",
+        "League of Legends Esports Manager"
       ],
-      "ios_store": null,
+      "ios_store": {
+        "track_name": "League of Legends: Wild Rift",
+        "track_id": 1480616990,
+        "seller": "Riot Games",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 4.23,
+        "rating_count": 65296,
+        "release_date": "2021-03-28",
+        "url": "https://apps.apple.com/us/app/league-of-legends-wild-rift/id1480616990?uo=4"
+      },
+      "score": 0,
+      "bucket": "NEWS_OR_SOFTLAUNCH"
+    },
+    {
+      "source": "PocketGamer.biz",
+      "title": "Destiny: Rising to shut down in February 2027",
+      "link": "https://www.pocketgamer.biz/destiny-rising-to-shut-down-in-february-2027/",
+      "summary": "NetEase and Bungie’s Destiny: Rising will cease operations and servers will be shut down on February 21st, 2027. A message to players said that as of December 20th, in-game top-ups and new user registrations had been disabled.",
+      "published": "2026-12-21",
+      "pos_hits": [],
+      "red_hits": [
+        "shut down"
+      ],
+      "launch_in_title": false,
+      "candidate_queries": [
+        "Destiny",
+        "Rising",
+        "February 2027"
+      ],
+      "ios_store": {
+        "track_name": "Rising: War for Dominion",
+        "track_id": 1526117209,
+        "seller": "ONE GAME HOLDING LIMITED",
+        "price_usd": 0.0,
+        "formatted_price": "Free",
+        "rating": 3.37,
+        "rating_count": 789,
+        "release_date": "2020-08-09",
+        "url": "https://apps.apple.com/us/app/rising-war-for-dominion/id1526117209?uo=4"
+      },
       "score": 0,
       "bucket": "NEWS_OR_SOFTLAUNCH"
     }

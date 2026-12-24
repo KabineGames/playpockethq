@@ -30,11 +30,11 @@ Method: every game is played on a real phone; PP Score (fun, out of 5, strict: 4
 - [Grand Mountain Adventure 2](https://playpockethq.com/games/grand-mountain-adventure-2.html) (Toppluva · three snowboarding brothers from Sweden): Open-World Skiing & Snowboarding for iOS, Android. PP Score: 4.1/5 (Clean). Price: Trial → Paid · $8.99 unlock (App Store). Offline: Yes. Ads: Unclear · developer says none, Google Play label says "Contains ads". Honest Minus: Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more. App Store: https://apps.apple.com/app/id6475040075 Google Play: https://play.google.com/store/apps/details?id=com.toppluva.grandmountain2 Updated: 2026-12-24.
 
 ## Latest Mobile Game News Dispatches
-- [AI decompiler makes fresh claims about Clash Royale bots and Matchington Mansion monetisation](https://mobilegamer.biz/ai-decompiler-makes-fresh-claims-about-clash-royale-bots-and-matchington-mansion-monetisation/): MobileGamer.biz (2026-12-15)
-- [What the minds behind Clash of Clans did next](https://mobilegamer.biz/what-the-minds-behind-clash-of-clans-did-next/): MobileGamer.biz (2026-12-15)
-- [Roblox partners with VideoAmp to measure reach of video ads](https://www.pocketgamer.biz/roblox-partners-with-videoamp-to-measure-reach-of-video-ads/): PocketGamer.biz (2026-12-17)
-- [Esports Foundation pens Roblox deal to bring Rivals to the Esports Nations Cup](https://www.pocketgamer.biz/esports-foundation-pen-roblox-deal-to-bring-rivals-to-the-esports-nations-cup/): PocketGamer.biz (2026-12-17)
-- [Clash Royale is rewarding players for reporting AI bot cheaters](https://www.pocketgamer.biz/clash-royale-is-rewarding-players-for-reporting-ai-bot-cheaters/): PocketGamer.biz (2026-12-17)
+- [New game digest: Minecraft Dungeons, Ananta, Suikoden, Demon Hunter and more](https://mobilegamer.biz/new-game-digest-minecraft-dungeons-ananta-suikoden-demon-hunter-and-more/): MobileGamer.biz (2026-12-18)
+- [Roblox has quietly published five standalone mobile games](https://mobilegamer.biz/roblox-has-quietly-published-five-standalone-mobile-games/): MobileGamer.biz (2026-12-22)
+- [The soft launch games you need to know about from Supercell, EA, Moon Active, Zynga, more](https://mobilegamer.biz/the-soft-launch-games-you-need-to-know-about/): MobileGamer.biz (2026-12-21)
+- [Roblox agrees to pay Texas $75m to settle child safety lawsuit](https://www.pocketgamer.biz/roblox-agrees-to-pay-texas-75m-to-settle-child-safety-lawsuit/): PocketGamer.biz (2026-12-24)
+- [FTC sues Roblox over alleged deception about child safety](https://www.pocketgamer.biz/ftc-sues-roblox-over-alleged-deception-about-child-safety/): PocketGamer.biz (2026-12-22)
 
 ## Own-Studio Disclosure (Ad)
 - **Cabinet: President Simulator** (iOS, Android): Built by the PlayPocket team. Career sim. Free · ad-supported. Never rated on PlayPocket due to conflict of interest.
