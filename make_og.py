@@ -75,7 +75,7 @@ def make(g):
     d.text((L, y+6), g["genre"], font=font("arial.ttf", 26), fill=MUTED)
     y += 64
     chip_f = font("arialbd.ttf", 24)
-    chips = [f"{g['score']}/5 PP SCORE", f"OFFLINE: {g['offline_label'].upper()}", f"ADS: {g['ads_label'].split(' (')[0].upper()}"]
+    chips = [f"{g['score']}/5 PP SCORE", f"OFFLINE: {g['offline_label'].upper()}", f"ADS: {g['ads_label'].split(' (')[0].split(' · ')[0].upper()}"]
     x = L
     for i, c in enumerate(chips):
         tw = d.textlength(c, font=chip_f)

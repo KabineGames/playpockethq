@@ -579,6 +579,7 @@ def load_news(fallback_news: list[dict]) -> tuple[list[dict], str]:
 
 GO_PREFIX = "/"
 HOME_OG = "media/og/home.jpg"  # made by make_og.py
+HOME_TITLE = "PlayPocket: Best Offline & No Pay-to-Win Mobile Games (2026)"
 
 
 def build_go_page(site: dict, g: dict, store: str) -> str:
@@ -810,6 +811,8 @@ def videogame_schema(g: dict, site: dict) -> dict:
             "@type": "Offer",
             "price": g["price_usd"],
             "priceCurrency": "USD",
+            # "offer_note": set it when the price is true for the App Store only
+            **({"description": g["offer_note"], "url": g["ios_url"]} if g.get("offer_note") else {}),
         },
         "review": {
             "@type": "Review",
@@ -1063,6 +1066,16 @@ def game_description(g: dict) -> str:
     return next((o for o in options if len(o) <= 160), options[-1])
 
 
+def game_title(g: dict, site: dict) -> str:
+    """Page title. Search results cut around 60 characters, so long names get a shorter ending."""
+    title = f"{g['name']} Review ({site['hero_year']}): Real Price, Ads & Offline · PlayPocket"
+    if len(title) <= 78:
+        return title
+    name = g["name"].split(": ")[0]
+    short = f"{name} Review ({site['hero_year']}): Price, Ads & Offline · PlayPocket"
+    return short if len(short) <= 60 else f"{name} Review: Price, Ads & Offline"
+
+
 def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str) -> str:
     site = data["site"]
     games = newest_first(data["games"])
@@ -1093,7 +1106,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
                 "@type": "CollectionPage",
                 "@id": f"{site['domain']}/#webpage",
                 "url": f"{site['domain']}/",
-                "name": "PlayPocket — Best Offline & No Pay-to-Win Mobile Games (2026)",
+                "name": HOME_TITLE,
                 "datePublished": min(g["tested_date"] for g in games),
                 "dateModified": today_iso,
                 "isPartOf": {"@id": f"{site['domain']}/#website"},
@@ -1120,8 +1133,8 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
 
     head = render_head(
         site,
-        title="PlayPocket — Best Offline & No Pay-to-Win Mobile Games (2026) · News & Fair-Play Reviews",
-        desc="Hand-tested offline and no pay-to-win mobile games for iOS & Android in 2026, plus weekly mobile game news and free deals. Every game gets a 5-point Fair-Play check.",
+        title=HOME_TITLE,
+        desc="Hand-tested offline and no pay-to-win mobile games for iOS & Android in 2026, plus weekly mobile game news. Every game gets a 5-point Fair-Play check.",
         canonical=f"{site['domain']}/",
         ld_json=ld_json,
         og_path=HOME_OG if (ROOT / HOME_OG).exists() else "media/og-vol01.jpg",
@@ -1311,7 +1324,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
         <a class="hub-card" href="no-pay-to-win.html">
           <div class="kicker">Skill beats money</div>
           <h3>No Pay-to-Win Mobile Games ({esc(site['hero_year'])})</h3>
-          <p>Zero energy timers, zero wallet walls, zero forced ads between rounds. Pay once or play free with honest terms.</p>
+          <p>No energy timers, no wallet walls. Pay once or play free with honest terms, with the ads line shown for every game.</p>
           <span class="go">Explore {nop2w_count} clean picks →</span>
         </a>
       </div>
@@ -1414,7 +1427,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str)
 
 def build_game_page(g: dict, all_games: list[dict], site: dict, today_iso: str) -> str:
     canonical = f"{site['domain']}/games/{g['slug']}.html"
-    title = f"{g['name']} Review ({site['hero_year']}): Real Price, Ads & Offline · PlayPocket"
+    title = game_title(g, site)
     desc = game_description(g)
 
     faq_entities = [
@@ -1786,11 +1799,18 @@ def build_rss_feed(site: dict, games: list[dict], news: list[dict]) -> str:
             f"    </item>"
         )
     for n in news[:5]:
+        # The brief only knows the day a story ran; without a real date the tag is left out.
+        try:
+            day = dt.datetime.strptime(n["published"], "%Y-%m-%d").replace(tzinfo=dt.timezone.utc)
+            pub_xml = f"      <pubDate>{email.utils.format_datetime(day)}</pubDate>\n"
+        except (KeyError, TypeError, ValueError):
+            pub_xml = ""
         items_xml.append(
             f"    <item>\n"
             f"      <title>{esc(n['title'])}</title>\n"
             f"      <link>{esc(n['link'])}</link>\n"
             f"      <guid>{esc(n['link'])}</guid>\n"
+            f"{pub_xml}"
             f"      <description>{esc(n['summary'])}</description>\n"
             f"    </item>"
         )
@@ -1884,10 +1904,10 @@ def main() -> None:
             slug="offline-games.html",
             active_nav="offline",
             h1_html=f"Best Offline<br>Mobile Games ({esc(site['hero_year'])})",
-            title=f"Best Offline Mobile Games for iOS & Android ({site['hero_year']}): Play in Airplane Mode · PlayPocket",
+            title=f"Best Offline Mobile Games ({site['hero_year']}): iOS & Android · PlayPocket",
             desc="Offline mobile games for iOS and Android that we played, with honest labels for what works in airplane mode and what still needs internet.",
             kicker="Best Offline Mobile Games",
-            intro="These games play offline, fully or mostly. Where a label says per developer, that part is the developer's word and not our own airplane mode test.",
+            intro="These games play offline, fully or mostly. Where a label says per developer or per players, that part is their word and not our own airplane mode test.",
             filtered_games=offline_games,
             site=site,
             today_iso=today_iso,
@@ -1902,7 +1922,7 @@ def main() -> None:
             active_nav="nop2w",
             h1_html=f"No Pay-to-Win<br>Mobile Games ({esc(site['hero_year'])})",
             title=f"Best No Pay-to-Win Mobile Games ({site['hero_year']}) — Zero Energy Timers · PlayPocket",
-            desc="Hand-tested iOS and Android games rated Clean on PlayPocket's Fair-Play Index: zero pay-to-win shops, zero stamina timers, zero forced ads.",
+            desc="Hand-tested iOS and Android games rated Clean on PlayPocket's Fair-Play Index: no pay-to-win shops, no stamina timers, and the ads line shown for every game.",
             kicker="No Pay-to-Win Mobile Games",
             intro="Games that respect your time and wallet. Pay once or play free with transparent terms—zero energy bars or wallet walls.",
             filtered_games=nop2w_games,

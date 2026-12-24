@@ -250,16 +250,17 @@
       "cover_tag_main": "$8.99",
       "alt": "Grand Mountain Adventure 2 offline skiing game on iPhone: a skier leaving a long trail in fresh snow above pine trees",
       "summary": "Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.",
-      "deep_review": "Few mobile sports games feel this tactile. Toppluva's sequel expands the open-mountain sandbox with responsive carving physics, ski lifts, paragliding, and a stress-free Zen Mode. You can explore the entire first mountain for free before deciding whether the $8.99 one-time unlock is worth it—with zero ads or stamina bars getting in your way.",
+      "deep_review": "Few mobile sports games feel this tactile. Toppluva's sequel expands the open-mountain sandbox with responsive carving physics, ski lifts, paragliding, and a stress-free Zen Mode. You can explore the entire first mountain for free, then decide if the full game is worth $8.99 on the App Store. Two extra mountains are sold separately, at $3.99 and $2.99. There are no stamina bars. The developer promises no ads in both store listings, but the Google Play page carries a \"Contains ads\" label (Dec 24, 2026), so we don't call it ad-free on Android.",
       "score": "4.1",
       "grade": "Clean",
       "grade_class": "clean",
-      "fairplay_score": "5/5",
+      "fairplay_score": "5 of 5 checked",
       "price_usd": "8.99",
-      "price_label": "Trial → Paid · $8.99 unlock",
+      "offer_note": "One-time full game unlock on the US App Store. The first mountain is free. Two extra mountains are sold separately: Mount Bighorn at $3.99 and Pico Pizarra at $2.99.",
+      "price_label": "Trial → Paid · $8.99 unlock (App Store)",
       "price_status": "mid",
-      "ads_label": "None",
-      "ads_status": "ok",
+      "ads_label": "Unclear · developer says none, Google Play label says \"Contains ads\"",
+      "ads_status": "mid",
       "timers_label": "None",
       "timers_status": "ok",
       "offline_label": "Yes",
@@ -268,12 +269,11 @@
       "p2w_status": "ok",
       "tags": [
         "offline",
-        "no-ads",
         "no-p2w",
         "one-time-buy",
         "sports"
       ],
-      "honest_minus": "Only the first mountain is free. The rest of the game sits behind one $8.99 unlock, and two extra mountains cost more.",
+      "honest_minus": "Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.",
       "ios_url": "https://apps.apple.com/app/id6475040075",
       "android_url": "https://play.google.com/store/apps/details?id=com.toppluva.grandmountain2",
       "tested_date": "2026-12-12",
@@ -284,14 +284,14 @@
         },
         {
           "q": "How much does Grand Mountain Adventure 2 cost?",
-          "a": "The first mountain is free to play as a trial. The full game is a single $8.99 one-time purchase with no ads. Two extra mountains are optional: Mount Bighorn at $3.99 and Pico Pizarra at $2.99 (US App Store, Dec 22, 2026)."
+          "a": "The first mountain is free. On the US App Store the full game is one $8.99 purchase, and two extra mountains are sold separately: Mount Bighorn at $3.99 and Pico Pizarra at $2.99. Google Play only shows a range, $2.99 to $7.99 per item (both read Dec 24, 2026)."
         },
         {
-          "q": "Are there forced ads or energy timers in Grand Mountain Adventure 2?",
-          "a": "No. It scores 5/5 (Clean) on the PlayPocket Fair-Play Index with zero forced ads and zero waiting timers."
+          "q": "Are there ads or energy timers in Grand Mountain Adventure 2?",
+          "a": "There are no energy timers. On ads, the developer promises none in both store listings, and the App Store page doesn't flag any. The Google Play page does carry a \"Contains ads\" label (Dec 24, 2026). We can't say yet which one is right on Android, so we list ads as unclear."
         }
       ],
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-24",
       "landscape": true
     },
     {
@@ -554,13 +554,13 @@
       "cover_tag_suffix": " · IAP",
       "alt": "Homescapes donut shop on iPhone: Austin the butler behind a stack of donuts at the sell counter",
       "summary": "Playrix's cafe game. The store page pitches match-3 levels and a cafe to fix up; what we played was a donut shop run by Austin the butler. Bake, sell, hire help. Simple, cozy, good for a short break.",
-      "deep_review": "Homescapes is a snack, in a good way. You walk Austin around a small shop, stack donuts, ring them up at the counter and spend the cash on more staff. No thinking needed, which is the appeal on a tired evening. The part to keep an eye on is the shop: coins and packs run from $0.99 to $15.99, and Playrix's own listing says some randomized items can be bought with real money. On the US App Store the app is listed as Homescapes: Cafe Makeover.",
+      "deep_review": "Homescapes is a snack, in a good way. You walk Austin around a small shop, stack donuts, ring them up at the counter and spend the cash on more staff. No thinking needed, which is the appeal on a tired evening. The part to keep an eye on is the shop: the US App Store page lists coins and packs from $0.99 to $15.99, Google Play shows items up to $199.99, and Playrix's own listing says some randomized items can be bought with real money. On the US App Store the app is listed as Homescapes: Cafe Makeover.",
       "score": "4.2",
       "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
-      "price_label": "Free + Paid Extras · coins, packs & random items",
+      "price_label": "Free + Paid Extras · random items, shop up to $199.99 on Google Play",
       "price_status": "mid",
       "ads_label": "None found in store listing",
       "ads_status": "ok",
@@ -587,14 +587,14 @@
         },
         {
           "q": "Is Homescapes free to play?",
-          "a": "Free to download. In-app purchases run from $0.99 to $15.99 on the US App Store (Dec 18, 2026), and the listing says some randomized items can be bought for real money. Playrix suggests turning purchases off in your device's Restrictions settings if you don't want them."
+          "a": "Free to download. The US App Store page lists purchases from $0.99 to $15.99, and Google Play shows $0.29 to $199.99 per item (both read Dec 24, 2026). The listing says some randomized items can be bought for real money. Playrix suggests turning purchases off in your device's Restrictions settings if you don't want them."
         },
         {
           "q": "Is Homescapes: Cafe Makeover the same app as Homescapes?",
           "a": "Yes. On the US App Store, Playrix's Homescapes app (id 1195621598) is currently listed as Homescapes: Cafe Makeover."
         }
       ],
-      "updated_date": "2026-12-19",
+      "updated_date": "2026-12-24",
       "landscape": true
     },
     {
@@ -617,13 +617,13 @@
       "cover_tag_suffix": " · IAP",
       "alt": "Forest Island on iPhone: a white rabbit arrives on a small green island, 'Rabbit has arrived'",
       "summary": "An idle island where you clear the beach, grow habitats and invite animals. Rabbits, ducks and raccoons show up while you tap and wait. Pretty, slow and calm.",
-      "deep_review": "Forest Island is more of a calm screen than a game. You collect energy, spend it, and a new animal arrives with a burst of light. That moment is lovely, the art is soft and the sounds are soothing, so it works as a wind-down before bed. There just isn't much to play. Most of the loop is buying the next thing and watching the island fill up. The store lists ads, loot boxes, animal packs and a $6.99 Event Pass.",
+      "deep_review": "Forest Island is more of a calm screen than a game. You collect energy, spend it, and a new animal arrives with a burst of light. That moment is lovely, the art is soft and the sounds are soothing, so it works as a wind-down before bed. There just isn't much to play. Most of the loop is buying the next thing and watching the island fill up. The store lists ads, loot boxes, animal packs and a $6.99 Event Pass, and Google Play shows items up to $109.99.",
       "score": "3.8",
       "grade": "Watch out",
       "grade_class": "watch",
       "fairplay_score": "5 of 5 checked",
       "price_usd": "0",
-      "price_label": "Free + Paid Extras · packs & $6.99 Event Pass",
+      "price_label": "Free + Paid Extras · $6.99 Event Pass, shop up to $109.99 on Google Play",
       "price_status": "mid",
       "ads_label": "Optional reward ads · skip-ad tickets sold",
       "ads_status": "mid",
@@ -649,14 +649,14 @@
         },
         {
           "q": "Is Forest Island free?",
-          "a": "Free to download. Purchases include animal packs from $0.99 and a $6.99 Event Pass (US App Store, Dec 18, 2026). The store listing also says it contains ads and loot boxes."
+          "a": "Free to download. The US App Store page lists purchases from $0.99 to $9.99, including a $6.99 Event Pass, and Google Play shows $0.99 to $109.99 per item (both read Dec 24, 2026). The store listing also says it contains ads and loot boxes."
         },
         {
           "q": "Does Forest Island work offline?",
           "a": "The developer doesn't say. It is an idle game that keeps growing while you are away, but we can't confirm full airplane-mode play, so it is not in our offline hub."
         }
       ],
-      "updated_date": "2026-12-19"
+      "updated_date": "2026-12-24"
     },
     {
       "slug": "nyt-games",
@@ -751,7 +751,7 @@
       "ads_status": "ok",
       "timers_label": "No wait-or-pay, nothing to buy",
       "timers_status": "ok",
-      "offline_label": "Yes · single-player works without internet",
+      "offline_label": "Yes, single-player (per players)",
       "offline_status": "ok",
       "p2w_label": "None, zero IAP",
       "p2w_status": "ok",
@@ -780,11 +780,11 @@
           "a": "No. The App Store listing says multiplayer functionality is not supported in the mobile version."
         },
         {
-          "q": "offline",
-          "a": "Yes. Single-player Stardew Valley on mobile plays without internet once it is installed; multiplayer is not supported on mobile."
+          "q": "Does Stardew Valley mobile work offline?",
+          "a": "Yes for single-player, going by what players report. iPhone players say in App Store reviews from September and October 2026 that it needs no internet. On Android, one player wrote on the Stardew Valley forums on April 13, 2026 that the game stopped opening offline after an update. The store listings don't mention offline play, so open it once in airplane mode before you travel."
         }
       ],
-      "updated_date": "2026-12-19",
+      "updated_date": "2026-12-24",
       "landscape": true
     },
     {
