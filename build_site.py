@@ -1057,6 +1057,8 @@ def related_games(g: dict, games: list[dict], n: int = 4) -> list[dict]:
 def game_description(g: dict) -> str:
     """Meta description: score, what it costs and the honest minus, kept near 160 characters."""
     price, minus = short_price(g), g["honest_minus"]
+    if g.get("seo_description"):
+        return g["seo_description"]
     first = minus[: minus.find(". ") + 1] or minus
     options = (
         f"{g['name']} review: {g['score']}/5 PP Score on iOS & Android. {price}. Honest minus: {minus}",
@@ -1068,6 +1070,8 @@ def game_description(g: dict) -> str:
 
 def game_title(g: dict, site: dict) -> str:
     """Page title. Search results cut around 60 characters, so long names get a shorter ending."""
+    if g.get("seo_title"):  # answers what people actually search for
+        return g["seo_title"]
     title = f"{g['name']} Review ({site['hero_year']}): Real Price, Ads & Offline · PlayPocket"
     if len(title) <= 78:
         return title

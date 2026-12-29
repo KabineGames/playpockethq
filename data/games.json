@@ -108,6 +108,8 @@
   "games": [
     {
       "slug": "ball-x-pit",
+      "seo_title": "BALL x PIT Mobile Price: Free to Try, $14.99 on iPhone",
+      "seo_description": "Free to download on iPhone and Android. iPhone: full game $14.99, optional DLC $6.99. Android: purchases $6.99 to $14.99. US prices, Dec 29, 2026.",
       "number": "01",
       "issue": "Vol. 01",
       "name": "BALL x PIT",
@@ -124,7 +126,7 @@
       "cover_tag_prefix": "Try free · ",
       "cover_tag_main": "$14.99",
       "alt": "BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit",
-      "summary": "A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.",
+      "summary": "Free to try, then $14.99 for the full game on a US iPhone. A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.",
       "deep_review": "BALL x PIT proves that premium PC roguelites can translate to touchscreens without losing depth or turning into ad-riddled cash grabs. Runs stay punchy for commutes, the ball-fusion synergies create wildly different builds every session, and your base progression persists cleanly offline without nagging notifications.",
       "score": "4.4",
       "grade": "Clean",
@@ -158,19 +160,21 @@
           "a": "Yes. In our airplane-mode Fair-Play test, BALL x PIT runs completely offline with no mandatory internet check."
         },
         {
-          "q": "Is BALL x PIT free or pay-to-win on mobile?",
-          "a": "It includes a free trial followed by a single $14.99 one-time unlock for the full game. There are zero ads, zero energy timers, and nothing to buy that makes you win. A separate DLC, Risen Ballbylon, is optional at $6.99 (US App Store, Dec 22, 2026)."
+          "q": "How much is BALL x PIT on Android and iPhone? Is it pay-to-win?",
+          "a": "It is free to try. On a US iPhone the full game is a single $14.99 one-time unlock; Google Play lists purchases from $6.99 to $14.99. There are zero ads, zero energy timers, and nothing to buy that makes you win. A separate DLC, Risen Ballbylon, is optional at $6.99 on iPhone (US prices, Dec 29, 2026)."
         },
         {
           "q": "Is the mobile version of BALL x PIT cut down compared to PC?",
           "a": "No. It delivers the full brick-breaker roguelite loop, ball-fusion combo system, and between-run base building."
         }
       ],
-      "updated_date": "2026-12-22",
+      "updated_date": "2026-12-29",
       "landscape": true
     },
     {
       "slug": "dicero",
+      "seo_title": "Is Dicero Offline? Players Say No. Ads and Real Price",
+      "seo_description": "App Store players say Dicero has no offline mode. Free to download, purchases $0.99 to $49.99 on iPhone, up to $99.99 on Android. US prices, Dec 29, 2026.",
       "number": "02",
       "issue": "Vol. 01",
       "name": "Dicero!",
@@ -202,9 +206,9 @@
       "ads_status": "mid",
       "timers_label": "Yes · stamina, about 6 runs then a wait (players report)",
       "timers_status": "bad",
-      "offline_label": "No · needs login & server",
+      "offline_label": "No, per App Store players",
       "offline_status": "bad",
-      "p2w_label": "Gacha events, gem funds, IAP $0.99–49.99",
+      "p2w_label": "Gacha events, gem funds, IAP $0.99–49.99 on iPhone, up to $99.99 on Android",
       "p2w_status": "bad",
       "tags": [
         "free",
@@ -217,8 +221,12 @@
       "tested_date": "2026-12-12",
       "faqs": [
         {
+          "q": "Can you play Dicero offline?",
+          "a": "No, going by its players. App Store reviewers ask for an offline mode, and one says the game will not run at all without a signal. Neither store page promises offline play. We have not run our own airplane-mode test yet."
+        },
+        {
           "q": "Is Dicero! pay-to-win?",
-          "a": "It leans that way. Dicero! sells gems and offers from $0.99 to $49.99, runs gacha events and gem funds, and players report a stamina wait after about six runs. The 4.3/5 is our fun score; the Fair-Play verdict is Watch."
+          "a": "It leans that way. Dicero! sells gems and offers from $0.99 to $49.99 on iPhone and up to $99.99 on Android, runs gacha events and gem funds, and players report a stamina wait after about six runs. The 4.3/5 is our fun score; the Fair-Play verdict is Watch."
         },
         {
           "q": "Who developed Dicero!?",
@@ -229,7 +237,7 @@
           "a": "No. It is built strictly around fast, repeatable arcade runs focused on dice-hand combos and skill synergies."
         }
       ],
-      "updated_date": "2026-12-19"
+      "updated_date": "2026-12-29"
     },
     {
       "slug": "grand-mountain-adventure-2",
