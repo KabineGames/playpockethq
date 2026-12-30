@@ -628,7 +628,7 @@ def build_shutdown_page(data: dict, hd: str, shut: dict, checked: str) -> str:
 {cell("Get it now?", x["get"])}{cell("Works after", x["after"])}{cell("Money back", x["money"])}
 <td role="cell" class="src" data-k="Source"><div><b>{esc(x['source_kind'])}</b>{more}{links}</div></td></tr>""")
     offline = [g for g in B.newest_first(data["games"]) if g["offline_label"] == "Yes"]  # only a plain Yes, no "per developer"
-    names = ", ".join(f'<a href="games/{esc(g["slug"])}.html">{esc(g["name"])}</a>' for g in offline if g["slug"] != "ball-x-pit")  # its offline claim is not verified
+    names = ", ".join(f'<a href="games/{esc(g["slug"])}.html">{esc(g["name"])}</a>' for g in offline)
     body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / Shutting down in 2027</nav>
 <h1 style="margin:8px 0">Mobile games shutting down <span class="g">in 2027</span></h1>
 <p class="lead">Last day, refunds, and what still works after. {len(rows)} games so far, soonest first. If a source doesn't say, the box says "Not confirmed".</p>
