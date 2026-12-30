@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>PlayPocket — Offline &amp; Fair-Play Mobile Games</title>
     <link>https://playpockethq.com/</link>
+    <atom:link href="https://playpockethq.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Hand-tested iOS and Android game reviews with a 5-point Fair-Play check plus weekly mobile game news.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 30 Dec 2026 18:03:18 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 22:08:36 +0000</lastBuildDate>
     <item>
       <title>Good Pizza, Great Pizza — Fair-Play Review (4.2/5)</title>
       <link>https://playpockethq.com/games/good-pizza-great-pizza.html</link>
@@ -21,11 +22,18 @@
       <description>PP Score: 4.0/5 (Watch out). Price: Free + Paid Extras · lunchboxes and packs, up to $99.99 per item on Google Play. Offline: Not tested yet. Honest Minus: Early in a new vault, tip pop ups keep landing on the screen. We got four different ones in under a minute. There is a Turn Tips Off button.</description>
     </item>
     <item>
-      <title>Subway Surfers City — Fair-Play Review (4.6/5)</title>
-      <link>https://playpockethq.com/games/subway-surfers-city.html</link>
-      <guid>https://playpockethq.com/games/subway-surfers-city.html</guid>
-      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
-      <description>PP Score: 4.6/5 (Watch out). Price: Free + Paid Extras · shop up to $99.99. Offline: Yes, mostly · some features need internet (per developer). Honest Minus: Slow to get going. A run takes a while to build up real speed before it gets exciting.</description>
+      <title>BALL x PIT — Fair-Play Review (4.4/5)</title>
+      <link>https://playpockethq.com/games/ball-x-pit.html</link>
+      <guid>https://playpockethq.com/games/ball-x-pit.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>PP Score: 4.4/5 (Clean). Price: Trial → Paid · $14.99 unlock. Offline: Yes. Honest Minus: Not free. The trial is generous, but the full game is a $14.99 one-time unlock.</description>
+    </item>
+    <item>
+      <title>Dicero! — Fair-Play Review (4.3/5)</title>
+      <link>https://playpockethq.com/games/dicero.html</link>
+      <guid>https://playpockethq.com/games/dicero.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <description>PP Score: 4.3/5 (Watch out). Price: Free + Paid Extras · in-game shop. Offline: No, per App Store players. Honest Minus: Pure short-run arcade with zero story, and the stamina wait plus gacha events push you toward the shop.</description>
     </item>
     <item>
       <title>Homescapes — Fair-Play Review (4.2/5)</title>
@@ -42,6 +50,20 @@
       <description>PP Score: 3.8/5 (Watch out). Price: Free + Paid Extras · $6.99 Event Pass, shop up to $109.99 on Google Play. Offline: Unclear · developer doesn&#x27;t say. Honest Minus: There&#x27;s barely any gameplay. You mostly buy things and watch the island grow.</description>
     </item>
     <item>
+      <title>Stardew Valley — Fair-Play Review (3.7/5)</title>
+      <link>https://playpockethq.com/games/stardew-valley.html</link>
+      <guid>https://playpockethq.com/games/stardew-valley.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>PP Score: 3.7/5 (Clean). Price: Paid · $4.99 up front. Offline: Yes, single-player (per players). Honest Minus: Touch controls take real practice. We fumbled the tools for a while before it clicked.</description>
+    </item>
+    <item>
+      <title>Grand Mountain Adventure 2 — Fair-Play Review (4.1/5)</title>
+      <link>https://playpockethq.com/games/grand-mountain-adventure-2.html</link>
+      <guid>https://playpockethq.com/games/grand-mountain-adventure-2.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+      <description>PP Score: 4.1/5 (Clean). Price: Trial → Paid · $8.99 unlock (App Store). Offline: Yes. Honest Minus: Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.</description>
+    </item>
+    <item>
       <title>NYT Games: Wordle &amp; Crossword — Fair-Play Review (3.8/5)</title>
       <link>https://playpockethq.com/games/nyt-games.html</link>
       <guid>https://playpockethq.com/games/nyt-games.html</guid>
@@ -49,11 +71,11 @@
       <description>PP Score: 3.8/5 (Watch out). Price: Free + Paid Extras · Games subscription. Offline: Unclear · not stated by the developer. Honest Minus: It asked us to subscribe right after our first puzzle, and that broke the mood.</description>
     </item>
     <item>
-      <title>Stardew Valley — Fair-Play Review (3.7/5)</title>
-      <link>https://playpockethq.com/games/stardew-valley.html</link>
-      <guid>https://playpockethq.com/games/stardew-valley.html</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>PP Score: 3.7/5 (Clean). Price: Paid · $4.99 up front. Offline: Yes, single-player (per players). Honest Minus: Touch controls take real practice. We fumbled the tools for a while before it clicked.</description>
+      <title>Subway Surfers City — Fair-Play Review (4.6/5)</title>
+      <link>https://playpockethq.com/games/subway-surfers-city.html</link>
+      <guid>https://playpockethq.com/games/subway-surfers-city.html</guid>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+      <description>PP Score: 4.6/5 (Watch out). Price: Free + Paid Extras · shop up to $99.99. Offline: Yes, mostly · some features need internet (per developer). Honest Minus: Slow to get going. A run takes a while to build up real speed before it gets exciting.</description>
     </item>
     <item>
       <title>MapTap.gg — Fair-Play Review (3.6/5)</title>
@@ -82,27 +104,6 @@
       <guid>https://playpockethq.com/games/polytopia.html</guid>
       <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
       <description>PP Score: 4.2/5 (Clean). Price: Free + Paid Extras · paid tribes. Offline: Yes. Honest Minus: Only the starter tribes are free; every extra tribe is a separate one-time purchase.</description>
-    </item>
-    <item>
-      <title>BALL x PIT — Fair-Play Review (4.4/5)</title>
-      <link>https://playpockethq.com/games/ball-x-pit.html</link>
-      <guid>https://playpockethq.com/games/ball-x-pit.html</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>PP Score: 4.4/5 (Clean). Price: Trial → Paid · $14.99 unlock. Offline: Yes. Honest Minus: Not free. The trial is generous, but the full game is a $14.99 one-time unlock.</description>
-    </item>
-    <item>
-      <title>Dicero! — Fair-Play Review (4.3/5)</title>
-      <link>https://playpockethq.com/games/dicero.html</link>
-      <guid>https://playpockethq.com/games/dicero.html</guid>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
-      <description>PP Score: 4.3/5 (Watch out). Price: Free + Paid Extras · in-game shop. Offline: No, per App Store players. Honest Minus: Pure short-run arcade with zero story, and the stamina wait plus gacha events push you toward the shop.</description>
-    </item>
-    <item>
-      <title>Grand Mountain Adventure 2 — Fair-Play Review (4.1/5)</title>
-      <link>https://playpockethq.com/games/grand-mountain-adventure-2.html</link>
-      <guid>https://playpockethq.com/games/grand-mountain-adventure-2.html</guid>
-      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
-      <description>PP Score: 4.1/5 (Clean). Price: Trial → Paid · $8.99 unlock (App Store). Offline: Yes. Honest Minus: Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.</description>
     </item>
     <item>
       <title>New game digest: Minecraft Dungeons, Ananta, Suikoden, Demon Hunter and more</title>

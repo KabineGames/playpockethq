@@ -615,7 +615,7 @@ def analytics_snippet(site: dict) -> str:
     )
 
 
-def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict, prefix: str = "", og_path: str = "media/og-vol01.jpg") -> str:
+def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict, prefix: str = "", og_path: str = "media/og-vol01.jpg", robots: str = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1") -> str:
     og_img = f"{site['domain']}/{og_path}"
     og_w, og_h = ("1200", "630") if og_path.startswith("media/og/") else ("1080", "1350")
     return f"""<!DOCTYPE html>
@@ -625,7 +625,7 @@ def render_head(site: dict, title: str, desc: str, canonical: str, ld_json: dict
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(desc)}" />
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="robots" content="{robots}" />
   <link rel="canonical" href="{esc(canonical)}" />
   <meta name="theme-color" content="#080A09" />
 
@@ -1031,10 +1031,24 @@ def build_our_games_page(data: dict) -> str:
 
 
 def related_games(g: dict, games: list[dict], n: int = 4) -> list[dict]:
-    """Closest games by shared tags, so review pages link to each other instead of all to the same two."""
-    tags = set(g["tags"])
-    others = [x for x in newest_first(games) if x["slug"] != g["slug"]]
-    return sorted(others, key=lambda x: (-len(tags & set(x["tags"])), -float(x["score"])))[:n]
+    """Closest games by shared tags, spread so every review is linked from other reviews.
+
+    All pages are planned together: among equally close games the least linked one goes first,
+    and the last slot always goes to the least linked game left, however close it is."""
+    ordered = newest_first(games)
+    inbound = {x["slug"]: 0 for x in ordered}
+    plan: dict[str, list[dict]] = {}
+    for page in ordered:
+        tags = set(page["tags"])
+        others = [x for x in ordered if x["slug"] != page["slug"]]
+        picks = sorted(others, key=lambda x: (-len(tags & set(x["tags"])), inbound[x["slug"]], -float(x["score"])))[: n - 1]
+        rest = [x for x in others if x not in picks]
+        if rest:
+            picks.append(min(rest, key=lambda x: (inbound[x["slug"]], -len(tags & set(x["tags"])))))
+        for x in picks:
+            inbound[x["slug"]] += 1
+        plan[page["slug"]] = picks
+    return plan[g["slug"]]
 
 
 def game_description(g: dict) -> str:
@@ -1255,7 +1269,7 @@ def build_method_page(site: dict, games: list[dict], data: dict) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
     updated = site.get("method_updated") or max(game_updated(g) for g in games)
     title = "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket"
-    desc = "How PlayPocket scores mobile games: the PP Score with its 3.0 floor and 4.4 ceiling, the five Fair-Play checks, the four payment labels, and how we handle our own studio's games."
+    desc = "How PlayPocket scores mobile games: the PP Score (3.0 floor, 4.4 ceiling), five Fair-Play checks, four payment labels and our rule for our own games."
     ld_json = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1294,7 +1308,7 @@ def build_method_page(site: dict, games: list[dict], data: dict) -> str:
 
 def build_404(site: dict, data: dict) -> str:
     ld_json = {"@context": "https://schema.org", "@type": "WebPage", "name": "404 — PlayPocket"}
-    head = render_head(site, "Page Not Found — PlayPocket", "This page moved or does not exist. Explore hand-tested offline and no pay-to-win mobile games.", f"{site['domain']}/404.html", ld_json)
+    head = render_head(site, "Page Not Found — PlayPocket", "This page moved or does not exist. Explore hand-tested offline and no pay-to-win mobile games.", f"{site['domain']}/404.html", ld_json, robots="noindex, follow")
     import site_new
 
     return site_new.build_404(data, head)
@@ -1327,7 +1341,7 @@ def build_sitemap(site: dict, games: list[dict], own_games: list[dict], today_is
 def build_rss_feed(site: dict, games: list[dict], news: list[dict]) -> str:
     now_rfc = email.utils.format_datetime(dt.datetime.now(dt.timezone.utc))
     items_xml = []
-    for g in newest_first(games):
+    for g in sorted(newest_first(games), key=game_updated, reverse=True):
         pub = email.utils.format_datetime(dt.datetime.fromisoformat(game_updated(g)).replace(tzinfo=dt.timezone.utc))
         url = f"{site['domain']}/games/{g['slug']}.html"
         desc = f"PP Score: {g['score']}/5 ({g['grade']}). Price: {g['price_label']}. Offline: {g['offline_label']}. Honest Minus: {g['honest_minus']}"
@@ -1358,10 +1372,11 @@ def build_rss_feed(site: dict, games: list[dict], news: list[dict]) -> str:
         )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0">\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
         "  <channel>\n"
         "    <title>PlayPocket — Offline &amp; Fair-Play Mobile Games</title>\n"
         f"    <link>{site['domain']}/</link>\n"
+        f'    <atom:link href="{site['domain']}/feed.xml" rel="self" type="application/rss+xml" />\n'
         "    <description>Hand-tested iOS and Android game reviews with a 5-point Fair-Play check plus weekly mobile game news.</description>\n"
         "    <language>en-us</language>\n"
         f"    <lastBuildDate>{now_rfc}</lastBuildDate>\n"
@@ -1370,9 +1385,10 @@ def build_rss_feed(site: dict, games: list[dict], news: list[dict]) -> str:
     )
 
 
-def build_llms_txt(site: dict, games: list[dict], own_games: list[dict], news: list[dict], today_iso: str) -> str:
+def build_llms_txt(site: dict, games: list[dict], own_games: list[dict], news: list[dict], today_iso: str, videos: list[dict] = ()) -> str:
     game_lines = [
-        f"- [{g['name']}]({site['domain']}/games/{g['slug']}.html) ({g['dev']}): {g['genre']} for {', '.join(g['platforms'])}. PP Score: {g['score']}/5 ({g['grade']}). Price: {g['price_label']}. Offline: {g['offline_label']}. Ads: {g['ads_label']}. Honest Minus: {g['honest_minus']} App Store: {g['ios_url']} Google Play: {g['android_url']} Updated: {game_updated(g)}."
+        f"- [{g['name']}]({site['domain']}/games/{g['slug']}.html) ({g['dev']}): {g['genre']} for {', '.join(g['platforms'])}. PP Score: {g['score']}/5 ({g['grade']}). Price: {g['price_label']}. Offline: {g['offline_label']}. Ads: {g['ads_label']}. Honest Minus: {g['honest_minus']} App Store: {g['ios_url']} Google Play: {g['android_url']} Played on a phone: {g['tested_date']}. Updated: {game_updated(g)}."
+        + "".join(f"\n  - Q: {f['q']} A: {f['a']}" for f in g.get("faqs", []))
         for g in newest_first(games)
     ]
     own_lines = [
@@ -1382,6 +1398,11 @@ def build_llms_txt(site: dict, games: list[dict], own_games: list[dict], news: l
     news_lines = [
         f"- [{n['title']}]({n['link']}): {n['source']} ({n['published']})"
         for n in news[:5]
+    ]
+    video_lines = [
+        f"- [{v['title']}]({site['domain']}/videos/{v['file']}.html): the games from our clip "
+        f"({', '.join(g['name'] for g in video_games(v, games))}), each with its price and store link."
+        for v in videos
     ]
     over = above_ceiling(games)
     ceiling_note = (
@@ -1408,6 +1429,9 @@ Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_
 
 ## Hand-Tested Game Reviews
 {chr(10).join(game_lines)}
+
+## Games From Our Videos
+{chr(10).join(video_lines)}
 
 ## Latest Mobile Game News Dispatches
 {chr(10).join(news_lines)}
@@ -1507,7 +1531,7 @@ def main() -> None:
     (ROOT / "404.html").write_text(build_404(site, data), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(site, games, data["own_games"], today_iso, data.get("videos", [])), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_rss_feed(site, games, news), encoding="utf-8")
-    (ROOT / "llms.txt").write_text(build_llms_txt(site, games, data["own_games"], news, today_iso), encoding="utf-8")
+    (ROOT / "llms.txt").write_text(build_llms_txt(site, games, data["own_games"], news, today_iso, data.get("videos", [])), encoding="utf-8")
 
     print(f"Built index.html, {len(games)} game pages, {len(data.get('videos', []))} video pages, 2 pillar hubs, game-finder.html, our-games.html, 404.html, sitemap.xml, feed.xml, llms.txt")
 
