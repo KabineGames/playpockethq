@@ -256,9 +256,11 @@ PAGE_JS = r"""
   }
 
   function stores(g) {
-    var box = el('div', 'stores both');
-    [['ios', 'App Store'], ['android', 'Google Play']].forEach(function (s) {
-      var l = el('a', 'st st-' + s[0], s[1] + ' ↗');
+    // One filled button for the visitor's own store, the other store as a text link (same as the homepage)
+    var and = /Android/.test(navigator.userAgent), order = and ? [['android', 'Google Play'], ['ios', 'App Store']] : [['ios', 'App Store'], ['android', 'Google Play']];
+    var box = el('div', 'gf-stores');
+    order.forEach(function (s, i) {
+      var l = el('a', i ? 'gf-alt' : 'btn', (i ? '' : 'Get it on ') + s[1] + ' ↗');
       l.href = '/go/' + g.slug + '-' + s[0] + '.html'; l.target = '_blank'; l.rel = 'noopener';
       l.setAttribute('aria-label', 'Get ' + g.name + ' on ' + s[1]);
       box.appendChild(l);
@@ -366,12 +368,12 @@ PAGE_JS = r"""
         var h3 = el('h3'), link = el('a', '', g.name); link.href = 'games/' + g.slug + '.html'; h3.appendChild(link); c.appendChild(h3);
         c.appendChild(el('div', 'gf-genre', g.genre));
         var v = el('div', 'verdict'), sc = el('span', 'score', g.score); sc.appendChild(el('small', '', '/5 PP score'));
-        v.appendChild(sc); v.appendChild(el('span', 'grade ' + g.gradeClass, g.grade)); c.appendChild(v);
-        c.appendChild(stores(g));
+        v.appendChild(sc); v.appendChild(el('span', 'grade ' + g.gradeClass, 'Money: ' + g.grade)); c.appendChild(v);
         c.appendChild(el('div', 'gf-pay', g.price));
         if (a.net === 'off') c.appendChild(el('div', 'gf-pay', 'Offline: ' + g.offlineLabel));
         var why = el('p', 'gf-why'); why.appendChild(el('b', '', g._miss ? 'What does not fit' : 'Why this one')); why.appendChild(document.createTextNode(sentence(g))); c.appendChild(why);
         var m = el('div', 'minus'); m.appendChild(el('b', '', 'Honest minus')); m.appendChild(document.createTextNode(g.minus)); c.appendChild(m);
+        c.appendChild(stores(g));
         var more = el('a', 'mini', 'Full review →'); more.href = 'games/' + g.slug + '.html'; c.appendChild(more);
         list.appendChild(c);
       });

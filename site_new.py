@@ -484,7 +484,7 @@ def page(hd: str, data: dict, prefix: str, active: str, body: str) -> str:
 """
 
 
-def hub_game(g: dict, site: dict) -> str:
+def hub_game(g: dict, site: dict, eager: bool = False) -> str:
     full = f"{site['domain']}/games/{g['slug']}.html"
     side = "Our capture · plays sideways" if g.get("landscape") else "Our capture"
     spec = lambda k, name: f'<tr><th scope="row">{name}</th><td class="{esc(g[k + "_status"])}">{esc(g[k + "_label"])}</td></tr>'
@@ -492,7 +492,7 @@ def hub_game(g: dict, site: dict) -> str:
         shot = (f'<span class="phone"><video src="{esc(g["media_src"])}" poster="{esc(g["poster_src"])}" muted loop playsinline preload="none" '
                 f'width="480" height="960" aria-label="{esc(g["alt"])}"></video></span>')
     else:
-        shot = phone(g, "")
+        shot = phone(g, "", eager=eager)  # the first two cards are on screen at once, so they do not wait
     return f"""<article class="card hubgame" id="g-{esc(g['slug'])}">
   <div class="hg-phone">{shot}<p class="sub cap">{side}</p></div>
   <div class="hg-lab">{label(g, short=True, page=True, bare=True)}</div>
@@ -513,7 +513,7 @@ def build_hub_page(data: dict, hd: str, active: str, h1_html: str, kicker: str, 
 <p class="sub" style="margin:12px 0">{B.updated_stamp(updated)} · <a href="how-we-test.html" style="color:var(--acc);text-decoration:underline">How we test →</a></p>
 <details class="fold"><summary>Compare all {len(games)} side by side</summary>{cmp_table(games, "")}</details>
 <section class="sec hubgames" aria-label="{esc(kicker)}">
-{chr(10).join(hub_game(g, data["site"]) for g in games)}
+{chr(10).join(hub_game(g, data["site"], i < 2) for i, g in enumerate(games))}
 </section>
 <section class="sec"><div class="card" style="display:grid;gap:12px"><h2>Not sure what to play? <span class="g">Five taps.</span></h2><a class="btn" href="game-finder.html">Find my game →</a></div></section>"""
     return page(hd, data, "", active, body)
@@ -621,7 +621,7 @@ def build_404(data: dict, hd: str) -> str:
   <div class="kick">Error 404 · Dead end</div>
   <h1 style="margin:12px 0">Nothing in this <span class="g">pocket.</span></h1>
   <p class="lead">The page you followed doesn't exist, but our tested mobile game picks and weekly news are one click away.</p>
-  <p class="linkrow"><a class="btn2 line" href="/">Back to Radar →</a><a class="btn2" href="/game-finder.html">Game Finder →</a><a class="btn2" href="/offline-games.html">Best Offline Games →</a><a class="btn2" href="/no-pay-to-win.html">No Pay-to-Win Hub →</a></p>
+  <p class="linkrow four"><a class="btn2 line" href="/">Back to Radar →</a><a class="btn2" href="/game-finder.html">Game Finder →</a><a class="btn2" href="/offline-games.html">Best Offline Games →</a><a class="btn2" href="/no-pay-to-win.html">No Pay-to-Win Hub →</a></p>
 </section>"""
     return page(hd, data, "/", "", body)
 
@@ -636,7 +636,13 @@ FINDER_CSS = r"""
 .gf .btn-row{display:flex;flex-wrap:wrap;gap:8px}
 .gf-share .btn{height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;box-shadow:none;font-size:13px;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;width:auto}
 .gf-share .btn.primary{border-color:var(--acc)}
-.gf-card .minus{display:block}.gf-opt{font-family:var(--sans)}
+.gf-card .minus{display:block}
+.gf-card{padding:16px!important;border:1px solid var(--line)!important;border-radius:22px!important;background:var(--surf)!important}
+.gf-pic{height:auto!important;padding:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;border-radius:0!important}.gf-pic .phone{width:150px!important}
+.gf-pay{border:0!important;padding:0!important}
+.gf .gf-stores{display:grid;gap:0;justify-items:center}.gf .gf-stores .btn{width:100%}
+.gf .gf-alt{display:inline-flex;align-items:center;min-height:44px;font:400 13px var(--mono);color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.gf-card .mini{margin-top:0!important;text-align:center}.gf-opt{font-family:var(--sans)}
 """
 
 
