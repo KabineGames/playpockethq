@@ -71,9 +71,27 @@ def check_pages(index: str) -> None:
     own = (ROOT / "our-games.html").read_text(encoding="utf-8")
     if "/5 PP score" in own or '"reviewRating"' in own:
         fail("our-games.html carries a score; our own games are never rated")
+    check_shutdowns(index)
     for link in sorted(set(re.findall(r'href="/(go/[a-z0-9-]+\.html)"', index))):
         if not (ROOT / link).exists():
             fail(f"homepage links to {link}, which was not built")
+
+
+def check_shutdowns(index: str) -> None:
+    """The shutdown page must exist, be linked and carry every row with its last day and source."""
+    name = "shutting-down-2027.html"
+    if not (ROOT / name).exists() or f'href="{name}"' not in index:
+        fail(f"{name} is missing or not linked from the homepage")
+    page = html.unescape((ROOT / name).read_text(encoding="utf-8"))
+    for other in ("sitemap.xml", "llms.txt"):
+        if f"/{name}" not in (ROOT / other).read_text(encoding="utf-8"):
+            fail(f"{other} does not list {name}")
+    for x in json.loads((ROOT / "data" / "shutdowns.json").read_text(encoding="utf-8"))["games"]:
+        if not x["sources"]:
+            fail(f"{name}: {x['name']} has no source")
+        for part in (x["name"], f'datetime="{x["last_day"]}"', *(u for _, u in x["sources"])):
+            if part not in page:
+                fail(f"{name}: {x['name']} is missing {part}")
 
 
 def check_built() -> None:

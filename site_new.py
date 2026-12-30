@@ -341,6 +341,7 @@ def build_homepage(data: dict, news: list[dict], news_foot: str, today_iso: str,
   <div class="sec-head"><h2 id="nh">Pocket <span class="g">news</span></h2><p class="lead">New releases, price changes and the stories behind the games on your phone. Every story links to its original source.</p></div>
   <div class="news">{news_top}</div>
   {news_fold}
+  <a class="more" href="shutting-down-2027.html">Games shutting down in 2027: last day and refunds →</a>
   <p class="sub" style="margin-top:12px">{esc(news_foot)}</p>
 </section>
 
@@ -582,6 +583,77 @@ def build_method_page(data: dict, hd: str, updated: str, ceiling_html: str) -> s
   </div>
 </section>"""
     return page(hd, data, "", "", body)
+
+
+SHUT_CSS = r"""
+/* Shutdown table: a table from 1100px up, one card per game below that. */
+.shut{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:22px;background:var(--surf);overflow:hidden}
+.shut th,.shut td{text-align:left;vertical-align:top;padding:16px 12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.shut thead th{border-top:0;font:600 12px/1.3 var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);padding:12px}
+.shut tr>:first-child{padding-left:20px}.shut tr>:last-child{padding-right:20px}
+.shut .c1{width:15%}.shut .c2{width:14%}.shut .c3{width:17%}.shut .c4{width:18%}.shut .c5{width:20%}.shut .c6{width:16%}
+.shut tbody th{font:900 18px/1.1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:var(--fg)}
+.shut tbody th small{display:block;font:400 12px/1.35 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);margin-top:6px}
+.shut b{display:block;font:700 15px/1.3 var(--sans);color:var(--fg)}
+.shut .ok b{color:var(--acc)}.shut .mid b{color:var(--warn)}.shut .bad b{color:#ff9a9e}
+.shut p{font:400 13.5px/1.45 var(--sans);color:var(--soft);margin-top:4px}
+.shut time{display:block;font:900 20px/1.1 var(--sans);letter-spacing:-.03em;color:var(--fg);white-space:nowrap}
+.shut .src a{display:flex;align-items:center;min-height:44px;color:var(--acc);font:600 13px/1.35 var(--mono);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:1099px){
+ .shut{display:block;border:0;background:none;border-radius:0;overflow:visible}
+ .shut thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .shut tbody{display:grid;gap:16px}
+ .shut tbody tr{display:block;border:1px solid var(--line);border-radius:22px;background:var(--surf);padding:16px}
+ .shut tbody th,.shut tbody td{display:block;border-top:0;padding:0!important}
+ .shut tbody th{font-size:22px}
+ .shut tbody td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px!important}
+ .shut tbody td::before{content:attr(data-k);font:600 12px/1.35 var(--mono);letter-spacing:.3px;text-transform:uppercase;color:var(--muted);padding-top:2px}
+}
+@media (min-width:700px) and (max-width:1099px){.shut tbody{grid-template-columns:1fr 1fr}}
+"""
+
+
+def build_shutdown_page(data: dict, hd: str, shut: dict, checked: str) -> str:
+    def cell(k: str, v: list) -> str:
+        return f'<td role="cell" class="{esc(v[0])}" data-k="{k}"><div><b>{esc(v[1])}</b><p>{esc(v[2])}</p></div></td>'
+
+    rows = []
+    for x in shut["games"]:
+        mon, day, yr, _ = B.date_parts(x["last_day"])
+        note = f'<p>{esc(x["last_note"])}</p>' if x["last_note"] else ""
+        more = f'<p>{esc(x["source_note"])}</p>' if x.get("source_note") else ""
+        links = "".join(f'<a href="{esc(u)}" target="_blank" rel="noopener">{esc(n)} ↗</a>' for n, u in x["sources"])
+        rows.append(f"""<tr role="row" id="{esc(x['slug'])}"><th role="rowheader" scope="row">{esc(x['name'])}<small>{esc(x['maker'])}</small></th>
+<td role="cell" data-k="Last day"><div><time datetime="{esc(x['last_day'])}">{mon.title()} {int(day)}, {yr}</time>{note}</div></td>
+{cell("Get it now?", x["get"])}{cell("Works after", x["after"])}{cell("Money back", x["money"])}
+<td role="cell" class="src" data-k="Source"><div><b>{esc(x['source_kind'])}</b>{more}{links}</div></td></tr>""")
+    offline = [g for g in B.newest_first(data["games"]) if g["offline_label"] == "Yes"]  # only a plain Yes, no "per developer"
+    names = ", ".join(f'<a href="games/{esc(g["slug"])}.html">{esc(g["name"])}</a>' for g in offline)
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / Shutting down in 2027</nav>
+<h1 style="margin:8px 0">Mobile games shutting down <span class="g">in 2027</span></h1>
+<p class="lead">Last day, refunds, and what still works after. {len(rows)} games so far, soonest first. If a source doesn't say, the box says "Not confirmed".</p>
+<p class="sub" style="margin:12px 0 24px">Sources read on <time datetime="{esc(shut['checked'])}">{checked}</time>. Dates can change, so open the source before you spend or delete anything.</p>
+<table class="shut" role="table" aria-label="Mobile games shutting down in 2027">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col" class="c1">Game</th><th role="columnheader" scope="col" class="c2">Last day</th><th role="columnheader" scope="col" class="c3">Can you still get it</th><th role="columnheader" scope="col" class="c4">Works after</th><th role="columnheader" scope="col" class="c5">Money back</th><th role="columnheader" scope="col" class="c6">Source</th></tr></thead>
+<tbody role="rowgroup">
+{chr(10).join(rows)}
+</tbody></table>
+<section class="sec two" aria-label="Before the last day">
+  <div class="prose">
+    <h2>Before the <span class="g">last day</span></h2>
+    <ul>
+      <li><b>Minion Rush:</b> keep it installed. Once it is off your phone, there is no way to download it again. Gameloft suggests spending leftover currency before the online part ends.</li>
+      <li><b>Pokémon UNITE:</b> update the game and don't delete it if you have unused paid gems. The Japanese notice says claims start inside the app, on version 1.25.1.2 or newer on phones. Want your records? Download the library data before the end.</li>
+      <li><b>Rainbow Six Mobile:</b> if your purchase counts, ask for the refund by January 31, 2027.</li>
+    </ul>
+  </div>
+  <div class="card prose">
+    <h2 style="font-size:26px">Games that don't need <span class="g">a server</span></h2>
+    <p>You can play these alone in airplane mode, so a server closing doesn't stop you: {names}.</p>
+    <p>Did we miss a game or get a date wrong? Email <a href="mailto:{esc(data['site']['email'])}?subject=Game%20shutting%20down">{esc(data['site']['email'])}</a>.</p>
+  </div>
+</section>"""
+    return page(hd, data, "", "", body).replace("</style>", SHUT_CSS + "</style>", 1)
 
 
 def build_own_page(data: dict, hd: str) -> str:

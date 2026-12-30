@@ -7,6 +7,7 @@ Reads data/games.json (+ optional briefs/latest.json) and generates:
   - offline-games.html (SEO Pillar Hub: Best Offline Mobile Games 2026)
   - no-pay-to-win.html (SEO Pillar Hub: Best No Pay-to-Win Mobile Games 2026)
   - game-finder.html (5 questions -> 3 games from data/games.json, see game_finder.py)
+  - shutting-down-2027.html (games closing in 2027, from data/shutdowns.json)
   - our-games.html (games made by our own studio, never scored)
   - 404.html (Branded fallback page)
   - sitemap.xml (All pages auto-indexed with fresh lastmod)
@@ -19,6 +20,7 @@ Everything editorial is one row in data/games.json, then run: python build_site.
                   {slug, name, cost, ios_url, android_url} for a game without a review page.
                   Leave youtube/tiktok empty until the post is live; the card then says "Out <date>".
   - new own game: add a row to "own_games". Only released games: a store link is required.
+  - new shutdown: add a row to data/shutdowns.json with its source and set "checked" to the day you read the sources.
   - new review:   add it to "games" (then run make_og.py once). The newest "issue" leads the homepage.
 """
 
@@ -33,6 +35,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "games.json"
 BRIEF_JSON = ROOT / "briefs" / "latest.json"
+SHUTDOWNS_PATH = ROOT / "data" / "shutdowns.json"
+SHUTDOWNS_PAGE = "shutting-down-2027.html"
 
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
@@ -1306,6 +1310,70 @@ def build_method_page(site: dict, games: list[dict], data: dict) -> str:
     return site_new.build_method_page(data, head, updated, ceiling_text(games)).replace("__WHO__", who)
 
 
+def load_shutdowns() -> dict:
+    return json.loads(SHUTDOWNS_PATH.read_text(encoding="utf-8"))
+
+
+def build_shutdown_page(site: dict, data: dict, shut: dict) -> str:
+    canonical = f"{site['domain']}/{SHUTDOWNS_PAGE}"
+    title = "Mobile Games Shutting Down in 2027: Last Day and Refunds"
+    desc = "Mobile games closing in 2027, with the last day, whether you can still download them, what works after and what the source says about refunds."
+    ld_json = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "PlayPocket", "item": f"{site['domain']}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Shutting down in 2027", "item": canonical},
+                ],
+            },
+            {
+                "@type": "WebPage",
+                "@id": f"{canonical}#webpage",
+                "url": canonical,
+                "name": title,
+                "description": desc,
+                "datePublished": shut.get("published", shut["checked"]),
+                "dateModified": shut["checked"],
+                "inLanguage": "en-US",
+                "isPartOf": {"@id": f"{site['domain']}/#website"},
+                "publisher": {"@id": f"{site['domain']}/#organization"},
+                "citation": [u for x in shut["games"] for _, u in x["sources"]],
+                "mainEntity": {"@id": f"{canonical}#list"},
+            },
+            {
+                "@type": "ItemList",
+                "@id": f"{canonical}#list",
+                "name": title,
+                "numberOfItems": len(shut["games"]),
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": i,
+                        "name": x["name"],
+                        "url": f"{canonical}#{x['slug']}",
+                        "description": shutdown_line(x),
+                    }
+                    for i, x in enumerate(shut["games"], 1)
+                ],
+            },
+        ],
+    }
+    head = render_head(site, title, desc, canonical, ld_json, og_path=HOME_OG if (ROOT / HOME_OG).exists() else "media/og-vol01.jpg")
+    import site_new
+
+    return site_new.build_shutdown_page(data, head, shut, pretty_date(shut["checked"]))
+
+
+def shutdown_line(x: dict) -> str:
+    """One row of the shutdown page as plain text (JSON-LD and llms.txt)."""
+    part = lambda name, v: f"{name}: {v[1]}. {v[2]}"
+    note = f" {x['last_note']}" if x["last_note"] else ""
+    return (f"Last day: {pretty_date(x['last_day'])}.{note} {part('Can you still get it', x['get'])} "
+            f"{part('Works after', x['after'])} {part('Money back', x['money'])} Source: {x['source_kind'].lower()}.")
+
+
 def build_404(site: dict, data: dict) -> str:
     ld_json = {"@context": "https://schema.org", "@type": "WebPage", "name": "404 — PlayPocket"}
     head = render_head(site, "Page Not Found — PlayPocket", "This page moved or does not exist. Explore hand-tested offline and no pay-to-win mobile games.", f"{site['domain']}/404.html", ld_json, robots="noindex, follow")
@@ -1324,6 +1392,7 @@ def build_sitemap(site: dict, games: list[dict], own_games: list[dict], today_is
         (f"{site['domain']}/game-finder.html", "0.9", "weekly", max(game_updated(g) for g in games)),
         (f"{site['domain']}/our-games.html", "0.7", "monthly", max(o["updated"] for o in own_games)),
         (f"{site['domain']}/how-we-test.html", "0.7", "monthly", site.get("method_updated") or today_iso),
+        (f"{site['domain']}/{SHUTDOWNS_PAGE}", "0.8", "weekly", load_shutdowns()["checked"]),
     ]
     for g in games:
         urls.append((f"{site['domain']}/games/{g['slug']}.html", "0.8", "monthly", game_updated(g)))
@@ -1404,6 +1473,8 @@ def build_llms_txt(site: dict, games: list[dict], own_games: list[dict], news: l
         f"({', '.join(g['name'] for g in video_games(v, games))}), each with its price and store link."
         for v in videos
     ]
+    shut = load_shutdowns()
+    shut_lines = [f"- {x['name']} ({x['maker']}): {shutdown_line(x)} " + " ".join(u for _, u in x["sources"]) for x in shut["games"]]
     over = above_ceiling(games)
     ceiling_note = (
         "strict: none above 4.4 so far"
@@ -1425,6 +1496,7 @@ Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_
 - [Game Finder: five questions, up to three games we played]({site['domain']}/game-finder.html)
 - [Our Games: made by our own studio, labeled as ads, never scored]({site['domain']}/our-games.html)
 - [How We Test: PP Score, 3.0 floor, 4.4 ceiling, payment labels, conflict of interest]({site['domain']}/how-we-test.html)
+- [Mobile Games Shutting Down in 2027: last day and refunds]({site['domain']}/{SHUTDOWNS_PAGE})
 - [RSS Feed]({site['domain']}/feed.xml)
 
 ## Hand-Tested Game Reviews
@@ -1432,6 +1504,9 @@ Method: every game is played on a real phone; PP Score (fun, out of 5, {ceiling_
 
 ## Games From Our Videos
 {chr(10).join(video_lines)}
+
+## Mobile Games Shutting Down in 2027 (sources read {shut['checked']})
+{chr(10).join(shut_lines)}
 
 ## Latest Mobile Game News Dispatches
 {chr(10).join(news_lines)}
@@ -1510,6 +1585,9 @@ def main() -> None:
     # 3a. Methodology page
     (ROOT / "how-we-test.html").write_text(build_method_page(site, games, data), encoding="utf-8")
 
+    # 3a2. Games closing in 2027
+    (ROOT / SHUTDOWNS_PAGE).write_text(build_shutdown_page(site, data, load_shutdowns()), encoding="utf-8")
+
     # 3b. Outbound store redirects (click counting), including video games without a review page
     (ROOT / "go").mkdir(exist_ok=True)
     video_only = [g for v in data.get("videos", []) for g in video_games(v, games) if not g["reviewed"]]
@@ -1533,7 +1611,7 @@ def main() -> None:
     (ROOT / "feed.xml").write_text(build_rss_feed(site, games, news), encoding="utf-8")
     (ROOT / "llms.txt").write_text(build_llms_txt(site, games, data["own_games"], news, today_iso, data.get("videos", [])), encoding="utf-8")
 
-    print(f"Built index.html, {len(games)} game pages, {len(data.get('videos', []))} video pages, 2 pillar hubs, game-finder.html, our-games.html, 404.html, sitemap.xml, feed.xml, llms.txt")
+    print(f"Built index.html, {len(games)} game pages, {len(data.get('videos', []))} video pages, 2 pillar hubs, game-finder.html, our-games.html, {SHUTDOWNS_PAGE}, 404.html, sitemap.xml, feed.xml, llms.txt")
 
 
 if __name__ == "__main__":
