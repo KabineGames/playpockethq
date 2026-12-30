@@ -21,7 +21,7 @@
       "last_note": "",
       "get": ["mid", "Not confirmed", "The notice doesn't say if new players can still download it."],
       "after": ["bad", "No", "Playable until its online services end that day."],
-      "money": ["ok", "On request, until January 31, 2027", "For purchases made on or after September 8, 2026, on Google Play or the game's web store. App Store purchases go through Apple."],
+      "money": ["ok", "Purchases since Sep 8 only, on request by Jan 31, 2027", "For purchases made on or after September 8, 2026, on Google Play or the game's web store. App Store purchases go through Apple."],
       "source_kind": "Official notice",
       "sources": [["Ubisoft support", "https://ubisoft-mobile.helpshift.com/hc/en/45-rainbow-six-mobile/faq/2570-rainbow-six-mobile-update-%E2%80%93-message-from-the-devs/"]]
     },
@@ -71,7 +71,7 @@
       "last_note": "00:00 UTC. In the Americas that is the evening of March 22.",
       "get": ["ok", "Yes", "Still listed on the US App Store and Google Play when we looked. Gem sales have stopped."],
       "after": ["bad", "No", "No login and no battles. Only a library of your records stays, if you download its data before the end."],
-      "money": ["mid", "Unused paid gems, per the Japanese notice", "Claims open after the game ends, from inside the app. The US notice doesn't mention refunds."],
+      "money": ["mid", "Japan: unused paid gems. US: not confirmed", "Claims open after the game ends, from inside the app. The US notice doesn't mention refunds."],
       "source_kind": "Official notices",
       "sources": [["US notice", "https://unite.pokemon.com/en-us/news/unite-end-of-service/"], ["Japanese notice", "https://www.pokemonunite.jp/ja/topics/notice/20261027/"]]
     }
