@@ -221,6 +221,17 @@
   document.querySelectorAll('[data-rows]').forEach(function (el) {
     el.innerHTML = el.getAttribute('data-rows').split(',').map(function (s) { var g = byslug(s); return g ? '<div class="rise" role="listitem">' + rowHTML(g) + '</div>' : ''; }).join('');
   });
+  // Play clips only while on screen (same rule the cards always had); never with "reduce motion" on
+  (function () {
+    var vids = document.querySelectorAll('.hg-phone video');
+    if (!vids.length || calm || !('IntersectionObserver' in window)) return;
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause();
+      });
+    }, { threshold: 0.35 });
+    vids.forEach(function (v) { vio.observe(v); });
+  })();
   document.querySelectorAll('[data-share]').forEach(function (b) {
     b.addEventListener('click', function () {
       var d = { title: b.getAttribute('data-title'), url: b.getAttribute('data-share') };

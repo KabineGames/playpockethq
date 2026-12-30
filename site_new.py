@@ -488,10 +488,15 @@ def hub_game(g: dict, site: dict) -> str:
     full = f"{site['domain']}/games/{g['slug']}.html"
     side = "Our capture · plays sideways" if g.get("landscape") else "Our capture"
     spec = lambda k, name: f'<tr><th scope="row">{name}</th><td class="{esc(g[k + "_status"])}">{esc(g[k + "_label"])}</td></tr>'
+    if g["media_type"] == "video":  # a short clip plays muted while the card is on screen (look_new.js); the cover is its poster
+        shot = (f'<span class="phone"><video src="{esc(g["media_src"])}" poster="{esc(g["poster_src"])}" muted loop playsinline preload="none" '
+                f'width="480" height="960" aria-label="{esc(g["alt"])}"></video></span>')
+    else:
+        shot = phone(g, "")
     return f"""<article class="card hubgame" id="g-{esc(g['slug'])}">
-  <div class="hg-phone">{phone(g, "")}<p class="sub cap">{side}</p></div>
-  <div class="hg-main">{label(g, short=True, page=True, bare=True)}
-    <p class="lead">{esc(g['summary'])}</p>{minus(g)}
+  <div class="hg-phone">{shot}<p class="sub cap">{side}</p></div>
+  <div class="hg-lab">{label(g, short=True, page=True, bare=True)}</div>
+  <div class="hg-body"><p class="lead">{esc(g['summary'])}</p>{minus(g)}
     <div data-stores="{esc(g['slug'])}" data-name="{esc(g['name'])}">{stores(g)}</p></div>
     <p class="alt"><a href="games/{esc(g['slug'])}.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="{esc(full)}" data-title="{esc(g['name'])} — PlayPocket Fair-Play Check">Share ↗</button></p></div>
   <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
