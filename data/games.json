@@ -856,6 +856,135 @@
         }
       ],
       "updated_date": "2026-12-19"
+    },
+    {
+      "slug": "good-pizza-great-pizza",
+      "seo_title": "Is Good Pizza, Great Pizza Free? Ads and Prices",
+      "seo_description": "Free to download with ads and in-app purchases. Up to $9.99 listed on the US App Store, up to $99.99 per item on Google Play. Read Dec 30, 2026.",
+      "number": "13",
+      "issue": "Vol. 04",
+      "name": "Good Pizza, Great Pizza",
+      "short_name": "GOOD PIZZA",
+      "dev": "TapBlaze",
+      "genre": "Pizza Shop Sim",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/screen/good-pizza-great-pizza.webp",
+      "cover_src": "media/screen/good-pizza-great-pizza.webp",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Good Pizza, Great Pizza on iPhone: a pizza covered in pepperoni on the board, sauce, cheese and pepperoni trays above it",
+      "summary": "You run a pizza counter and make each order by hand. Sauce, cheese, toppings, oven, cutter, box. Our customer wanted two holiday pepperonis.",
+      "deep_review": "The whole job is on one long counter. A customer tells you what they want, you spread the sauce, shake on the cheese and drop the pepperoni one slice at a time. Then the pizza rides through the oven, you cut along the guide lines and box it. In our recording the winter order was for two pepperoni pizzas, and the money counter went down as we added toppings. The store pages mention over 80 customers on the App Store and over 100 on Google Play, plus equipment upgrades and new toppings. Both stores say it has ads and in-app purchases.",
+      "score": "4.2",
+      "grade": "Watch out",
+      "grade_class": "watch",
+      "fairplay_score": "3 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · gem packs, up to $99.99 per item on Google Play",
+      "price_status": "mid",
+      "ads_label": "Yes · per store listings",
+      "ads_status": "mid",
+      "timers_label": "Not tested yet",
+      "timers_status": "mid",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "Paid gems & starter pack",
+      "p2w_status": "mid",
+      "tags": [
+        "casual",
+        "cooking",
+        "cozy",
+        "free"
+      ],
+      "honest_minus": "It's the same hand routine for every pizza, and a two pizza order means doing all of it twice.",
+      "ios_url": "https://apps.apple.com/app/id911121200",
+      "android_url": "https://play.google.com/store/apps/details?id=com.tapblaze.pizzabusiness",
+      "tested_date": "2026-12-29",
+      "faqs": [
+        {
+          "q": "Is Good Pizza, Great Pizza free?",
+          "a": "Free to download with ads and in-app purchases. The US App Store page lists items from $0.99 to $9.99, and Google Play shows $0.99 to $99.99 per item (both read Dec 30, 2026)."
+        },
+        {
+          "q": "Does Good Pizza, Great Pizza have ads?",
+          "a": "Yes. The US App Store page lists advertising and Google Play says it contains ads (Dec 30, 2026)."
+        },
+        {
+          "q": "Does Good Pizza, Great Pizza work offline?",
+          "a": "Not tested yet. We haven't tried it in airplane mode, so it is not in our offline list."
+        }
+      ],
+      "updated_date": "2026-12-30",
+      "landscape": true
+    },
+    {
+      "slug": "fallout-shelter",
+      "seo_title": "Is Fallout Shelter Free? Ads and Real Prices",
+      "seo_description": "Free to download with ads and in-app purchases. Up to $19.99 listed on the US App Store, up to $99.99 per item on Google Play. Read Dec 30, 2026.",
+      "number": "14",
+      "issue": "Vol. 04",
+      "name": "Fallout Shelter",
+      "short_name": "FALLOUT SHELTER",
+      "dev": "Bethesda",
+      "genre": "Vault Builder Sim",
+      "platforms": [
+        "iOS",
+        "Android"
+      ],
+      "media_type": "image",
+      "media_src": "media/screen/fallout-shelter.webp",
+      "cover_src": "media/screen/fallout-shelter.webp",
+      "cover_tag_prefix": "",
+      "cover_tag_main": "Free",
+      "cover_tag_suffix": " · IAP",
+      "alt": "Fallout Shelter on iPhone: a cutaway underground vault with lit rooms and small dwellers, snowy ground above",
+      "summary": "You build a vault underground and put your dwellers to work in it. Power, food and water sit at the top of the screen. Ours had snow and lights outside.",
+      "deep_review": "You see the whole vault from the side, like a dollhouse cut into a hill. Rooms make power, food and water, and you drag dwellers into them. In our recording we finished an objective for putting two dwellers in the right room, got caps for it and opened the build menu, where rooms like the elevator, living quarters, power generator and diner each had a price in caps. The App Store page also lists quests in the Wasteland, lunchboxes and limited seasons. Both stores say it has ads and in-app purchases. Google Play calls it an offline game, but we haven't tried it in airplane mode yet.",
+      "score": "4.0",
+      "grade": "Watch out",
+      "grade_class": "watch",
+      "fairplay_score": "3 of 5 checked",
+      "price_usd": "0",
+      "price_label": "Free + Paid Extras · lunchboxes and packs, up to $99.99 per item on Google Play",
+      "price_status": "mid",
+      "ads_label": "Yes · per store listings",
+      "ads_status": "mid",
+      "timers_label": "Not tested yet",
+      "timers_status": "mid",
+      "offline_label": "Not tested yet",
+      "offline_status": "mid",
+      "p2w_label": "Paid lunchboxes & packs",
+      "p2w_status": "mid",
+      "tags": [
+        "free",
+        "sim",
+        "strategy"
+      ],
+      "honest_minus": "Tip pop ups keep landing on the screen. We got four different ones in about a minute. There is a Turn Tips Off button.",
+      "ios_url": "https://apps.apple.com/app/id991153141",
+      "android_url": "https://play.google.com/store/apps/details?id=com.bethsoft.falloutshelter",
+      "tested_date": "2026-12-29",
+      "faqs": [
+        {
+          "q": "Is Fallout Shelter free?",
+          "a": "Free to download with ads and in-app purchases. The US App Store page lists items from $0.99 to $19.99, and Google Play shows $0.99 to $99.99 per item (both read Dec 30, 2026)."
+        },
+        {
+          "q": "Does Fallout Shelter have ads?",
+          "a": "Yes. The US App Store page lists advertising and Google Play says it contains ads (Dec 30, 2026)."
+        },
+        {
+          "q": "Does Fallout Shelter work offline?",
+          "a": "Not tested yet. The Google Play description calls it an offline game (read Dec 30, 2026), but we haven't tried it in airplane mode."
+        }
+      ],
+      "updated_date": "2026-12-30",
+      "landscape": true
     }
   ],
   "fallback_news": [
