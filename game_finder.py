@@ -512,15 +512,14 @@ def build_game_finder_page(site, games, render_head, render_masthead, render_foo
     )
     return f"""{head}
 <body>
-<div class="frame">
 {render_masthead(site, active="finder")}
-  <main class="gf-page">
+  <main id="main" class="wrap gf-page">
     <nav class="crumb" aria-label="Breadcrumb">
       <a href="./">Home</a> <span>/</span> <span>Game Finder</span>
     </nav>
     <div class="sec-head">
-      <h1>Game <br>Finder</h1>
-      <p>Tell us how you play and we find you a game. Five quick questions, and we have played every game in here ourselves.</p>
+      <h1 style="margin:8px 0">Game <span class="g">Finder</span></h1>
+      <p class="lead">Tell us how you play and we find you a game. Five quick questions, and we have played every game in here ourselves.</p>
     </div>
     <section class="gf" id="gf" aria-live="polite">
       <noscript><p class="gf-hint">The Game Finder needs JavaScript. You can still browse <a href="./#radar" style="color:var(--accent)">all tested games</a>.</p></noscript>
@@ -530,7 +529,6 @@ def build_game_finder_page(site, games, render_head, render_masthead, render_foo
     </section>
 {render_footer(site)}
 {js}
-{LOOK_JS}
 </body>
 </html>
 """

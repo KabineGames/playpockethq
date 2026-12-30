@@ -1025,26 +1025,9 @@ def build_our_games_page(data: dict) -> str:
         ],
     }
     head = render_head(site, title, desc, canonical, ld_json, og_path=HOME_OG if (ROOT / HOME_OG).exists() else "media/og-vol01.jpg")
-    blocks = "\n".join(f'    <section id="{esc(o["slug"])}">\n{render_own_game(o, site)}\n    </section>' for o in own)
-    return f"""{head}
-<body>
-<div class="frame">
-{render_masthead(site, active="own")}
-  <main>
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="./">Home</a> <span>/</span> <span>Our Games</span>
-    </nav>
-    <div class="sec-head">
-      <h1>Games<br>made by us</h1>
-      <p>We make games too. These are ours, so this page is an ad and not a review: no PP Score, no Fair-Play grade. <a href="how-we-test.html" style="color:var(--accent)">Why we never score our own games</a></p>
-    </div>
-{blocks}
-    <div class="strip"><span><b>Looking for a review?</b> // Games by other studios, scored by us</span><a href="./#radar" style="text-decoration:none;color:var(--accent)">Radar picks →</a></div>
-{render_footer(site)}
-{SHARED_JS}
-</body>
-</html>
-"""
+    import site_new
+
+    return site_new.build_own_page(data, head)
 
 
 def related_games(g: dict, games: list[dict], n: int = 4) -> list[dict]:
@@ -1196,6 +1179,7 @@ def build_hub_page(
     filtered_games: list[dict],
     site: dict,
     today_iso: str,
+    data: dict,
 ) -> str:
     canonical = f"{site['domain']}/{slug}"
     hub_updated = max(game_updated(g) for g in filtered_games)
@@ -1236,28 +1220,9 @@ def build_hub_page(
     }
 
     head = render_head(site, title, desc, canonical, ld_json)
-    cards = "\n".join(render_game_card(g, site, prefix="", link_to_review=True) for g in filtered_games)
+    import site_new
 
-    return f"""{head}
-<body>
-<div class="frame">
-{render_masthead(site, active=active_nav)}
-  <main>
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="./">Home</a> <span>/</span> <span>{esc(kicker)}</span>
-    </nav>
-    <div class="sec-head">
-      <h1>{h1_html}</h1>
-      <p>{esc(intro)}</p>
-    </div>
-    <div class="strip"><span>{updated_stamp(hub_updated)}</span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
-{render_comparison_table(filtered_games)}
-{cards}
-{render_footer(site)}
-{SHARED_JS}
-</body>
-</html>
-"""
+    return site_new.build_hub_page(data, head, active_nav, h1_html, kicker, intro, filtered_games, hub_updated)
 
 
 def above_ceiling(games: list[dict]) -> list[dict]:
@@ -1286,7 +1251,7 @@ def ceiling_text(games: list[dict]) -> str:
     )
 
 
-def build_method_page(site: dict, games: list[dict]) -> str:
+def build_method_page(site: dict, games: list[dict], data: dict) -> str:
     canonical = f"{site['domain']}/how-we-test.html"
     updated = site.get("method_updated") or max(game_updated(g) for g in games)
     title = "How We Test Mobile Games: PP Score & Fair-Play Method · PlayPocket"
@@ -1316,108 +1281,23 @@ def build_method_page(site: dict, games: list[dict]) -> str:
         ],
     }
     head = render_head(site, title, desc, canonical, ld_json)
-    return f"""{head}
-<body>
-<div class="frame">
-{render_masthead(site)}
-  <main>
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="./">Home</a> <span>/</span> <span>How we test</span>
-    </nav>
-    <div class="sec-head">
-      <h1>How we test<br>&amp; the PP Score</h1>
-      <p>What we check, how we score, and who is behind the site. {updated_stamp(updated)}.</p>
-    </div>
+    who = (
+        "<p>PlayPocket is run by an independent mobile game studio that also makes its own games. Those games can appear on this site. "
+        "When they do, they are labeled as our own and as an ad, and we never give them a PP Score or a Fair-Play grade, because we would be grading ourselves.</p>"
+        "<p>Scores cannot be bought. Submissions are free and a feature is never guaranteed. Paid promo, if it ever runs, carries a \"Sponsored\" tag. "
+        f"Found a mistake? Email <a href=\"mailto:{esc(site['email'])}\">{esc(site['email'])}</a> and we will fix the page and change its updated date.</p>"
+    )
+    import site_new
 
-    <section class="deep-body" aria-label="PP Score, floor and ceiling">
-      <div>
-        <h2>The PP Score</h2>
-        <p>The PP Score is our fun score out of 5. We give it after we have played the game on a phone. It says nothing about money: that is the Fair-Play check below, and it is kept separate on purpose.</p>
-        <h2 style="margin-top:26px">The 3.0 floor</h2>
-        <p>Below 3.0 we don't list it. 3.0 and up gets an honest score, good or not. A middling game stays on the site with its real score and an honest minus, so you can decide for yourself.</p>
-        <h2 style="margin-top:26px">The 4.4 ceiling</h2>
-        <p>{ceiling_text(games)}</p>
-      </div>
-      <div>
-        <h2>What a review shows</h2>
-        <ul>
-          <li>The test date and the date the page was last updated.</li>
-          <li>The PP Score and the Fair-Play grade.</li>
-          <li>The price label, offline result, ads, timers and pay-to-win notes.</li>
-          <li>One "honest minus": the thing we would warn a friend about.</li>
-        </ul>
-        <p style="margin-top:12px">Prices are US store prices at the time of writing and may differ in your region.</p>
-      </div>
-    </section>
-
-    <div class="strip"><span><b>Fair-Play</b> // Five checks, same for every game</span><span class="acc">Separate from the PP Score</span></div>
-    <div class="fp-grid">
-      <div class="fp"><i>01</i><h4>Price</h4><p>Free, free trial, premium or subscription, and the real unlock price.</p></div>
-      <div class="fp"><i>02</i><h4>Ads</h4><p>None, optional rewarded ads, or forced ads between rounds.</p></div>
-      <div class="fp"><i>03</i><h4>Timers</h4><p>Energy bars, cooldowns or wait-or-pay walls.</p></div>
-      <div class="fp"><i>04</i><h4>Offline</h4><p>Yes means it plays without internet. If that is only the developer's word, the label says so. If nobody says, it reads Unclear.</p></div>
-      <div class="fp"><i>05</i><h4>Pay-to-win</h4><p>Can money buy power over other players or past real skill?</p></div>
-    </div>
-    <div class="grades">
-      <div class="gr"><span class="grade clean">Clean</span><p>Pay once or never. Nothing hidden.</p></div>
-      <div class="gr"><span class="grade fair">Fair</span><p>A shop exists, but skill and time get you everywhere.</p></div>
-      <div class="gr"><span class="grade watch">Watch out</span><p>The store pushes hard. Play with eyes open.</p></div>
-      <div class="gr"><span class="grade trap">Trap</span><p>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</p></div>
-    </div>
-
-    <section class="deep-body" aria-label="Payment labels and disclosure">
-      <div>
-        <h2>The four payment labels</h2>
-        <p>Every game gets exactly one of these. We only call a game "free" when it carries one of the first two labels.</p>
-        <ul>
-          <li><b>Truly Free:</b> free to download and play, with no in-app purchases.</li>
-          <li><b>Free + Paid Extras:</b> free to download and play, with optional purchases on top, such as extra content, add-ons or cosmetics.</li>
-          <li><b>Trial → Paid:</b> free to start, but the full game needs a paid unlock. We show the unlock price.</li>
-          <li><b>Paid:</b> you pay before you play, with no free trial. We show the price.</li>
-        </ul>
-      </div>
-      <div>
-        <h2>Who is behind this (conflict of interest)</h2>
-        <p>PlayPocket is run by an independent mobile game studio that also makes its own games. Those games can appear on this site. When they do, they are labeled as our own and as an ad, and we never give them a PP Score or a Fair-Play grade, because we would be grading ourselves.</p>
-        <p style="margin-top:12px">Scores cannot be bought. Submissions are free and a feature is never guaranteed. Paid promo, if it ever runs, carries a "Sponsored" tag. Found a mistake? Email <a href="mailto:{esc(site['email'])}" style="color:var(--accent)">{esc(site['email'])}</a> and we will fix the page and change its updated date.</p>
-        <div class="btn-row" style="margin-top:22px">
-          <a class="btn primary" href="./#radar">See the picks <span>→</span></a>
-          <a class="btn" href="offline-games.html">Offline games <span>→</span></a>
-        </div>
-      </div>
-    </section>
-{render_footer(site)}
-{SHARED_JS}
-</body>
-</html>
-"""
+    return site_new.build_method_page(data, head, updated, ceiling_text(games)).replace("__WHO__", who)
 
 
-def build_404(site: dict) -> str:
+def build_404(site: dict, data: dict) -> str:
     ld_json = {"@context": "https://schema.org", "@type": "WebPage", "name": "404 — PlayPocket"}
     head = render_head(site, "Page Not Found — PlayPocket", "This page moved or does not exist. Explore hand-tested offline and no pay-to-win mobile games.", f"{site['domain']}/404.html", ld_json)
-    return f"""{head}
-<body>
-<div class="frame">
-{render_masthead(site, prefix="/")}
-  <main>
-    <section class="sec-head" style="padding:72px var(--pad)">
-      <div>
-        <div class="kicker">Error 404 · Dead end</div>
-        <h1 style="margin-top:14px">Nothing in this<br>pocket.</h1>
-        <div class="btn-row" style="margin-top:26px">
-          <a class="btn primary" href="/">Back to Radar <span>→</span></a>
-          <a class="btn" href="/game-finder.html">Game Finder <span>→</span></a>
-          <a class="btn" href="/offline-games.html">Best Offline Games <span>→</span></a>
-          <a class="btn" href="/no-pay-to-win.html">No Pay-to-Win Hub <span>→</span></a>
-        </div>
-      </div>
-      <p>The page you followed doesn't exist, but our tested mobile game picks and weekly news are one click away.</p>
-    </section>
-{render_footer(site, prefix="/")}
-</body>
-</html>
-"""
+    import site_new
+
+    return site_new.build_404(data, head)
 
 
 def build_sitemap(site: dict, games: list[dict], own_games: list[dict], today_iso: str, videos: list[dict] = ()) -> str:
@@ -1580,6 +1460,7 @@ def main() -> None:
             filtered_games=offline_games,
             site=site,
             today_iso=today_iso,
+            data=data,
         ),
         encoding="utf-8",
     )
@@ -1597,12 +1478,13 @@ def main() -> None:
             filtered_games=nop2w_games,
             site=site,
             today_iso=today_iso,
+            data=data,
         ),
         encoding="utf-8",
     )
 
     # 3a. Methodology page
-    (ROOT / "how-we-test.html").write_text(build_method_page(site, games), encoding="utf-8")
+    (ROOT / "how-we-test.html").write_text(build_method_page(site, games, data), encoding="utf-8")
 
     # 3b. Outbound store redirects (click counting), including video games without a review page
     (ROOT / "go").mkdir(exist_ok=True)
@@ -1617,12 +1499,12 @@ def main() -> None:
     from game_finder import build_game_finder_page
 
     (ROOT / "game-finder.html").write_text(
-        build_game_finder_page(site, games, render_head, render_masthead, render_footer, esc), encoding="utf-8"
+        build_game_finder_page(site, games, *site_new.finder_parts(data), esc), encoding="utf-8"
     )
     (ROOT / "our-games.html").write_text(build_our_games_page(data), encoding="utf-8")
 
     # 4. Branded 404, Sitemap, RSS, llms.txt
-    (ROOT / "404.html").write_text(build_404(site), encoding="utf-8")
+    (ROOT / "404.html").write_text(build_404(site, data), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(build_sitemap(site, games, data["own_games"], today_iso, data.get("videos", [])), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_rss_feed(site, games, news), encoding="utf-8")
     (ROOT / "llms.txt").write_text(build_llms_txt(site, games, data["own_games"], news, today_iso), encoding="utf-8")

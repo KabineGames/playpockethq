@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
   <script type="application/ld+json">
 {
@@ -348,1146 +348,664 @@
   </script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "94de7f21081c4594a7557c1e55b326ce"}'></script>
   <script>/* show the store that matches the phone */(function(u,c){if(/iPhone|iPod|iPad/.test(u))c.add('is-ios');else if(/Android/.test(u))c.add('is-android');})(navigator.userAgent,document.documentElement.classList);</script>
-  <style>
-    :root {
-      --bg: #080A09;
-      --surface: #0D110F;
-      --surface-2: #111814;
-      --line: #1E2622;
-      --line-strong: #324039;
-      --fg: #F2F4F3;
-      --muted: #8E9C94;
-      --soft: #B8C4BE;
-      --accent: #1ED760;
-      --accent-ink: #050806;
-      --warn: #F5C542;
-      --minus: #E5484D;
-      --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-      --pad: 28px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 108px; }
-    html, body { background: var(--bg); color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.45; }
-    a { color: inherit; }
-    img, video { display: block; max-width: 100%; }
-    .mono { font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-    .frame { max-width: 1180px; margin: 0 auto; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: rgba(8,10,9,.84); min-height: 100vh; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    <style>
+/* Aile: köşe 8/14/22 (telefon 26), çizgi 1px, boşluk 8/12/16/24/40. Dolu yeşil yalnız .btn ve h1 i. Parlayan yalnız telefon ve .btn. */
+:root{--bg:#080A09;--fg:#F2F4F3;--soft:#C3CEC8;--muted:#93A199;--line:#26302B;--acc:#1ED760;--ink:#050806;--warn:#F5C542;--bad:#FF6B70;--surf:#0C100E;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;--sans:"Inter","Helvetica Neue",Arial,sans-serif;--pad:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{color:var(--fg);font:400 16px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:
+ radial-gradient(70vw 420px at 92% -40px,rgba(30,215,96,.20),transparent 70%),
+ radial-gradient(60vw 420px at -10% 520px,rgba(30,215,96,.11),transparent 70%),
+ radial-gradient(80vw 420px at 60% 100%,rgba(30,215,96,.12),transparent 70%),
+ radial-gradient(rgba(30,215,96,.22) 1.1px,transparent 1.5px) 0 0/22px 22px,var(--bg);background-repeat:no-repeat,no-repeat,no-repeat,repeat,repeat}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+ul{list-style:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--ink);padding:12px 16px;border-radius:8px;font-weight:700;z-index:99}
+.skip:focus{left:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+/* üst şerit + cam sekme */
+.mast{position:sticky;top:0;z-index:20;background:rgba(8,10,9,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.mast-top{display:flex;align-items:center;height:52px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px}
+.brand svg{width:21px;height:25px}
+.brand span{font:600 14px var(--mono);letter-spacing:2px}.brand b{color:var(--acc)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:0 var(--pad) 12px;margin:0 calc(var(--pad)*-1);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;display:grid;place-items:center;height:44px;padding:0 16px;font:600 12px var(--mono);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.16);transition:border-color .2s,color .2s,background .1s}
+.tab:hover,.tab.on{border-color:var(--acc);color:var(--acc)}
+.tab:active{background:rgba(0,0,0,.5)}
+/* yazı */
+h1{font:900 clamp(30px,8.4vw,60px)/.97 var(--sans);letter-spacing:-.045em;text-transform:uppercase;text-wrap:balance}
+h1 i{font-style:normal;display:inline-block;background:var(--acc);color:var(--ink);line-height:.9;height:.92em;padding:0 .16em;margin-top:8px;border-radius:8px;white-space:nowrap;vertical-align:baseline}h1 .g{color:var(--acc)}
+h2{font:900 clamp(26px,6.8vw,44px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase;text-wrap:balance}
+h2 .g{color:var(--acc)}
+.sub{font:400 13px/1.4 var(--mono);color:var(--soft)}
+.lead{font:400 15px/1.45 var(--sans);color:var(--soft);margin-top:8px;max-width:68ch}
+.kick{font:600 12px var(--mono);color:var(--acc);letter-spacing:1px;text-transform:uppercase}
+.sec{padding-top:40px}
+.sec-head{margin-bottom:16px}
+/* telefon: sayfanın tek parlayan nesnesi */
+.phone{position:relative;display:block;border:3px solid #2c3531;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #0b0e0c,0 0 26px rgba(30,215,96,.24);transition:transform .25s ease,box-shadow .25s ease}
+.phone::before{content:"";position:absolute;top:7px;left:50%;width:32%;height:8px;transform:translateX(-50%);background:#000;border-radius:8px;z-index:2}
+.phone img,.phone video{width:100%;height:100%;object-fit:cover}
+.phone.m{border-radius:22px}.phone.s{border-radius:14px;border-width:2px}.phone.s::before{height:5px;top:5px}
+/* dürüst etiket */
+.label{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px}
+.label.bare{background:none;border:0;padding:0}
+.gname{font:900 clamp(19px,5.2vw,32px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase;margin-top:8px;overflow-wrap:anywhere}
+.gdev{font:400 12px/1.35 var(--mono);color:var(--muted);margin-top:4px}
+.scoreline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:8px}
+.score{font:900 48px/1 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.score small{font:600 13px var(--sans);color:var(--muted);letter-spacing:0;margin-left:2px}
+.score.s2{font-size:28px}.score.s3{font-size:18px;letter-spacing:-.03em}.score.s3 small{font-size:12px}
+.grade{display:inline-block;font:600 12px/1.3 var(--mono);letter-spacing:.6px;text-transform:uppercase;margin-top:4px}
+.grade.clean{color:var(--acc)}.grade.watch{color:var(--warn)}
+.ownlab{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.6px;text-transform:uppercase;color:var(--fg);border:1px solid var(--muted);border-radius:8px;padding:5px 8px;white-space:nowrap}
+.facts{margin-top:8px}
+.facts li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.facts svg{width:20px;height:20px}
+.facts u{text-decoration:none;display:block;font:600 12px/1.2 var(--mono);color:var(--muted);letter-spacing:1px}
+.facts p{font:700 14px/1.25 var(--sans)}
+.ok svg{color:var(--acc)}.mid svg{color:var(--warn)}.bad svg{color:var(--bad)}
+.minus{border-left:3px solid var(--bad);padding:0 0 0 12px;font:400 14px/1.4 var(--sans);color:var(--soft)}
+.minus b{font:600 12px var(--mono);color:var(--bad);letter-spacing:1px;display:block}
+.cta{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:16px}.cta>*{min-width:0;padding:0 12px;letter-spacing:.8px}
+.btn{display:grid;place-items:center;height:52px;padding:0 16px;border-radius:14px;font:600 14px var(--mono);letter-spacing:1.2px;text-transform:uppercase;text-align:center;white-space:nowrap;background:linear-gradient(180deg,#45e882,#1ED760);color:var(--ink);box-shadow:0 0 22px rgba(30,215,96,.38);transition:transform .12s,box-shadow .12s}
+.btn:hover{box-shadow:0 0 30px rgba(30,215,96,.55)}.btn:active{transform:scale(.97);box-shadow:none}
+.btn2{display:grid;place-items:center;height:52px;padding:0 16px;border-radius:14px;font:600 14px var(--mono);letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;border:1px solid var(--line);color:var(--fg);transition:border-color .15s,transform .12s,background .12s}
+.btn2:hover{border-color:var(--acc);color:var(--acc)}.btn2.line{border-color:var(--acc);color:var(--acc)}.btn2:active{transform:scale(.97);background:rgba(30,215,96,.06)}
+.alt{font:400 13px var(--mono);color:var(--muted);display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:4px}
+.alt a{color:var(--soft);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.alt a:hover{color:var(--acc)}
+/* ilk ekran */
+.top{display:grid;grid-template-columns:44% 1fr;grid-template-areas:"h h" "fan lab" "foot foot";gap:16px 12px;padding-top:16px}
+.top-h{grid-area:h}.top-h .sub{margin-top:8px}
+.fan{grid-area:fan;position:relative;aspect-ratio:1/2;align-self:start}
+.fp{position:absolute;inset:0;border-radius:26px;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,filter .35s}
+.fp .phone{width:100%;height:100%}
+.fp.front{z-index:3;animation:float 7s ease-in-out infinite}
+.fp.front img{animation:drift 16s ease-in-out infinite alternate}
+.fp{transform-origin:50% 100%}.fp.left{transform:translateX(-5%) rotate(-8deg) scale(.94);opacity:.5;z-index:1}
+.fp.right{transform:translateX(5%) rotate(8deg) scale(.94);opacity:.5;z-index:2}
+.fp.left .phone,.fp.right .phone{box-shadow:none}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-2%)}}
+.top-lab{grid-area:lab;position:relative;z-index:4;align-self:start}
+.top-lab.swap,.top-foot.swap{animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top-foot{grid-area:foot}
+.bag{font:400 12px var(--mono);color:var(--muted);text-align:center;margin-top:0}
+/* video kapısı: tek kat kart */
+.card{border:1px solid var(--line);border-radius:22px;background:var(--surf);padding:16px;transition:border-color .2s}
+.vband{display:grid;grid-template-columns:36% 1fr;gap:16px;align-items:start}
+.vband .phone{aspect-ratio:9/16}.vrows{grid-column:1/-1}
+.vband:hover .phone,.tile:hover .phone,.row:hover .phone,.fp:hover .phone{transform:translateY(-3px);box-shadow:0 0 0 1px var(--acc),0 0 32px rgba(30,215,96,.4)}
+.vt{font:900 clamp(18px,5vw,26px)/1.02 var(--sans);text-transform:uppercase;letter-spacing:-.03em;margin:8px 0}
+.vrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.vrow>div{flex:1;min-width:0}.vrow b{font:700 15px/1.2 var(--sans);display:block}.vrow span{font:400 12px/1.35 var(--mono);color:var(--soft);display:block}
+.get{flex:none;display:grid;place-items:center;min-width:64px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:14px;font:600 12px var(--mono);letter-spacing:.8px;text-transform:uppercase;color:var(--acc);transition:border-color .15s,background .12s}
+.get:hover{border-color:var(--acc)}.get:active{background:rgba(30,215,96,.08)}
+.more{display:inline-flex;align-items:center;min-height:44px;font:600 13px var(--mono);color:var(--acc);letter-spacing:.5px;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.more:hover{text-decoration-color:var(--acc)}
+.fold{border-bottom:1px solid var(--line)}
+.fold summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:12px;font:700 15px/1.3 var(--sans);padding:8px 0;transition:color .15s}
+.fold summary:hover{color:var(--acc)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";margin-left:auto;color:var(--acc);font:600 18px var(--mono)}
+.fold[open] summary::after{content:"–"}
+.fold p{color:var(--soft);font-size:15px;padding:0 0 16px;max-width:68ch}
+/* süzgeç */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 var(--pad);margin:0 calc(var(--pad)*-1);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:44px;display:grid;place-items:center}
+.chip span{display:grid;place-items:center;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);font:600 12px var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--soft);white-space:nowrap;transition:all .15s}
+.chip:hover span{border-color:var(--muted)}
+.chip[aria-pressed=true] span{background:rgba(30,215,96,.14);border-color:var(--acc);color:var(--acc)}
+.count{margin:8px 0 16px}
+/* raf: orta telefonlar + satırlar */
+.mids{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.featwrap{display:contents}.featlab{display:none}
+.tile{display:block;width:100%;border-radius:22px}
+.tile .phone{aspect-ratio:10/17}
+.tile h3{font:800 14px/1.2 var(--sans);margin-top:8px;overflow-wrap:anywhere}
+.tile .meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tile .price{font:400 12px/1.3 var(--mono);color:var(--soft);margin-top:4px}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;width:100%;padding:12px 8px;margin:0 -8px;width:calc(100% + 16px);border-bottom:1px solid var(--line);border-radius:8px;transition:background .15s}
+.row:hover,.row:active{background:rgba(30,215,96,.06)}
+.row .phone{aspect-ratio:10/16}
+.row h3{font:800 16px/1.2 var(--sans);overflow-wrap:anywhere}
+.row .price{font:400 12.5px/1.3 var(--mono);color:var(--soft);margin:4px 0 8px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;font:600 12px var(--mono);white-space:nowrap}
+.pill.ok{background:rgba(30,215,96,.14);color:#5ff09a}.pill.mid{background:rgba(245,197,66,.14);color:var(--warn)}.pill.bad{background:rgba(255,107,112,.14);color:#ff9a9e}
+.row .r{text-align:right;display:grid;gap:4px;justify-items:end}
+.row .arr{font:600 14px var(--mono);color:var(--acc)}
+.why{font:400 12.5px/1.35 var(--mono);color:var(--acc);margin-top:8px}.why.miss{color:var(--warn)}
+.empty{padding:24px 0;color:var(--soft)}
+.rise{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}.rise.in{opacity:1;transform:none}
+/* ayrıntı sayfası */
+dialog{border:0;padding:0;background:transparent;color:var(--fg);max-width:none;max-height:none;width:100%;height:100%;margin:0}
+dialog::backdrop{background:rgba(0,0,0,.74);backdrop-filter:blur(3px)}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow:auto;background:var(--surf);border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:16px 16px 24px;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet-grid{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:start;clear:both}
+.sheet-grid .phone{aspect-ratio:1/2}
+.sheet .minus{margin-top:16px}
+.x{float:right;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);font:600 18px var(--mono);margin-bottom:8px;transition:border-color .15s}
+.x:hover{border-color:var(--acc)}
+/* oyun bulucu */
+.finder{display:grid;gap:24px}
+.steps{display:flex;gap:8px;margin:12px 0 16px}.steps i{flex:1;height:3px;border-radius:8px;background:var(--line);transition:background .3s}.steps i.on{background:var(--acc)}
+.fq{font:900 clamp(22px,5.8vw,32px)/1.05 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.fhint{font:400 13px/1.4 var(--mono);color:var(--muted);margin:8px 0 12px}
+.opts{display:grid;gap:8px}
+.opt{height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;font:700 15px var(--sans);display:flex;align-items:center;justify-content:space-between;transition:border-color .15s,background .12s,transform .12s}
+.opt::after{content:"→";color:var(--acc);font-family:var(--mono)}
+.opt:hover{border-color:var(--acc)}.opt:active{background:rgba(30,215,96,.08);transform:scale(.98)}
+.fback{margin-top:8px;min-height:44px;font:600 12px var(--mono);color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-transform:uppercase;letter-spacing:.5px}
+.fback:hover{color:var(--acc)}
+.fside{display:none}
+/* beş denetim + sözler */
+.checks{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.check{padding:16px 0;text-align:center;color:var(--acc)}
+.check svg{width:24px;height:24px;margin:0 auto 8px}
+.check b{font:600 12px var(--mono);letter-spacing:.3px;text-transform:uppercase;display:block;color:var(--fg)}
+.pledges{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.pledges li{padding:12px 0;border-bottom:1px solid var(--line);font:700 14px/1.3 var(--sans)}
+.pledges u{text-decoration:none;display:block;font:600 12px var(--mono);color:var(--acc);letter-spacing:1px;margin-bottom:4px}
+/* haber */
+.news{border-top:1px solid var(--line)}
+.nitem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 8px;margin:0 -8px;border-bottom:1px solid var(--line);border-radius:8px;min-height:64px;transition:background .15s}
+.nitem:hover,.nitem:active{background:rgba(30,215,96,.06)}
+.nitem time{font:600 12px/1.2 var(--mono);color:var(--acc);text-transform:uppercase}
+.nitem b{font:700 15px/1.25 var(--sans);display:block}.nitem span{font:400 12px var(--mono);color:var(--muted)}
+.nitem i{font:600 14px var(--mono);color:var(--acc);font-style:normal}
+/* tablo, kırıntı */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:12px 8px 12px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{font:600 12px var(--mono);color:var(--muted);letter-spacing:.5px;text-transform:uppercase}
+.crumb{font:400 12px var(--mono);color:var(--muted);padding-top:8px;text-transform:uppercase;letter-spacing:.5px}
+.crumb a{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.num{font:900 40px/1 var(--sans);letter-spacing:-.05em;color:var(--acc);font-variant-numeric:tabular-nums}
+.xrow{display:grid;grid-template-columns:56px 1fr;gap:4px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.xrow h3{font:900 22px/1.05 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.xrow .price{font:600 14px/1.35 var(--mono);margin-top:4px}.xrow .ns{font:400 12px var(--mono);color:var(--muted);margin-top:4px}
+.xrow .st{grid-column:1/-1}
+/* sayfa sonu */
+footer{margin-top:40px;border-top:1px solid var(--line);padding:24px 0 40px;font:400 13px/1.5 var(--mono);color:var(--muted);text-align:center}
+footer svg{width:24px;height:28px;margin:0 auto 12px}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:0 16px;margin:8px 0}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.flinks a:hover{color:var(--acc)}
+footer .last{color:var(--fg);font-weight:600;margin-top:12px}
+footer .legal{max-width:68ch;margin:12px auto 0}
+@media (min-width:700px){:root{--pad:24px}.sheet{left:50%;right:auto;bottom:50%;transform:translate(-50%,50%);width:min(680px,94vw);border:1px solid var(--line);border-radius:22px;animation:none;padding:24px}.rows{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:0}.row{border-top:1px solid var(--line);border-bottom:0}.news{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;border-top:0}.nitem{border-top:1px solid var(--line);border-bottom:0;align-items:start}.pledges{grid-template-columns:repeat(4,1fr)}.xrows{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}.card{padding:24px}}
+@media (min-width:1000px){
+ .mast-top{height:64px}.mast .wrap{position:relative}.tabs{position:absolute;top:10px;right:var(--pad);padding:0;margin:0}
+ .top{grid-template-columns:5fr 7fr;grid-template-areas:"h fan" "lab fan" "foot fan";gap:16px 40px;padding-top:40px;align-items:start}
+ .fan{aspect-ratio:auto;height:600px;align-self:stretch;grid-row:1/4}
+ .fp{inset:auto;top:24px;left:50%;width:270px;height:540px;margin-left:-135px;cursor:pointer}
+ .fp{transform-origin:50% 50%}.fp.left{transform:translateX(-86%) rotate(-7deg) scale(.86);opacity:.5}.fp.right{transform:translateX(86%) rotate(7deg) scale(.86);opacity:.5}
+ .fp.left:hover,.fp.right:hover{opacity:.9}
+ .label{padding:16px}.score{font-size:64px}
+ .top-lab .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}
+ .vband{grid-template-columns:150px 1fr 2.4fr;gap:24px;align-items:center}.vrows{grid-column:auto}.vband .vrows{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}.vband .vrow{flex-direction:column;align-items:flex-start;border-top:0;border-left:1px solid var(--line);padding:8px 0 8px 24px;height:100%}.vband .vrow b{font-size:17px}
+ .folds{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+ .mids{grid-template-columns:repeat(4,1fr);gap:24px}
+ .featwrap{display:grid;grid-column:span 2;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .featlab{display:block}.featwrap .mid h3,.featwrap .mid .meta,.featwrap .tile .price{display:none}
+ .tile h3{font-size:17px}.row{grid-template-columns:88px 1fr auto}
+ .shelf-bar{display:flex;align-items:center;justify-content:space-between;gap:24px;position:sticky;top:65px;z-index:10;background:rgba(8,10,9,.9);backdrop-filter:blur(10px);padding:8px 0;border-bottom:1px solid var(--line)}
+ .finder{grid-template-columns:1fr 300px;align-items:center;gap:40px}.fside{display:block;text-align:center}.fside .phone{aspect-ratio:1/2;width:220px;margin:0 auto 12px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+ .page-top{display:grid;grid-template-columns:300px 1fr;gap:40px;align-items:start}
+}
+@media (max-width:999px){.shelf-bar .btn2{display:none}.page-top{display:grid;grid-template-columns:40% 1fr;gap:16px 12px}.page-top .top-foot{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rise{opacity:1;transform:none}}
+@media (min-width:1000px){.featwrap .tile h3,.featwrap .tile .meta,.featwrap .tile .price{display:none}}
+@media (max-width:420px){.cta>*{font-size:13px;letter-spacing:.4px;padding:0 10px}}
 
-    /* Ticker */
-    .ticker { display: flex; align-items: center; border-bottom: 1px solid var(--line); background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; overflow: hidden; height: 32px; }
-    .ticker-label { flex: none; padding: 0 14px; height: 100%; display: flex; align-items: center; gap: 8px; background: var(--accent-ink); color: var(--accent); }
-    .ticker-label i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 1.6s infinite; }
-    @keyframes blink { 50% { opacity: .25; } }
-    .ticker-track { display: flex; gap: 48px; white-space: nowrap; padding-left: 24px; animation: tick 48s linear infinite; }
-    .ticker:hover .ticker-track { animation-play-state: paused; }
-    .ticker-track a { text-decoration: none; }
-    .ticker-track a::before { content: "▲ "; }
-    @keyframes tick { to { transform: translateX(-50%); } }
+/* 2. tur düzeltmeleri */
+@media (max-width:999px){.fp.left,.fp.right{display:none}.pt-mid{display:contents}.page-top .cost{grid-column:1/-1}}
+@media (min-width:1000px){
+ .fp.left,.fp.right{opacity:1;filter:brightness(.75)}.fp.left:hover,.fp.right:hover{opacity:1;filter:none}
+ .vband{grid-template-columns:200px 280px 1fr;gap:40px;align-items:center}.vband .vrows{display:block}
+ .vband .vrow{flex-direction:row;align-items:center;border-left:0;border-top:1px solid var(--line);padding:8px 0;height:64px}.vband .vrow:first-child{border-top:0}
+ .finder{grid-template-columns:1fr 160px;align-items:start;gap:40px}.fside .phone{width:160px;height:320px;aspect-ratio:auto}
+ .opts{grid-auto-flow:column;grid-auto-columns:1fr}
+ .page-top{grid-template-columns:300px minmax(0,440px) 1fr;gap:40px;align-items:start}.page-top .top-foot{margin-top:16px}
+}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px}
+@media (min-width:1000px){.top-lab .facts{display:block}}
+.crumb a{gap:.4em}
+.two h2{margin-top:24px}
+@media (min-width:1000px){.featwrap .tile>.grade{display:none}.two h2{margin-top:8px}}
+/* 3. tur: neon değerleri canlı kaynaktan (playpockethq-baslik/index.html) birebir */
+body{background:var(--bg)}
+body::before,body::after,html::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;pointer-events:none}
+body::before{z-index:-3;background:radial-gradient(58vw 52vh at 88% -8%,rgba(30,215,96,.20),transparent 70%),radial-gradient(46vw 46vh at -8% 38%,rgba(30,215,96,.13),transparent 70%),radial-gradient(60vw 40vh at 62% 112%,rgba(30,215,96,.15),transparent 70%)}
+body::after{z-index:-2;background-image:radial-gradient(rgba(30,215,96,.29) 1.1px,transparent 1.6px);background-size:26px 26px;background-position:13px 13px}
+html::before{z-index:-1;background-image:radial-gradient(rgba(120,255,170,1) 1.5px,rgba(30,215,96,.34) 2.2px,transparent 3.6px);background-size:26px 26px;background-position:13px 13px;-webkit-mask-image:radial-gradient(270px circle at var(--mx,78%) var(--my,22%),#000,transparent);mask-image:radial-gradient(270px circle at var(--mx,78%) var(--my,22%),#000,transparent)}
+@media (max-width:980px){body::after,html::before{background-size:22px 22px;background-position:11px 11px}}
+.mast{background:rgba(8,10,9,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border-bottom-color:rgba(30,215,96,.18)}
+.tab{border:1px solid rgba(120,255,170,.20);color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 46%,rgba(30,215,96,.09));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -12px 20px -16px rgba(30,215,96,.7);transition:border-color .15s,box-shadow .15s,background .15s,transform .15s}
+.tab:hover,.tab.on{color:var(--fg);background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(30,215,96,.10) 46%,rgba(30,215,96,.24));border-color:var(--acc)}
+.tab:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 20px rgba(30,215,96,.30)}
+.tab.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 16px rgba(30,215,96,.26)}
+.tab.hot{border-color:rgba(30,215,96,.62)}
+h1{line-height:1.02}
+h1 i{background:linear-gradient(180deg,#45F08A,var(--acc));box-shadow:0 0 46px rgba(30,215,96,.5);height:auto;line-height:1.02;padding:0 .14em;margin-top:.1em;border-radius:.08em}
+.phone{--bz:6px;--r:30px;border:0;padding:var(--bz);border-radius:var(--r);overflow:visible;background:linear-gradient(135deg,#7E8B84,#2A322E 14%,#121614 38%,#0C0F0D 62%,#29312D 88%,#6D7973);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 3px #050706,0 22px 44px -18px rgba(0,0,0,.95),0 0 40px -12px rgba(30,215,96,.55)}
+.phone img,.phone video{border-radius:calc(var(--r) - var(--bz));background:#000}
+.phone::before{top:calc(var(--bz) + 1.7%);width:27%;height:2.7%;border-radius:99px;box-shadow:inset -5px 0 0 -3px #16211c}
+.phone.m{--bz:5px;--r:22px}.phone.s{--bz:3px;--r:14px;border-width:0}.phone.s::before{height:2.7%;top:calc(var(--bz) + 1.7%)}
+.fp.left .phone,.fp.right .phone{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 3px #050706}
+.hero-sub{font:400 15.5px/1.42 var(--sans);color:var(--soft);max-width:500px;margin-top:10px;text-wrap:pretty;text-shadow:0 0 4px #080A09,0 0 9px #080A09,0 0 14px #080A09}
+.hero-sub b{color:var(--fg);font-weight:600}
+/* küçük kutular tek ölçü: 24 yüksek, köşe 8, kenar 1, iç 8 */
+.ownlab{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:8px;border:1px solid var(--muted)}
+.pill{border:1px solid transparent}
+.chip span{padding:0 12px}.get{padding:0 12px}
+.tile .grade{white-space:nowrap;letter-spacing:-.3px}
+@media (max-width:999px){.mids{gap:8px}.top{gap:12px}.facts li{padding:6px 0}}
+@media (min-width:1000px){
+ .fan{height:680px}.fp{top:30px;width:300px;height:600px;margin-left:-150px}
+ .fp.left{transform:translateX(-80%) rotate(-7deg) scale(.86)}.fp.right{transform:translateX(80%) rotate(7deg) scale(.86)}
+ .hero-sub{font-size:19px;line-height:1.5}
+ .finder{grid-template-columns:1fr auto;align-items:center}.fside{display:flex;align-items:center;gap:16px;text-align:right;flex-direction:row-reverse}
+ .fside .phone{width:110px;height:220px;margin:0;--bz:4px;--r:22px}
+}
+/* telefonda parlak nokta halkası yok: nokta yazının önüne geçmez */
+@media (hover:none),(max-width:980px){html::before{display:none}}
+@media (max-width:980px){body::after{background-image:radial-gradient(rgba(30,215,96,.22) 1px,transparent 1.5px)}.hero-sub{background:linear-gradient(90deg,rgba(8,10,9,.82) 70%,rgba(8,10,9,.35))}}
 
-    /* Masthead */
-    .masthead { position: sticky; top: 0; z-index: 20; background: rgba(8,10,9,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .mast-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px var(--pad); }
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand svg { width: 24px; height: 28px; }
-    .brand-name { font-family: var(--mono); font-weight: 600; font-size: 13px; letter-spacing: .1em; }
-    .brand-name b { color: var(--accent); font-weight: 600; }
-    .mast-mid, .mast-right { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .mast-right { text-align: right; }
-    .mast-right a { color: var(--fg); text-decoration: none; border: 1px solid var(--line-strong); padding: 7px 12px; display: inline-block; transition: .15s; }
-    .mast-right a:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .nav { display: flex; border-top: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav a { flex: 1 0 auto; text-align: center; padding: 14px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; border-right: 1px solid var(--line); transition: .12s; white-space: nowrap; }
-    .nav a:last-child { border-right: none; }
-    .nav a span { color: var(--accent); margin-right: 6px; }
-    .nav a:hover, .nav a.on { color: var(--fg); background: var(--surface-2); }
+/* ---------- Pieces the real site needs beyond the 30 Dec example ---------- */
+.grade.fair{color:var(--soft)}.grade.trap{color:var(--bad)}
+.tbl td.mid{color:var(--warn)}.tbl td.bad{color:var(--bad)}
+.pt-phone .phone{width:100%}.pt-phone .cap{text-align:center;margin-top:8px}
+.vhead{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:16px;align-items:center;margin:8px 0 16px;max-width:760px}
+.scrollx{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:16px}
+.tbl.cmp{min-width:1180px}.tbl.cmp tbody th{font:700 14px var(--sans);color:var(--fg);text-transform:none;letter-spacing:0}.tbl.cmp a{text-decoration:underline;text-underline-offset:3px}
+.tbl.cmp td.grade{display:table-cell;margin:0}
+.gloss{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;padding:0 0 16px;font-size:15px;max-width:68ch}
+.gloss dt{font:600 12px/1.6 var(--mono);letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin:0}.gloss dt.grade.clean{color:var(--acc)}.gloss dt.grade.watch{color:var(--warn)}.gloss dt.grade.trap{color:var(--bad)}.gloss dt.grade.fair{color:var(--soft)}
+.gloss dd{color:var(--soft);margin:0}
+.hubs{margin-top:24px}
+.linkrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.linkrow .btn2{flex:1 1 220px}
+.stats{margin:16px 0 8px}.stats a{display:inline-flex;align-items:center;min-height:44px;gap:.35em}.stats b{color:var(--fg)}
+.nitem time{white-space:normal}
+.row>div{min-width:0}.pill{white-space:normal;height:auto;min-height:24px;padding:3px 8px;line-height:1.3}
+.tile,.featlab,.label,.vrow>div,.nitem>div{min-width:0}
+.nitem p{font:400 13.5px/1.45 var(--sans);color:var(--soft);margin:4px 0;max-width:68ch}.nitem span{display:block;line-height:1.5}
+.tile .grade{white-space:normal;letter-spacing:0}
+.stats{line-height:2.4}.stats a{display:inline;min-height:0;text-decoration:underline;text-underline-offset:3px}
 
-    /* Shared Layout */
-    .strip { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px var(--pad); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); background: var(--surface); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-    .strip b { color: var(--fg); font-weight: 600; }
-    .strip .acc { color: var(--accent); font-weight: 600; }
-    .sec-head { background: radial-gradient(ellipse 60% 120% at 0% 0%, rgba(30,215,96,.08), transparent 70%); padding: 44px var(--pad) 28px; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; }
-    .sec-head h1, .sec-head h2 { font-size: clamp(30px, 4.4vw, 52px); font-weight: 900; letter-spacing: -.04em; line-height: .95; text-transform: uppercase; }
-    .sec-head p { max-width: 400px; color: var(--muted); font-size: 14px; line-height: 1.6; border-left: 2px solid var(--line-strong); padding-left: 16px; }
-    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: flex; gap: 10px; align-items: center; }
-    .kicker::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex: none; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--line-strong); transition: .15s; cursor: pointer; background: none; color: var(--fg); }
-    .btn:hover { border-color: var(--fg); }
-    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .btn.primary:hover { background: var(--fg); border-color: var(--fg); }
-    .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border: 1px solid var(--line-strong); color: var(--soft); }
-    .tag.g { color: var(--accent); border-color: rgba(30,215,96,.4); }
-    .tag.y { color: var(--warn); border-color: rgba(245,197,66,.4); }
+/* ---------- Chief's review, 30 Dec ---------- */
+.xrow{grid-template-rows:1fr auto}.xrow .st{align-self:end}
+@media (min-width:700px) and (max-width:999px){
+ .xrow .btn2{font-size:12px;letter-spacing:.3px;padding:0 8px}
+ .top{grid-template-columns:220px 1fr}
+}
+@media (max-width:980px){.hero-sub{background:none}}
+.top-lab .grade{white-space:nowrap}
+@media (max-width:699px){.top{padding-top:10px;gap:10px}.top-lab .grade{letter-spacing:0;font-size:11.5px}.top-foot .cta{margin-top:12px}.top-foot .minus{margin-top:0}}
 
-    /* Store buttons: both by default, phones only see their own store when a game is on both */
-    .stores { display: flex; gap: 6px; flex-wrap: wrap; }
-    .st { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 8px; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-family: var(--mono); font-size: 10.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; white-space: nowrap; transition: .15s; }
-    .st:hover { background: var(--fg); border-color: var(--fg); }
-    .is-ios .stores.both .st-android, .is-android .stores.both .st-ios { display: none; }
-    .stores.big .st { flex: 0 1 auto; padding: 14px 18px; font-size: 12px; letter-spacing: .08em; }
+/* ---------- Hubs, method, our games, 404 ---------- */
+.hubgames{display:grid;gap:16px}
+.hubgame{display:grid;grid-template-columns:38% 1fr;gap:16px 12px;align-items:start}
+.hg-phone .phone{width:100%}.hg-phone .cap{text-align:center;margin-top:8px}.hg-main{min-width:0}.hg-main .lead{margin:12px 0}
+.hg-side{grid-column:1/-1}
+.prose h2{margin:24px 0 8px}.prose h2:first-child{margin-top:0}.prose p,.prose li{color:var(--soft);font-size:15px;line-height:1.5;max-width:68ch}.prose p+p{margin-top:12px}
+.prose ul{margin:8px 0 12px;display:grid;gap:8px}.prose li{padding-left:16px;position:relative}.prose li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--acc)}.prose b{color:var(--fg)}.prose a:not(.btn2){color:var(--acc);text-decoration:underline}
+.own{display:grid;gap:16px}.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.shots .phone{aspect-ratio:9/16}
+.owncta{display:grid;gap:8px;margin-top:16px}
+@media (min-width:1000px){
+ .hubgame{grid-template-columns:200px minmax(0,1fr) minmax(0,380px);gap:24px;padding:24px}.hg-side{grid-column:auto}
+ .own{grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:24px 40px;align-items:start}.own .shots{grid-row:1/3;gap:16px}.owncta{grid-template-columns:1fr 1fr}
+}
 
-    /* Filters & Toolbar */
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 0 var(--pad) 22px; }
-    .chip { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: 99px; background: none; color: var(--muted); cursor: pointer; transition: .12s; text-decoration: none; display: inline-flex; align-items: center; }
-    .chip:hover { color: var(--fg); border-color: var(--fg); }
-    .chip.on { background: var(--fg); color: var(--accent-ink); border-color: var(--fg); }
-    .search-input { margin-left: auto; background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg); font-family: var(--mono); font-size: 11px; padding: 9px 14px; min-width: 220px; outline: none; }
-    .search-input:focus { border-color: var(--accent); }
-
-    /* Comparison Table (Featured Snippet & AI Extractor Gold) */
-    .cmp-wrap { overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
-    .cmp-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    .cmp-table th { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 13px 16px; border-bottom: 1px solid var(--line); background: rgba(8,10,9,.6); white-space: nowrap; }
-    .cmp-table td { padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-    .cmp-table tr:last-child td { border-bottom: none; }
-    .cmp-table tbody tr:hover { background: var(--surface-2); }
-    .cmp-table a.glink { font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-    .cmp-table a.glink:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* News */
-    .news-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
-    .lead { border-bottom: 1px solid var(--line); padding: 34px var(--pad); display: grid; grid-template-columns: 1fr 250px; gap: 28px; align-items: center; background: linear-gradient(160deg, rgba(30,215,96,.09), transparent 55%); }
-    .lead h3 { font-size: clamp(26px, 3.2vw, 40px); font-weight: 900; letter-spacing: -.035em; line-height: 1.02; text-transform: uppercase; }
-    .lead p { color: var(--soft); font-size: 15px; line-height: 1.6; max-width: 560px; }
-    .lead-text { display: flex; flex-direction: column; gap: 14px; }
-    .lead-box { border: 1px solid rgba(30,215,96,.45); background: rgba(30,215,96,.06); padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-    .lead-box b { font-size: 60px; font-weight: 900; letter-spacing: -.05em; color: var(--accent); line-height: .9; }
-    .lead-box span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
-    .stream { list-style: none; display: grid; grid-template-columns: 1fr 1fr; }
-    .stream .story:nth-child(odd) { border-right: 1px solid var(--line); }
-    .story { display: grid; grid-template-columns: 74px 1fr; border-bottom: 1px solid var(--line); transition: background .12s; }
-    .story:hover { background: var(--surface-2); }
-    .story time { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--accent); padding: 18px 0 18px var(--pad); border-right: 1px solid var(--line); line-height: 1.3; }
-    .story time small { display: block; color: var(--muted); font-size: 10px; }
-    .story-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 7px; }
-    .story h4 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.28; }
-    .story p { font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .meta-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .src { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; margin-left: auto; }
-    .src:hover { color: var(--accent); }
-    .news-foot { padding: 14px var(--pad); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
-    .story[hidden], .lead[hidden], .game[hidden] { display: none; }
-
-    /* Radar Game Card */
-    .game { display: grid; grid-template-columns: 92px 1fr 1fr; border-top: 1px solid var(--line); }
-    .game-idx { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); padding: 28px 0 0 var(--pad); border-right: 1px solid var(--line); }
-    .game-idx b { display: block; font-family: var(--sans); font-size: 42px; font-weight: 900; letter-spacing: -.05em; color: var(--fg); line-height: 1; margin-top: 6px; }
-    .game-main { padding: 28px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; align-self: start; }
-    .game-main h3 { font-size: clamp(26px, 3vw, 38px); font-weight: 900; letter-spacing: -.035em; line-height: 1; text-transform: uppercase; }
-    .game-main h3 a { text-decoration: none; }
-    .game-main h3 a:hover { color: var(--accent); }
-    .game-dev { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: -8px; }
-    .game-main > p { color: var(--soft); font-size: 14.5px; line-height: 1.6; }
-    .media { border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: #000; position: relative; }
-    .media video, .media img { width: 100%; height: 100%; object-fit: cover; }
-    .media.port { aspect-ratio: 464/660; width: 170px; }
-    .media-label { position: absolute; left: 10px; top: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; background: rgba(8,10,9,.78); padding: 4px 8px; border-radius: 4px; color: var(--soft); }
-    .verdict { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .score { font-size: 44px; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
-    .score small { font-size: 15px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
-    .grade { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .1em; padding: 6px 10px; text-transform: uppercase; display: inline-block; }
-    .grade.clean { background: var(--accent); color: var(--accent-ink); }
-    .grade.watch { background: var(--warn); color: var(--accent-ink); }
-    .grade.fair { background: #2A6B45; color: var(--fg); }
-    .grade.trap { background: var(--minus); color: var(--fg); }
-    .game-side { display: flex; flex-direction: column; align-self: start; }
-    .game-main.split { display: grid; grid-template-columns: 170px 1fr; grid-template-areas: "h h" "d d" "m p" "m v" "m s" "m a"; column-gap: 24px; row-gap: 14px; align-content: start; }
-    .split > h3 { grid-area: h; } .split > .game-dev { grid-area: d; } .split > .media { grid-area: m; }
-    .split > p { grid-area: p; align-self: end; } .split > .verdict { grid-area: v; align-self: start; }
-    .split > .stores { grid-area: s; } .split > .stores .st { flex: 0 1 auto; padding: 12px 16px; font-size: 11px; }
-    .split > .card-actions { grid-area: a; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .mini-link { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 12px; border: 1px solid var(--line-strong); text-decoration: none; color: var(--fg); background: none; cursor: pointer; transition: .12s; }
-    .mini-link:hover { border-color: var(--accent); color: var(--accent); }
-    .spec-title { padding: 14px 24px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
-    .spec { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding: 12px 24px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; align-items: center; }
-    .spec span:first-child { color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
-    .spec span:last-child { text-align: right; font-weight: 500; }
-    .ok { color: var(--accent); } .mid { color: var(--warn); } .bad { color: var(--minus); }
-    .ok::before { content: "● "; } .mid::before { content: "◐ "; } .bad::before { content: "○ "; }
-    .minus { margin: 18px 24px; padding: 14px 16px; border-left: 3px solid var(--minus); background: rgba(229,72,77,.06); font-size: 13.5px; line-height: 1.55; color: var(--soft); }
-    .minus b { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--minus); margin-bottom: 4px; }
-    .get { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-    .get a { padding: 16px 20px; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; display: flex; justify-content: space-between; transition: .12s; }
-    .get a:first-child { border-right: 1px solid var(--line); }
-    .get a:hover { background: var(--accent); color: var(--accent-ink); }
-
-    /* Pillar Hubs Banner */
-    .hubs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-    .hub-card { padding: 30px var(--pad); text-decoration: none; display: flex; flex-direction: column; gap: 10px; background: var(--surface); transition: background .15s; }
-    .hub-card:not(:last-child) { border-right: 1px solid var(--line); }
-    .hub-card:hover { background: var(--surface-2); }
-    .hub-card h3 { font-size: 24px; font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; }
-    .hub-card p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .hub-card .go { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
-
-    /* Vote */
-    .vote { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 34px var(--pad); border-top: 1px solid var(--line); background: var(--surface); }
-    .vote h3 { font-size: clamp(26px, 3.4vw, 44px); font-weight: 900; letter-spacing: -.04em; text-transform: uppercase; line-height: 1; }
-    .vote h3 em { font-style: normal; background: var(--accent); color: var(--accent-ink); padding: 0 .14em; }
-    .vote-opts { display: flex; gap: 8px; flex-wrap: wrap; }
-    .vote-opts button { font-family: var(--sans); font-weight: 700; font-size: 14px; padding: 12px 16px; border-radius: 99px; border: 1px solid var(--line-strong); background: #0B0F0D; color: var(--fg); cursor: pointer; transition: .12s; }
-    .vote-opts button span { font-family: var(--mono); color: var(--accent); margin-right: 8px; font-weight: 500; }
-    .vote-opts button:hover { border-color: var(--accent); }
-    .vote-opts button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-    .vote-opts button.on span { color: var(--accent-ink); }
-    .vote-msg { grid-column: 1 / -1; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); min-height: 16px; }
-    .vote-msg a { color: var(--accent); }
-
-    /* Fair-Play Index */
-    .fp-grid { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
-    .fp { padding: 24px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-    .fp:last-child { border-right: none; }
-    .fp i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .08em; }
-    .fp h4 { font-size: 17px; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; }
-    .fp p { font-size: 13px; color: var(--muted); line-height: 1.55; }
-    .grades { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-    .gr { padding: 18px 20px; border-right: 1px solid var(--line); display: flex; gap: 12px; align-items: flex-start; }
-    .gr:last-child { border-right: none; }
-    .gr .grade { flex: none; }
-    .gr p { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-    .pledges { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .pledge { padding: 20px; border-right: 1px solid var(--line); font-size: 14px; font-weight: 700; line-height: 1.35; }
-    .pledge:last-child { border-right: none; }
-    .pledge span { display: block; font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: .1em; margin-bottom: 8px; }
-
-    /* Studio */
-    .studio { display: grid; grid-template-columns: 1.5fr 1fr; border-top: 1px solid var(--line); }
-    .studio-main { padding: 36px var(--pad); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 14px; }
-    .studio-main h2, .studio-main h3 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 900; letter-spacing: -.04em; line-height: .98; text-transform: uppercase; }
-    .studio-main p { color: var(--soft); font-size: 15px; max-width: 520px; line-height: 1.6; }
-    .cab-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 520px; margin: 6px 0; }
-    .cab-shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line-strong); height: auto; }
-    .feat { display: flex; flex-wrap: wrap; gap: 6px; }
-    .studio-side { display: flex; flex-direction: column; }
-    .cta-btn { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; transition: .15s; margin-top: auto; }
-    .cta-btn:hover { background: var(--fg); }
-    .studio-main .cta-btn { display: none; }
-    .lab { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 20px var(--pad); border-top: 1px solid var(--line); background: repeating-linear-gradient(-45deg, transparent 0 12px, rgba(255,255,255,.018) 12px 24px); }
-    .lab b { font-size: 20px; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; }
-    .lab p { font-size: 13.5px; color: var(--muted); }
-
-    /* Archive + Devs + FAQ */
-    .two { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-    .two > div { padding: 32px var(--pad); }
-    .two > div:first-child { border-right: 1px solid var(--line); }
-    .two h3 { font-size: 26px; font-weight: 900; letter-spacing: -.03em; text-transform: uppercase; margin: 10px 0 14px; line-height: 1; }
-    .issue { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; }
-    .issue:last-child { border-bottom: 1px solid var(--line); }
-    .issue .n { font-family: var(--mono); font-size: 12px; color: var(--accent); }
-    .issue b { font-size: 15px; font-weight: 700; }
-    .issue small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
-    .issue.soon { opacity: .55; }
-    .gloss { display: grid; grid-template-columns: 120px 1fr; margin-top: 12px; }
-    .gloss dt, .gloss dd { padding: 10px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
-    .gloss dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding-top: 12px; }
-    .gloss dd { color: var(--muted); }
-    .devs p { color: var(--soft); font-size: 14.5px; line-height: 1.6; margin-bottom: 14px; }
-    .devs ul { list-style: none; margin-bottom: 20px; }
-    .devs li { font-size: 13.5px; color: var(--muted); padding: 8px 0 8px 22px; border-top: 1px solid var(--line); position: relative; }
-    .devs li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
-
-    /* Subpage Review & FAQ */
-    .crumb { padding: 14px var(--pad); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
-    .crumb a { text-decoration: none; color: var(--soft); }
-    .crumb a:hover { color: var(--accent); }
-    .deep-body { padding: 30px var(--pad); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr; gap: 36px; }
-    .deep-body h2 { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: -.02em; margin-bottom: 12px; }
-    .deep-body p { color: var(--soft); font-size: 15px; line-height: 1.68; }
-    .deep-body ul { margin: 10px 0 0 18px; color: var(--soft); font-size: 15px; line-height: 1.68; }
-    .deep-body li + li { margin-top: 6px; }
-    .faq-list { display: flex; flex-direction: column; gap: 12px; }
-    .faq-item { border: 1px solid var(--line); background: var(--surface); padding: 16px 18px; }
-    .faq-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--fg); }
-    .faq-item p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
-    .related { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
-    .related a { padding: 22px var(--pad); text-decoration: none; border-right: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-    .related a:nth-child(2n) { border-right: none; }
-    .related a:nth-child(n+3) { border-top: 1px solid var(--line); }
-    .related a:hover { background: var(--surface-2); }
-
-    /* Channels & Footer */
-    .channels { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    /* Latest videos */
-    .vid-grid { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
-    .vid { padding: 22px var(--pad); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-    .vid video { display: block; width: 100%; max-width: 260px; max-height: 460px; aspect-ratio: 9 / 16; object-fit: cover; background: var(--surface); border: 1px solid var(--line-strong); }
-    .vid-text { display: flex; flex-direction: column; gap: 10px; min-width: 0; width: 100%; }
-    .vid h3 { font-size: 16px; font-weight: 700; letter-spacing: -.01em; line-height: 1.28; }
-    .vid-games { list-style: none; display: flex; flex-direction: column; }
-    .vid-games li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
-    .vid-games b { display: block; font-size: 14px; font-weight: 700; line-height: 1.25; }
-    .vid-games b a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-    .vid-games b a:hover { color: var(--accent); border-color: var(--accent); }
-    .vid-games small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.4; }
-    .vid-games .stores { flex-direction: column; }
-    .vid-links { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-    .vid-links a { color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-    .vid-links a:hover { color: var(--accent); border-color: var(--accent); }
-    @media (min-width: 760px) {
-      .vid-grid { grid-template-columns: repeat(3, 1fr); }
-      .vid { border-right: 1px solid var(--line); }
-      .vid:nth-child(3n), .vid:last-child { border-right: none; }
-    }
-    .channel-link { display: flex; justify-content: space-between; align-items: center; padding: 20px var(--pad); border-right: 1px solid var(--line); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: .12s; }
-    .channel-link:last-child { border-right: none; }
-    .channel-link small { color: var(--muted); font-size: 11px; display: block; margin-top: 3px; }
-    .channel-link:hover { background: var(--fg); color: var(--accent-ink); }
-    .channel-link:hover small { color: #3a4540; }
-    footer { padding: 22px var(--pad); display: grid; grid-template-columns: 1fr auto; gap: 14px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; line-height: 1.6; }
-    footer p { max-width: 640px; }
-    .foot-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .foot-links a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-    .foot-links a:hover { color: var(--accent); border-color: var(--accent); }
-
-    @media (max-width: 980px) {
-      .news-grid, .studio, .two, .hubs, .deep-body, .related { grid-template-columns: 1fr; }
-      .studio-main, .two > div:first-child, .related a { border-right: none; border-bottom: 1px solid var(--line); }
-      .related a:nth-child(n+3) { border-top: none; }
-      .game { grid-template-columns: 72px 1fr; }
-      .game-main { border-right: none; }
-      .game-side { grid-column: 1 / -1; border-top: 1px solid var(--line); }
-      .fp-grid, .grades, .pledges, .channels { grid-template-columns: repeat(2, 1fr); }
-      .fp, .gr, .pledge, .channel-link { border-bottom: 1px solid var(--line); }
-      .fp:nth-child(2n), .gr:nth-child(2n), .pledge:nth-child(2n), .channel-link:nth-child(2n) { border-right: none; }
-      .fp:last-child { grid-column: 1 / -1; }
-    }
-    @media (max-width: 640px) {
-      :root { --pad: 18px; }
-      .mast-top { grid-template-columns: 1fr auto; }
-      .mast-mid { display: none; }
-      .stores.big .st { flex: 1 1 0; min-height: 48px; }
-      .game-main.split { grid-template-areas: "h h" "d d" "m p" "m v" "s s" "a a"; }
-      .studio-main .cta-btn { display: flex; margin: 4px 0; }
-      .studio-side .cta-btn { display: none; }
-      .split > .stores .st { flex: 1 1 0; min-height: 46px; }
-      .game-side .get.dup { display: none; }
-      .cmp-table { min-width: 860px; }
-      .cmp-table td, .cmp-table th { padding: 11px 12px; }
-      .sec-head { grid-template-columns: 1fr; padding-top: 34px; }
-      .lead { grid-template-columns: 1fr; }
-      .lead-box { display: none; }
-      .search-input { margin-left: 0; width: 100%; }
-      .game-main.split { grid-template-columns: 120px 1fr; column-gap: 16px; }
-      .split > .media { width: 120px; }
-      .stream { grid-template-columns: 1fr; }
-      .stream .story:nth-child(odd) { border-right: none; }
-      .story { grid-template-columns: 62px 1fr; }
-      .story time { padding-left: 14px; }
-      .game { grid-template-columns: 1fr; }
-      .game-idx { border-right: none; border-bottom: 1px solid var(--line); padding: 14px var(--pad); display: flex; align-items: baseline; gap: 12px; }
-      .game-idx b { font-size: 28px; margin: 0; }
-      .game-main { padding: 22px var(--pad); }
-      .spec { padding: 12px var(--pad); }
-      .spec-title { padding: 14px var(--pad); }
-      .minus { margin: 16px var(--pad); }
-      .fp-grid, .grades, .pledges, .channels { grid-template-columns: 1fr; }
-      .fp, .gr, .pledge, .channel-link { border-right: none !important; }
-      .vote, .lab, footer { grid-template-columns: 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track { animation: none; }
-      html { scroll-behavior: auto; }
-    }
-
-    /* ---------- Ground: neon dots that light up under the pointer ---------- */
-    html { background: var(--bg); }
-    body { background: none; }
-    body::before, body::after, .frame::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; pointer-events: none; }
-    body::before { z-index: -3; background:
-      radial-gradient(58vw 52vh at 88% -8%, rgba(30,215,96,.20), transparent 70%),
-      radial-gradient(46vw 46vh at -8% 38%, rgba(30,215,96,.13), transparent 70%),
-      radial-gradient(60vw 40vh at 62% 112%, rgba(30,215,96,.15), transparent 70%); }
-    body::after { z-index: -2; background-image: radial-gradient(rgba(30,215,96,.29) 1.1px, transparent 1.6px); background-size: 26px 26px; background-position: 13px 13px; }
-    .frame::before { z-index: -1; background-image: radial-gradient(rgba(120,255,170,1) 1.5px, rgba(30,215,96,.34) 2.2px, transparent 3.6px); background-size: 26px 26px; background-position: 13px 13px;
-      -webkit-mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); mask-image: radial-gradient(270px circle at var(--mx, 78%) var(--my, 22%), #000, transparent); }
-    .frame { max-width: 1240px; background: linear-gradient(180deg, rgba(8,10,9,.30), rgba(8,10,9,.52)); border-color: rgba(30,215,96,.14); }
-
-    /* ---------- Header and glass tabs ---------- */
-    html { scroll-padding-top: 140px; }
-    .masthead { background: rgba(8,10,9,.88); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border-bottom-color: rgba(30,215,96,.18); }
-    .mast-right a { border-radius: 10px; }
-    .nav { gap: 8px; padding: 0 var(--pad) 14px; border-top: 0; }
-    .nav a, .nav a:last-child { position: relative; flex: 1 1 auto; padding: 12px 12px; border: 1px solid rgba(120,255,170,.20); border-radius: 12px; color: var(--fg); font-weight: 600; letter-spacing: .06em;
-      background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 46%, rgba(30,215,96,.09));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -12px 20px -16px rgba(30,215,96,.7);
-      transition: border-color .15s, box-shadow .15s, background .15s, transform .15s; }
-    .nav a:hover, .nav a.on { background: linear-gradient(180deg, rgba(255,255,255,.15), rgba(30,215,96,.10) 46%, rgba(30,215,96,.24)); border-color: var(--accent); }
-    .nav a:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 0 20px rgba(30,215,96,.30); }
-    .nav a.on { box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 0 16px rgba(30,215,96,.26); }
-    .nav a.hot { border-color: rgba(30,215,96,.62); }
-
-    /* ---------- Buttons ---------- */
-    .btn { border-radius: 12px; border-color: rgba(120,255,170,.24); background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.02)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
-    .btn:hover { border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 0 20px rgba(30,215,96,.22); }
-    .btn.primary, .cta-btn { background: linear-gradient(180deg, #45F08A, var(--accent) 48%, #17B850); border-color: #45F08A; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 8px 30px -8px rgba(30,215,96,.7); }
-    .btn.primary:hover, .cta-btn:hover { background: linear-gradient(180deg, #8BFFBA, #35E677); border-color: #8BFFBA; }
-    .cta-btn { border-radius: 12px; margin: auto 24px 24px; }
-    .st { border-radius: 10px; background: linear-gradient(180deg, rgba(30,215,96,.20), rgba(30,215,96,.09)); color: #7CF7AC; border-color: rgba(30,215,96,.46); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
-    .st:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 0 20px rgba(30,215,96,.4); }
-    .stores.big .st, .split > .stores .st, .gf-card .st { background: linear-gradient(180deg, #45F08A, var(--accent) 48%, #17B850); border-color: #45F08A; color: var(--accent-ink); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
-    .stores.big .st:hover, .split > .stores .st:hover, .gf-card .st:hover { background: linear-gradient(180deg, #8BFFBA, #35E677); }
-    .mini-link, .search-input { border-radius: 10px; }
-    .chip { background: rgba(8,10,9,.6); }
-
-    /* ---------- Hero, desktop: promise on the left, a fan of covers on the right ---------- */
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); border-bottom: 1px solid var(--line); }
-    /* a soft dark patch under the words: dots and pointer light stay around them, not behind them */
-    .hero-copy { background: radial-gradient(78% 74% at 40% 50%, rgba(8,10,9,.62) 52%, transparent); }
-    .hero-copy { padding: 48px 12px 40px var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 26px; }
-    .hero h1 { font-size: clamp(38px, 5vw, 72px); font-weight: 900; letter-spacing: -.045em; line-height: .93; text-transform: uppercase; margin-top: 18px; }
-    .year { display: inline-block; background: linear-gradient(180deg, #45F08A, var(--accent)); color: var(--accent-ink); padding: 0 .14em; margin-top: .08em; border-radius: .08em; box-shadow: 0 0 46px rgba(30,215,96,.5); }
-    .hero-sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--soft); max-width: 500px; line-height: 1.5; }
-    .hero-sub b { color: var(--fg); font-weight: 600; }
-    .hero .btn { padding: 17px 20px; font-size: 13px; }
-    .trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .trust a { padding: 13px 12px; border: 1px solid rgba(120,255,170,.16); border-radius: 14px; background: rgba(13,17,15,.72); }
-    .trust b { display: block; font-size: 25px; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
-    .trust b.acc { color: var(--accent); }
-    .trust span { display: block; margin-top: 7px; font-size: 12px; line-height: 1.3; color: var(--soft); }
-
-    /* ---------- One phone for every game screen ---------- */
-    .phone { --bz: 6px; --r: 30px; position: relative; display: block; aspect-ratio: 1/2; padding: var(--bz); border-radius: var(--r);
-      background: linear-gradient(135deg, #7E8B84, #2A322E 14%, #121614 38%, #0C0F0D 62%, #29312D 88%, #6D7973);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), inset 0 0 0 3px #050706, 0 22px 44px -18px rgba(0,0,0,.95), 0 0 40px -12px rgba(30,215,96,.55); }
-    .phone img, .phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--bz)); background: #000; color: transparent; font-size: 0; }
-    .phone::before { content: ""; position: absolute; z-index: 2; top: calc(var(--bz) + 1.7%); left: 50%; width: 27%; height: 2.7%; transform: translateX(-50%); border-radius: 99px; background: #000; box-shadow: inset -5px 0 0 -3px #16211c; pointer-events: none; }
-    /* side buttons */
-    .phone::after { content: ""; position: absolute; inset: 0 -2px; pointer-events: none; background:
-      linear-gradient(#56625B, #39423D) 0 17%/2px 4% no-repeat, linear-gradient(#56625B, #39423D) 0 26%/2px 8% no-repeat, linear-gradient(#56625B, #39423D) 0 37%/2px 8% no-repeat, linear-gradient(#56625B, #39423D) 100% 28%/2px 12% no-repeat; }
-
-    /* words and buttons stay above the soft shadow a phone throws */
-    .cover-text, .cover-card .stores, .vid-text, .media-label { position: relative; z-index: 1; }
-
-    .deck { display: grid; grid-template-columns: 1fr 1.14fr 1fr; gap: 24px 14px; align-content: center; padding: 34px 40px 28px 26px; }
-    .cover-card { position: relative; min-width: 0; }
-    .cover-game { display: block; text-decoration: none; }
-    .cover-card .phone { transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .25s; }
-    .cover-card:hover .phone, .cover-card:focus-within .phone { box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), inset 0 0 0 3px #050706, 0 28px 54px -18px rgba(0,0,0,.95), 0 0 60px -6px rgba(30,215,96,.75); }
-    .cover-text { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 4px; align-items: center; margin-top: 14px; }
-    .cover-name { grid-column: 1 / -1; font-size: 17px; font-weight: 900; letter-spacing: -.025em; line-height: 1.08; }
-    .cover-game:hover .cover-name { color: var(--accent); }
-    .cover-top { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; color: var(--soft); }
-    .cover-top b { color: var(--fg); font-weight: 600; white-space: nowrap; }
-    .cover-top b i { font-style: normal; color: var(--accent); }
-    .cover-top .g { font-weight: 600; color: #7CF7AC; }
-    .cover-top .g.watch, .cover-top .g.trap { color: var(--warn); }
-    .cover-top .new { background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 11px; padding: 1px 7px; border-radius: 6px; }
-    .cover-tag { grid-column: 1 / -1; font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--soft); }
-    .cover-card .stores { margin-top: 10px; flex-wrap: nowrap; gap: 6px; }
-    .cover-card .st { padding: 9px 2px; font-size: 10px; letter-spacing: 0; min-width: 0; }
-
-    @media (min-width: 981px) {
-      .cover-card:nth-child(1) { order: 2; z-index: 3; }
-      .cover-card:nth-child(2) { order: 1; align-self: end; }
-      .cover-card:nth-child(3) { order: 3; align-self: end; }
-      .cover-card:nth-child(1) .phone { --r: 36px; --bz: 7px; }
-      .cover-card:nth-child(2) .phone { transform: rotate(-5deg) translate(5px, -6px); }
-      .cover-card:nth-child(3) .phone { transform: rotate(5deg) translate(-5px, -6px); }
-      .cover-card:nth-child(1):hover .phone { transform: translateY(-8px); }
-      .cover-card:nth-child(2):hover .phone, .cover-card:nth-child(2):focus-within .phone { transform: rotate(-1deg) translate(0, -10px) scale(1.03); }
-      .cover-card:nth-child(3):hover .phone, .cover-card:nth-child(3):focus-within .phone { transform: rotate(1deg) translate(0, -10px) scale(1.03); }
-      .cover-card:nth-child(1) .cover-name { font-size: clamp(15px, 1.33vw, 19px); }
-      /* the three newest, small */
-      .cover-card:nth-child(n+4) { order: 4; padding: 9px 11px; border: 1px solid rgba(120,255,170,.24); border-radius: 16px; background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(12,17,14,.94) 34%, rgba(30,215,96,.12)), #0B100D; transition: transform .2s, border-color .2s; }
-      .cover-card:nth-child(n+4):hover { transform: translateY(-4px); border-color: var(--accent); }
-      .cover-card:nth-child(n+4) .cover-game { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; align-items: center; }
-      .cover-card:nth-child(n+4) .phone { --r: 9px; --bz: 3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 0 18px -6px rgba(30,215,96,.6); }
-      .cover-card:nth-child(n+4) .phone::after { display: none; }
-      .cover-card:nth-child(n+4) .cover-text { margin: 0; }
-      .cover-card:nth-child(n+4) .cover-name { font-size: 14px; }
-      .cover-card:nth-child(n+4) .cover-top { font-size: 11px; }
-      .cover-card:nth-child(n+4) .cover-tag, .cover-card:nth-child(n+4) .stores { display: none; }
-    }
-    @media (max-width: 1240px) { .cover-card .stores { flex-direction: column; } }
-    /* a game you hold sideways says so on its screen */
-    .side { position: absolute; z-index: 2; left: 50%; bottom: 4.5%; transform: translateX(-50%); padding: 4px 9px; border-radius: 99px; background: rgba(6,9,7,.84); border: 1px solid rgba(120,255,170,.34); color: #EAF7EF; font-family: var(--mono); font-size: 10px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
-    .reel .side, .reel.spin .side { display: none; }
-    .reel.land:not(.spin) .side { display: block; }
-    @media (min-width: 981px) { .cover-card:nth-child(n+4) .side { display: none; } }
-    @media (min-width: 981px) and (max-width: 1240px) {
-      .cover-card:nth-child(n+4) { padding: 8px; }
-      .cover-card:nth-child(n+4) .cover-game { grid-template-columns: 30px minmax(0, 1fr); column-gap: 8px; }
-      .cover-card:nth-child(n+4) .cover-name { font-size: 12px; letter-spacing: -.03em; }
-      .cover-card:nth-child(n+4) .cover-top { gap: 5px; font-size: 10px; }
-      .cover-card:nth-child(n+4) .cover-top .new { padding: 1px 5px; font-size: 10px; }
-    }
-    .deck-end { display: none; }
-
-    /* ---------- Two ways to pick: shuffle, or the first Game Finder question ---------- */
-    .pick { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; padding: 22px var(--pad); border-bottom: 1px solid var(--line); }
-    .panel { border: 1px solid rgba(120,255,170,.22); border-radius: 22px; padding: 24px; background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(13,18,15,.92) 30%, rgba(10,14,12,.94) 70%, rgba(30,215,96,.13)), #0B100D; box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 24px 60px -34px rgba(30,215,96,.6); }
-    .panel h2 { font-size: clamp(27px, 3.1vw, 40px); font-weight: 900; letter-spacing: -.04em; line-height: .98; text-transform: uppercase; margin-top: 12px; }
-    .panel > p { color: var(--soft); font-size: 15px; line-height: 1.5; margin-top: 10px; }
-    .shuffle { display: grid; grid-template-columns: 164px minmax(0, 1fr); column-gap: 28px; align-items: center; }
-    .reel { grid-row: 1 / 4; }
-    .reel.spin img { filter: blur(1.6px) brightness(1.12); }
-    .reel.hit { animation: hit .7s ease-out; }
-    @keyframes hit { 0% { box-shadow: 0 0 0 0 rgba(69,240,138,.95), 0 0 80px 10px rgba(30,215,96,.9); transform: scale(1.05); } 100% { box-shadow: 0 0 0 26px rgba(69,240,138,0), 0 0 40px -12px rgba(30,215,96,.55); transform: none; } }
-    .shuffle-out { margin: 14px 0 16px; min-height: 134px; }
-    .shuffle-out h3 { font-size: 23px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
-    .shuffle-out h3 a { text-decoration: none; }
-    .shuffle-out h3 a:hover { color: var(--accent); }
-    .shuffle-out .line { margin-top: 7px; font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
-    .shuffle-out .but { margin-top: 9px; color: var(--soft); font-size: 14px; line-height: 1.45; }
-    .shuffle-out .but b { color: #FF8A8D; font-weight: 700; }
-    .shuffle .btn-row { align-items: center; }
-    .seen { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: .04em; }
-    .ask { display: flex; flex-direction: column; }
-    .ask-opts { display: grid; gap: 10px; margin-top: 18px; }
-    .ask-opts a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 58px; padding: 12px 18px; font-size: 16px; font-weight: 700; text-decoration: none; border-radius: 14px; border: 1px solid rgba(120,255,170,.22); background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 50%, rgba(30,215,96,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); transition: .15s; }
-    .ask-opts a span { color: var(--accent); font-family: var(--mono); }
-    .ask-opts a:hover { border-color: var(--accent); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 24px rgba(30,215,96,.28); transform: translateX(3px); }
-    .ask-foot { margin-top: auto; padding-top: 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); }
-
-    /* ---------- Sections ---------- */
-    .sec-head { background: linear-gradient(90deg, rgba(8,10,9,.78), rgba(8,10,9,.5)); }
-    .sec-head p { color: var(--soft); border-left-color: var(--accent); }
-    .strip { background: rgba(13,17,15,.78); }
-    .vid-grid { border-top: 0; padding: 0 var(--pad) 26px; gap: 16px; }
-    .vid, .vid:last-child, .vid:nth-child(3n) { padding: 16px; border: 1px solid rgba(120,255,170,.18); border-radius: 20px; background: linear-gradient(170deg, rgba(255,255,255,.07), rgba(13,17,15,.92) 24%, rgba(10,14,12,.94)), #0B100D; }
-    .reel-phone { aspect-ratio: auto; width: min(100%, 250px); margin: 0 auto; }
-    .reel-phone::before { display: none; }
-    .vid .reel-phone video { max-width: none; max-height: none; height: auto; aspect-ratio: 9/16; border: 0; border-radius: calc(var(--r) - var(--bz)); }
-    .vid h3 { font-size: 19px; font-weight: 900; letter-spacing: -.02em; }
-    .cmp-wrap { margin: 0 var(--pad) 22px; border: 1px solid rgba(120,255,170,.18); border-radius: 18px; background: rgba(11,15,13,.93); }
-    .cmp-fold > summary { display: none; }
-    .game { grid-template-columns: 92px 1.05fr 1fr; margin: 0 var(--pad) 18px; border: 1px solid rgba(120,255,170,.18); border-radius: 22px; overflow: hidden; background: linear-gradient(165deg, rgba(255,255,255,.07), rgba(12,17,14,.95) 22%, rgba(9,13,11,.96)), #0B100D; transition: border-color .2s, box-shadow .2s; }
-    .game:hover, .game:target { border-color: rgba(30,215,96,.6); box-shadow: 0 0 44px -14px rgba(30,215,96,.55); }
-    .game .get.dup { display: none; }
-    .game-idx { padding-left: 22px; }
-    .media { border: 0; border-radius: 0; background: none; overflow: visible; }
-    .media.port { width: 172px; aspect-ratio: auto; padding: 4px 3px 0; }
-    .media-label { position: static; display: block; margin-top: 10px; padding: 0; background: none; text-align: center; line-height: 1.5; color: var(--muted); }
-    .game-main.split { grid-template-columns: 172px 1fr; column-gap: 26px; }
-    .grade { border-radius: 7px; }
-    .chk > summary { list-style: none; cursor: default; }
-    .chk > summary::-webkit-details-marker { display: none; }
-    .minus { border-radius: 0 12px 12px 0; }
-    .vote { background: rgba(13,17,15,.8); }
-    .hubs { gap: 16px; padding: 22px var(--pad); grid-template-columns: repeat(2, 1fr); }
-    .hub-card, .hub-card:not(:last-child) { border: 1px solid rgba(120,255,170,.18); border-radius: 20px; background: linear-gradient(165deg, rgba(255,255,255,.08), rgba(12,17,14,.93) 34%, rgba(30,215,96,.10)), #0B100D; transition: .18s; }
-    .hub-card:hover { border-color: var(--accent); box-shadow: 0 0 34px -10px rgba(30,215,96,.5); transform: translateY(-3px); background: linear-gradient(165deg, rgba(255,255,255,.10), rgba(12,17,14,.93) 34%, rgba(30,215,96,.18)), #0B100D; }
-    .lead, .stream, .news-foot, .fp-grid, .grades, .pledges, .studio, .two, .channels, footer, .deep-body, .related, .crumb, .gf { background-color: rgba(9,12,10,.62); }
-    .deep-body, .story, .two > div, .studio-main, .crumb { background-color: rgba(9,12,10,.72); }
-    .hero-sub, .sec-head p, .gf-hint, .gf-note, .kicker { text-shadow: 0 0 4px #080A09, 0 0 9px #080A09, 0 0 14px #080A09; }
-    .strip + .cmp-fold > .cmp-wrap { margin-top: 20px; }
-    .strip + .fp-grid { padding-top: 18px; }
-    .lead-box { border-radius: 18px; }
-    .fp-grid, .grades, .pledges { border: 0; background: none; gap: 12px; padding: 0 var(--pad) 12px; }
-    .fp-grid { padding-top: 6px; }
-    .pledges { padding-bottom: 26px; }
-    .fp, .gr, .pledge, .fp:last-child, .gr:last-child, .pledge:last-child { border: 1px solid rgba(120,255,170,.16); border-radius: 16px; background: linear-gradient(170deg, rgba(255,255,255,.07), rgba(12,16,14,.92) 40%), #0B100D; }
-    .fp p, .gr p { color: var(--soft); }
-    .studio-side .cta-btn { margin: 24px; }
-    .cab-shots { max-width: 640px; gap: 14px; }
-    .lead-box b { font-size: 46px; }
-    .tag { border-radius: 6px; }
-    .cab-shots img { border-color: rgba(120,255,170,.28); border-radius: 14px; }
-    .faq-item { border-radius: 14px; border-color: rgba(120,255,170,.16); }
-    .news-letter .channel-link { grid-column: 1 / -1; padding: 30px var(--pad); border: 0; font-family: var(--sans); font-size: clamp(22px, 2.6vw, 32px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; text-transform: none; background: linear-gradient(100deg, rgba(30,215,96,.20), rgba(30,215,96,.04)); gap: 24px; }
-    .news-letter .channel-link small { font-size: 14px; font-weight: 400; letter-spacing: 0; margin-top: 8px; color: var(--soft); line-height: 1.4; }
-    .news-letter .channel-link > span:last-child { flex: none; padding: 15px 20px; border-radius: 12px; font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; background: linear-gradient(180deg, #45F08A, var(--accent) 48%, #17B850); color: var(--accent-ink); box-shadow: 0 8px 30px -8px rgba(30,215,96,.7); }
-    .news-letter .channel-link:hover { background: linear-gradient(100deg, rgba(30,215,96,.32), rgba(30,215,96,.08)); color: var(--fg); }
-    .news-letter .channel-link:hover small { color: var(--soft); }
-    .gf { border-top-color: rgba(30,215,96,.2); }
-
-    .show-more { display: none; }
-
-    /* Solid ground under words and controls, so no dot shows through them */
-    .btn:not(.primary), .st, .chip:not(.on), .search-input, .trust > *, .cmp-fold > summary { background-color: #0A0F0C; }
-    .no-match { margin: 6px var(--pad) 26px; padding: 18px 20px; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: #0A0F0C; font-size: 16px; }
-    .no-match a { color: var(--accent); font-weight: 700; white-space: nowrap; }
-    .no-match[hidden] { display: none; }
-    .shuffle-out .stores { margin-top: 12px; max-width: 300px; }
-    .trust a { text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
-    .trust a:hover { border-color: var(--accent); transform: translateY(-3px); }
-
-    /* Cards rise in as they arrive (added by script only below the first screen) */
-    .rv { opacity: .25; transform: translateY(22px); }
-    .rv.in { opacity: 1; transform: none; transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1); }
-
-    @media (max-width: 980px) {
-      .hero { display: flex; flex-direction: column; }
-      .hero-copy { display: contents; }
-      .hero-copy > .say { padding: 26px var(--pad) 0; }
-      .hero-sub { order: 1; padding: 12px var(--pad) 0; max-width: 640px; }
-      .deck { order: 2; }
-      .hero-copy > .btn-row { order: 3; padding: 6px var(--pad) 16px; }
-      .trust { order: 4; margin: 0 var(--pad) 22px; }
-      .hero-copy > .say, .hero-sub { background: linear-gradient(90deg, rgba(8,10,9,.82) 70%, rgba(8,10,9,.35)); }
-      /* one swipe row */
-      .deck { display: flex; gap: 14px; padding: 20px var(--pad) 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-      .deck::-webkit-scrollbar { display: none; }
-      .cover-card { flex: 0 0 auto; width: 176px; scroll-snap-align: start; }
-      .deck-end { flex: 0 0 auto; width: 170px; scroll-snap-align: end; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px; text-decoration: none; border: 1px dashed rgba(120,255,170,.45); border-radius: 20px; background: rgba(30,215,96,.07); font-size: 22px; font-weight: 900; line-height: 1.05; letter-spacing: -.02em; }
-      .deck-end span { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--accent); }
-      .pick { grid-template-columns: 1fr; }
-      .game { grid-template-columns: 72px 1fr; }
-      .hubs { grid-template-columns: repeat(2, 1fr); }
-      .nav { gap: 6px; }
-      .nav a { padding-left: 6px; padding-right: 6px; letter-spacing: .02em; }
-      /* long tables fold, five games first */
-      .cmp-fold > summary { display: flex; justify-content: space-between; align-items: center; min-height: 54px; margin: 0 var(--pad) 14px; padding: 0 18px; border: 1px solid rgba(120,255,170,.24); border-radius: 14px; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(30,215,96,.07)); font-weight: 700; font-size: 15px; list-style: none; cursor: pointer; }
-      .strip + .cmp-fold > summary { margin-top: 14px; }
-      .cmp-fold > summary::-webkit-details-marker { display: none; }
-      .cmp-fold > summary::after, .chk > summary::after { content: "+"; font-family: var(--mono); font-size: 20px; color: var(--accent); line-height: 1; }
-      .cmp-fold[open] > summary::after, .chk[open] > summary::after { content: "–"; }
-      .game-side { display: flex; flex-direction: column; }
-      .game-side .minus { order: -1; margin: 14px 16px; }
-      .chk > summary { cursor: pointer; min-height: 52px; align-items: center; padding: 0 16px; border-top: 1px solid var(--line); border-bottom: 0; color: var(--fg); font-size: 12px; letter-spacing: .03em; }
-      .chk > summary > span:nth-child(2) { display: none; }
-      #radar.cut .game:nth-of-type(n+6) { display: none; }
-      .show-more { display: flex; justify-content: center; align-items: center; width: calc(100% - 2 * var(--pad)); min-height: 56px; margin: 0 var(--pad) 18px; }
-    }
-
-    /* ---------- Phone ---------- */
-    @media (max-width: 640px) {
-      html { scroll-padding-top: 74px; }
-      body::after, .frame::before { background-size: 22px 22px; background-position: 11px 11px; }
-      body::after { background-image: radial-gradient(rgba(30,215,96,.22) 1px, transparent 1.5px); }
-      .frame::before { -webkit-mask-image: linear-gradient(115deg, transparent 18%, #000 44%, #000 52%, transparent 78%); mask-image: linear-gradient(115deg, transparent 18%, #000 44%, #000 52%, transparent 78%); opacity: .3; animation: breathe 6s ease-in-out infinite; }
-      .frame { border: 0; background: linear-gradient(180deg, rgba(8,10,9,.12), rgba(8,10,9,.40)); }
-      /* the logo row scrolls away, the tabs stay */
-      .masthead { top: -56px; background: rgba(8,10,9,.95); }
-      .mast-top { padding: 10px var(--pad); height: 56px; }
-      .nav { padding: 2px var(--pad) 10px; scroll-padding: 0 var(--pad); }
-      .nav a, .nav a:last-child { flex: 0 0 auto; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; letter-spacing: .02em; }
-      .hero .btn { min-height: 54px; }
-      .hero h1 { font-size: min(11vw, 50px); margin-top: 10px; line-height: .94; }
-      .hero-copy > .say { padding-top: 16px; }
-      .hero-sub { font-size: 15.5px; line-height: 1.42; padding-top: 10px; }
-      .deck { padding-top: 16px; padding-bottom: 16px; }
-      .cover-card { width: 36vw; max-width: 150px; }
-      .cover-card .phone { --r: 26px; --bz: 5px; }
-      .cover-text { margin-top: 9px; padding: 3px 0 2px; border-radius: 8px; background: rgba(8,10,9,.86); }
-      .sec-head p, .no-match { background-color: rgba(8,10,9,.9); }
-      .cover-name { font-size: 14px; }
-      .cover-tag { font-size: 11px; }
-      .cover-card .st { min-height: 44px; font-size: 12px; letter-spacing: .02em; }
-      .is-ios .cover-card .st, .is-android .cover-card .st, .is-ios .vid-games .st, .is-android .vid-games .st { min-height: 44px; }
-      .hero-copy > .btn-row { flex-wrap: nowrap; gap: 10px; }
-      .hero-copy > .btn-row .btn { flex: 1 1 0; justify-content: center; padding: 12px 8px; font-size: 13px; letter-spacing: 0; gap: 8px; white-space: nowrap; }
-      .trust { gap: 8px; }
-      .trust a { padding: 11px 8px; border-radius: 12px; text-align: center; }
-      .trust b { font-size: 21px; }
-      .trust span { font-size: 11px; margin-top: 5px; line-height: 1.22; }
-      .pick { padding: 14px var(--pad); gap: 14px; }
-      .panel { padding: 18px; border-radius: 20px; }
-      .panel h2 { font-size: 31px; }
-      .shuffle .phone { --r: 23px; --bz: 5px; }
-      .shuffle { grid-template-columns: 120px minmax(0, 1fr); column-gap: 16px; row-gap: 0; }
-      .shuffle > .head { grid-column: 1 / -1; margin-bottom: 14px; }
-      .reel { grid-row: 2; }
-      .shuffle-out { margin: 0; min-height: 236px; align-self: start; }
-      .shuffle-out h3 { font-size: 21px; }
-      .shuffle > .btn-row { grid-column: 1 / -1; margin-top: 14px; }
-      .shuffle > .btn-row .btn { flex: 1 1 100%; justify-content: center; min-height: 54px; font-size: 14px; }
-      .ask-opts a { min-height: 56px; }
-      .sec-head h1, .sec-head h2 { font-size: 40px; }
-      .sec-head p { font-size: 15px; }
-      .vid-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; scroll-padding-left: var(--pad); scrollbar-width: none; }
-      .vid-grid::-webkit-scrollbar { display: none; }
-      .vid, .vid:last-child, .vid:nth-child(3n) { flex: 0 0 82vw; display: flex; flex-direction: column; scroll-snap-align: start; padding: 14px; gap: 14px; }
-      .reel-phone { width: 206px; }
-      .vid-games li { grid-template-columns: minmax(0, 1fr) auto; }
-      .vid-games .both .st { min-height: 44px; }
-      .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-      .filters::-webkit-scrollbar { display: none; }
-      .filters .chip { flex: none; min-height: 44px; font-size: 12px; letter-spacing: .02em; }
-      #radarFilters { flex-wrap: wrap; overflow: visible; }
-      #radarFilters .chip { min-height: 42px; }
-      .search-input { min-height: 46px; font-size: 16px; }
-      .game { grid-template-columns: 1fr; margin-bottom: 14px; }
-      .game-idx { display: none; }
-      .game-main { padding: 16px; }
-      .game-main.split { grid-template-columns: 124px minmax(0, 1fr); column-gap: 16px; row-gap: 12px; }
-      .media.port, .split > .media { width: 124px; }
-      .media .phone { --r: 23px; --bz: 5px; }
-      .media-label { font-size: 11px; letter-spacing: .02em; margin-top: 8px; color: var(--soft); }
-      .split > p { align-self: start; font-size: 14px; line-height: 1.5; }
-      .split > .stores .st { min-height: 50px; font-size: 13px; letter-spacing: .02em; }
-      .mini-link { display: inline-flex; align-items: center; min-height: 44px; }
-      .spec { padding: 12px 16px; border-bottom: 0; border-top: 1px solid var(--line); grid-template-columns: 96px minmax(0, 1fr); }
-      .hubs { grid-template-columns: 1fr; }
-      .story p { display: none; }
-      .story-body { padding: 14px 16px; }
-      .fp-grid, .grades { grid-template-columns: 1fr; gap: 8px; }
-      .fp { display: grid; grid-template-columns: 26px 104px minmax(0, 1fr); gap: 8px; align-items: center; padding: 12px 14px; }
-      .fp h4 { font-size: 15px; }
-      .gr { padding: 12px 14px; align-items: center; gap: 14px; }
-      .gr .grade { width: 92px; text-align: center; padding: 6px 0; }
-      .pledges { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .pledge { padding: 14px; }
-      .fp, .gr, .pledge { border-right: 1px solid rgba(120,255,170,.16) !important; }
-      .news-letter .channel-link { flex-direction: column; align-items: stretch; }
-      .news-letter .channel-link > span:last-child { text-align: center; }
-      .cta-btn { margin: 4px 0; }
-    }
-    @keyframes breathe { 0%, 100% { opacity: .08; } 50% { opacity: .34; } }
-    @media (prefers-reduced-motion: reduce) {
-      .frame::before, .reel.hit { animation: none; }
-      .cover-card, .cover-card .phone, .gf-pic .phone, .nav a, .hub-card, .rv, .rv.in { transition: none; }
-      .rv { opacity: 1; transform: none; }
-    }
+:root{--accent:var(--acc);--accent-ink:var(--ink)}
   </style>
 </head>
 <body>
-<div class="frame">
-  <header class="masthead">
-    <div class="mast-top">
-      <a class="brand" href="./" aria-label="PlayPocket home">
-        <svg viewBox="0 0 386 450" aria-hidden="true"><path fill="#F2F4F3" fill-rule="evenodd" d="M30 0h258c54 0 98 44 98 98v72c0 54-44 98-98 98H150c-16.6 0-30 13.4-30 30v122c0 16.6-13.4 30-30 30H30c-16.6 0-30-13.4-30-30V30C0 13.4 13.4 0 30 0zm172 57v154l133-77-133-77z"/></svg>
-        <span class="brand-name">PLAYPOCKET <b>//</b> HQ</span>
-      </a>
-      <div class="mast-mid">Best offline &amp; fair-play mobile games</div>
-      <div class="mast-right"><a href="https://instagram.com/playpockethq" target="_blank" rel="noopener">Follow ↗</a></div>
-    </div>
-    <nav class="nav" aria-label="Sections">
-      <a href="./#radar"><span>01</span>All Games</a>
-      <a href="game-finder.html" class="hot"><span>02</span>Game Finder</a>
-      <a href="offline-games.html" class=""><span>03</span>Offline</a>
-      <a href="no-pay-to-win.html" class="on"><span>04</span>No P2W</a>
-      <a href="./#news"><span>05</span>News</a>
-      <a href="./#fairplay"><span>06</span>Fair-Play</a>
-      <a href="our-games.html" class=""><span>07</span>Our Games</a>
-    </nav>
-  </header>
-  <main>
-    <nav class="crumb" aria-label="Breadcrumb">
-      <a href="./">Home</a> <span>/</span> <span>No Pay-to-Win Mobile Games</span>
-    </nav>
-    <div class="sec-head">
-      <h1>No Pay-to-Win<br>Mobile Games (2026)</h1>
-      <p>Games that respect your time and wallet. Pay once or play free with transparent terms—zero energy bars or wallet walls.</p>
-    </div>
-    <div class="strip"><span>Updated <time datetime="2026-12-29">Dec 29, 2026</time></span><a href="how-we-test.html" style="text-decoration:none;color:var(--accent)">How we test →</a></div>
-      <details class="cmp-fold" open><summary>Compare all 6 side by side</summary>
-      <div class="cmp-wrap" aria-label="Quick Fair-Play comparison">
-        <table class="cmp-table">
-          <thead><tr><th>Game</th><th>Genre</th><th>Real Cost</th><th>Offline</th><th>Forced Ads</th><th>PP Score</th><th>Fair-Play</th></tr></thead>
-          <tbody>
-          <tr><td><a class="glink" href="games/data-wing.html">DATA WING</a></td><td>Neon Arcade Racer</td><td><span class="ok">Truly Free · no IAP</span></td><td><span class="ok">Yes</span></td><td><span class="ok">None</span></td><td><strong>4.4/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          <tr><td><a class="glink" href="games/vampire-survivors.html">Vampire Survivors</a></td><td>Bullet-Heaven Roguelite</td><td><span class="ok">Free + Paid Extras · optional DLC</span></td><td><span class="ok">Yes</span></td><td><span class="ok">Optional only (never forced)</span></td><td><strong>4.4/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          <tr><td><a class="glink" href="games/ball-x-pit.html">BALL x PIT</a></td><td>Brick-Breaker Roguelite</td><td><span class="mid">Trial → Paid · $14.99 unlock</span></td><td><span class="ok">Yes</span></td><td><span class="ok">None</span></td><td><strong>4.4/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          <tr><td><a class="glink" href="games/polytopia.html">The Battle of Polytopia</a></td><td>Turn-Based 4X Strategy</td><td><span class="ok">Free + Paid Extras · paid tribes</span></td><td><span class="ok">Yes</span></td><td><span class="ok">None</span></td><td><strong>4.2/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          <tr><td><a class="glink" href="games/grand-mountain-adventure-2.html">Grand Mountain Adventure 2</a></td><td>Open-World Skiing &amp; Snowboarding</td><td><span class="mid">Trial → Paid · $8.99 unlock (App Store)</span></td><td><span class="ok">Yes</span></td><td><span class="mid">Unclear · developer says none, Google Play label says &quot;Contains ads&quot;</span></td><td><strong>4.1/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          <tr><td><a class="glink" href="games/stardew-valley.html">Stardew Valley</a></td><td>Farming RPG</td><td><span class="mid">Paid · $4.99 up front</span></td><td><span class="ok">Yes, single-player (per players)</span></td><td><span class="ok">None</span></td><td><strong>3.7/5</strong></td><td><span class="grade clean">Clean</span></td></tr>
-          </tbody>
-        </table>
-      </div></details>
-      <article class="game" id="g-data-wing" data-tags="offline no-ads no-p2w free racing" data-name="data wing neon arcade racer">
-        <div class="game-idx">No.<b>04</b></div>
-        <div class="game-main split">
-          <h3><a href="games/data-wing.html">DATA WING</a></h3>
-          <div class="game-dev">Dan Vogt · Neon Arcade Racer</div>
-          <div class="media port"><div class="phone"><img src="media/screen/data-wing.webp" alt="DATA WING free offline neon drift racing gameplay on mobile" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
-          <p>A neon racing game where bouncing off the walls makes you faster. The whole story is free. No ads, nothing to buy.</p>
-          <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/data-wing-ios.html" target="_blank" rel="noopener" aria-label="Get DATA WING on App Store">App Store ↗</a><a class="st st-android" href="/go/data-wing-android.html" target="_blank" rel="noopener" aria-label="Get DATA WING on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/data-wing.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="DATA WING — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/data-wing.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5/5</span></summary>
-          <div class="spec"><span>Price</span><span class="ok">Truly Free · no IAP</span></div>
-          <div class="spec"><span>Ads</span><span class="ok">None</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">None</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None, zero IAP</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.</div>
-          <div class="get dup">
-            <a href="/go/data-wing-ios.html" target="_blank" rel="noopener" aria-label="Get DATA WING on App Store">App Store <span>↗</span></a>
-            <a href="/go/data-wing-android.html" target="_blank" rel="noopener" aria-label="Get DATA WING on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-      <article class="game" id="g-vampire-survivors" data-tags="offline no-ads no-p2w free roguelite" data-name="vampire survivors bullet-heaven roguelite">
-        <div class="game-idx">No.<b>05</b></div>
-        <div class="game-main split">
-          <h3><a href="games/vampire-survivors.html">Vampire Survivors</a></h3>
-          <div class="game-dev">poncle · Bullet-Heaven Roguelite</div>
-          <div class="media port"><div class="phone"><img src="media/screen/vampire-survivors.webp" alt="Vampire Survivors free offline mobile roguelite gameplay with waves of enemies" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture</span></div>
-          <p>You only move. Your weapons fire on their own, and twenty minutes in the screen is full of them. Free, works offline, and the only ads are ones you ask for.</p>
-          <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/vampire-survivors-ios.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on App Store">App Store ↗</a><a class="st st-android" href="/go/vampire-survivors-android.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/vampire-survivors.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="Vampire Survivors — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/vampire-survivors.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5/5</span></summary>
-          <div class="spec"><span>Price</span><span class="ok">Free + Paid Extras · optional DLC</span></div>
-          <div class="spec"><span>Ads</span><span class="ok">Optional only (never forced)</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">None</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None — cosmetic/DLC maps only</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.</div>
-          <div class="get dup">
-            <a href="/go/vampire-survivors-ios.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on App Store">App Store <span>↗</span></a>
-            <a href="/go/vampire-survivors-android.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-      <article class="game" id="g-ball-x-pit" data-tags="offline no-ads no-p2w one-time-buy roguelite" data-name="ball x pit brick-breaker roguelite">
-        <div class="game-idx">No.<b>01</b></div>
-        <div class="game-main split">
-          <h3><a href="games/ball-x-pit.html">BALL x PIT</a></h3>
-          <div class="game-dev">Kenny Sun &amp; Friends · Devolver Digital · Brick-Breaker Roguelite</div>
-          <div class="media port"><div class="phone"><img src="media/screen/ball-x-pit.webp" alt="BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
-          <p>Free to try, then $14.99 for the full game on a US iPhone. A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.</p>
-          <div class="verdict"><span class="score">4.4<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/ball-x-pit-ios.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on App Store">App Store ↗</a><a class="st st-android" href="/go/ball-x-pit-android.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/ball-x-pit.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="BALL x PIT — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/ball-x-pit.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5/5</span></summary>
-          <div class="spec"><span>Price</span><span class="mid">Trial → Paid · $14.99 unlock</span></div>
-          <div class="spec"><span>Ads</span><span class="ok">None</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">None</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None — one-time buy, optional DLC</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>Not free. The trial is generous, but the full game is a $14.99 one-time unlock.</div>
-          <div class="get dup">
-            <a href="/go/ball-x-pit-ios.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on App Store">App Store <span>↗</span></a>
-            <a href="/go/ball-x-pit-android.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-      <article class="game" id="g-polytopia" data-tags="offline no-ads no-p2w free strategy" data-name="the battle of polytopia turn-based 4x strategy">
-        <div class="game-idx">No.<b>06</b></div>
-        <div class="game-main split">
-          <h3><a href="games/polytopia.html">The Battle of Polytopia</a></h3>
-          <div class="game-dev">Midjiwan AB · Turn-Based 4X Strategy</div>
-          <div class="media port"><div class="phone"><img src="media/screen/polytopia.webp" alt="The Battle of Polytopia offline turn-based strategy on iPhone: a small island city with forests and mountains around it" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture</span></div>
-          <p>A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.</p>
-          <div class="verdict"><span class="score">4.2<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/polytopia-ios.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on App Store">App Store ↗</a><a class="st st-android" href="/go/polytopia-android.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/polytopia.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="The Battle of Polytopia — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/polytopia.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5/5</span></summary>
-          <div class="spec"><span>Price</span><span class="ok">Free + Paid Extras · paid tribes</span></div>
-          <div class="spec"><span>Ads</span><span class="ok">None</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">None</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None in offline single-player</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>Only the starter tribes are free; every extra tribe is a separate one-time purchase.</div>
-          <div class="get dup">
-            <a href="/go/polytopia-ios.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on App Store">App Store <span>↗</span></a>
-            <a href="/go/polytopia-android.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-      <article class="game" id="g-grand-mountain-adventure-2" data-tags="offline no-p2w one-time-buy sports" data-name="grand mountain adventure 2 open-world skiing &amp; snowboarding">
-        <div class="game-idx">No.<b>03</b></div>
-        <div class="game-main split">
-          <h3><a href="games/grand-mountain-adventure-2.html">Grand Mountain Adventure 2</a></h3>
-          <div class="game-dev">Toppluva · three snowboarding brothers from Sweden · Open-World Skiing &amp; Snowboarding</div>
-          <div class="media port"><div class="phone"><img src="media/screen/grand-mountain-adventure-2.webp" alt="Grand Mountain Adventure 2 offline skiing game on iPhone: a skier leaving a long trail in fresh snow above pine trees" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
-          <p>Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.</p>
-          <div class="verdict"><span class="score">4.1<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/grand-mountain-adventure-2-ios.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on App Store">App Store ↗</a><a class="st st-android" href="/go/grand-mountain-adventure-2-android.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/grand-mountain-adventure-2.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="Grand Mountain Adventure 2 — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/grand-mountain-adventure-2.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5 of 5 checked</span></summary>
-          <div class="spec"><span>Price</span><span class="mid">Trial → Paid · $8.99 unlock (App Store)</span></div>
-          <div class="spec"><span>Ads</span><span class="mid">Unclear · developer says none, Google Play label says &quot;Contains ads&quot;</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">None</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None — optional extra mountains</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.</div>
-          <div class="get dup">
-            <a href="/go/grand-mountain-adventure-2-ios.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on App Store">App Store <span>↗</span></a>
-            <a href="/go/grand-mountain-adventure-2-android.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-      <article class="game" id="g-stardew-valley" data-tags="farming no-ads no-p2w offline one-time-buy" data-name="stardew valley farming rpg">
-        <div class="game-idx">No.<b>11</b></div>
-        <div class="game-main split">
-          <h3><a href="games/stardew-valley.html">Stardew Valley</a></h3>
-          <div class="game-dev">ConcernedApe · Farming RPG</div>
-          <div class="media port"><div class="phone"><img src="media/screen/stardew-valley.webp" alt="Stardew Valley on mobile: the farmer standing by the farmhouse on day one, overgrown field around" width="480" height="960" loading="lazy" decoding="async" /></div><span class="media-label">Our capture<br>Plays sideways</span></div>
-          <p>The farming RPG on your phone: fix up the farm, fish, mine and get to know the town. $4.99 once, no in-app purchases. On a touchscreen it took us a while to get comfortable.</p>
-          <div class="verdict"><span class="score">3.7<small>/5 PP score</small></span><span class="grade clean">Clean</span></div>
-          <div class="stores both"><a class="st st-ios" href="/go/stardew-valley-ios.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on App Store">App Store ↗</a><a class="st st-android" href="/go/stardew-valley-android.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on Google Play">Google Play ↗</a></div>
-          <div class="card-actions">
-            <a class="mini-link" href="games/stardew-valley.html">Full review &amp; FAQ →</a>
-            <button type="button" class="mini-link share-btn" data-title="Stardew Valley — PlayPocket Fair-Play Check" data-url="https://playpockethq.com/games/stardew-valley.html">Share ↗</button>
-          </div>
-        </div>
-        <aside class="game-side">
-          <details class="chk" open>
-          <summary class="spec-title"><span>Price, ads, timers, offline</span><span>5 of 5 checked</span></summary>
-          <div class="spec"><span>Price</span><span class="mid">Paid · $4.99 up front</span></div>
-          <div class="spec"><span>Ads</span><span class="ok">None</span></div>
-          <div class="spec"><span>Energy / timers</span><span class="ok">No wait-or-pay, nothing to buy</span></div>
-          <div class="spec"><span>Offline</span><span class="ok">Yes, single-player (per players)</span></div>
-          <div class="spec"><span>Pay-to-win risk</span><span class="ok">None, zero IAP</span></div>
-          </details>
-          <div class="minus"><b>HONEST MINUS</b>Touch controls take real practice. We fumbled the tools for a while before it clicked.</div>
-          <div class="get dup">
-            <a href="/go/stardew-valley-ios.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on App Store">App Store <span>↗</span></a>
-            <a href="/go/stardew-valley-android.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on Google Play">Google Play <span>↗</span></a>
-          </div>
-        </aside>
-      </article>
-    <div class="strip"><span><b>Newsletter</b> // PlayPocket Weekly</span><span>One email every Friday</span></div>
-    <nav class="channels news-letter" aria-label="Newsletter">
-      <a class="channel-link" href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener"><span>Get 3 games that actually work offline<small>Real price and honest minus included. No spam, unsubscribe anytime.</small></span><span>Subscribe ↗</span></a>
-    </nav>
-    <div class="strip"><span><b>Channels</b> // @playpockethq</span><span>Short clips, real prices</span></div>
-    <nav class="channels" aria-label="Social channels">
-      <a class="channel-link" href="https://instagram.com/playpockethq" target="_blank" rel="noopener"><span>Instagram<small>Carousels &amp; Reels</small></span><span>↗</span></a>
-      <a class="channel-link" href="https://youtube.com/@playpockethq" target="_blank" rel="noopener"><span>YouTube<small>Shorts &amp; gameplay</small></span><span>↗</span></a>
-      <a class="channel-link" href="https://tiktok.com/@playpockethq" target="_blank" rel="noopener"><span>TikTok<small>Short radar</small></span><span>↗</span></a>
-      <a class="channel-link" href="feed.xml"><span>RSS Feed<small>Auto-updates</small></span><span>↗</span></a>
-    </nav>
-  </main>
-
-  <footer>
-    <p>© 2026 PlayPocket HQ · Independent mobile game news &amp; curation by an indie studio. Game names, art and footage belong to their owners and appear for review purposes. Prices are US store prices at time of writing and may differ in your region.</p>
-    <div class="foot-links">
-      <a href="game-finder.html">Game Finder</a>
-      <a href="offline-games.html">Offline Games</a>
-      <a href="no-pay-to-win.html">No P2W</a>
-      <a href="how-we-test.html">How We Test</a>
-      <a href="our-games.html">Our Games</a>
-      <a href="llms.txt">llms.txt</a>
-      <a href="sitemap.xml">sitemap.xml</a>
-      <a href="feed.xml">RSS</a>
-    </div>
-  </footer>
-</div>
-
-<script>
-  // Duplicate ticker seamlessly
-  (function () {
-    var t = document.getElementById('tickerTrack');
-    if (t && !t.dataset.duped) { t.innerHTML += t.innerHTML; t.dataset.duped = '1'; }
-  })();
-
-  // News filter chips
-  (function () {
-    var chips = document.querySelectorAll('#news .chip');
-    var items = document.querySelectorAll('#news [data-cat]');
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        chips.forEach(function (x) { x.classList.remove('on'); });
-        c.classList.add('on');
-        var f = c.dataset.f;
-        items.forEach(function (it) { it.hidden = !(f === 'all' || it.dataset.cat === f); });
-      });
-    });
-  })();
-
-  // Interactive Radar Database filter & instant search
-  (function () {
-    var rChips = document.querySelectorAll('#radarFilters .chip');
-    var search = document.getElementById('radarSearch');
-    var cards = document.querySelectorAll('#radar .game');
-    if (!cards.length) return;
-    var activeTag = 'all';
-    function run() {
-      var q = search ? search.value.trim().toLowerCase() : '', shown = 0;
-      cards.forEach(function (el) {
-        var tags = (el.dataset.tags || '').split(' ');
-        var name = el.dataset.name || '';
-        var tagOk = (activeTag === 'all' || tags.indexOf(activeTag) !== -1);
-        var qOk = (!q || name.indexOf(q) !== -1 || tags.join(' ').indexOf(q) !== -1);
-        el.hidden = !(tagOk && qOk); if (!el.hidden) shown++;
-      });
-      var none = document.getElementById('radarNone'); if (none) none.hidden = shown > 0;
-    }
-    rChips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        rChips.forEach(function (x) { x.classList.remove('on'); });
-        c.classList.add('on');
-        activeTag = c.dataset.rf;
-        run();
-      });
-    });
-    if (search) search.addEventListener('input', run);
-  })();
-
-  // Mobile-native share buttons
-  (function () {
-    document.querySelectorAll('.share-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var url = btn.dataset.url || window.location.href;
-        var title = btn.dataset.title || document.title;
-        if (navigator.share) {
-          navigator.share({ title: title, url: url }).catch(function () {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(url).then(function () {
-            var old = btn.textContent;
-            btn.textContent = 'Link copied ✓';
-            setTimeout(function () { btn.textContent = old; }, 1600);
-          });
-        }
-      });
-    });
-  })();
-
-  // Play clips only while on screen
-  (function () {
-    var vids = document.querySelectorAll('.media video');
-    if (!vids.length) return;
-    if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.play().catch(function(){}); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause();
-      });
-    }, { threshold: 0.35 });
-    vids.forEach(function (v) { io.observe(v); });
-  })();
-
-  // "Which one first?" pick
-  (function () {
-    var btns = document.querySelectorAll('.vote-opts button');
-    var msg = document.getElementById('voteMsg');
-    if (!btns.length || !msg) return;
-    function show(btn) {
-      btns.forEach(function (b) { b.classList.toggle('on', b === btn); });
-      function link(store, label) { return '<a href="/go/' + btn.dataset.v + '-' + store + '.html" target="_blank" rel="noopener">' + label + ' ↗</a>'; }
-      msg.innerHTML = 'You picked ' + btn.dataset.name + ' · ' + link('ios', 'App Store') + ' · ' + link('android', 'Google Play');
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('pp_pick'); } catch (e) {}
-    btns.forEach(function (b) {
-      if (saved && b.dataset.v === saved) show(b);
-      b.addEventListener('click', function () {
-        show(b);
-        try { localStorage.setItem('pp_pick', b.dataset.v); } catch (e) {}
-      });
-    });
-  })();
-</script>
-
+<a class="skip" href="#main">Skip to the games</a>
+<header class="mast"><div class="wrap">
+  <div class="mast-top"><a class="brand" href="./" aria-label="PlayPocket home"><svg viewBox="0 0 386 450" aria-hidden="true"><path fill="#F2F4F3" fill-rule="evenodd" d="M30 0h258c54 0 98 44 98 98v72c0 54-44 98-98 98H150c-16.6 0-30 13.4-30 30v122c0 16.6-13.4 30-30 30H30c-16.6 0-30-13.4-30-30V30C0 13.4 13.4 0 30 0zm172 57v154l133-77-133-77z"/></svg><span>PLAYPOCKET <b>//</b> HQ</span></a></div>
+  <nav class="tabs" aria-label="Sections"><a class="tab" href="./#videos">From a video</a><a class="tab" href="./#radar">All 14</a><a class="tab" href="./#offline">Offline</a><a class="tab" href="./#finder">Find my game</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / No Pay-to-Win Mobile Games</nav>
+<h1 style="margin:8px 0">No Pay-to-Win <span class="g">Mobile Games (2026)</span></h1>
+<p class="lead">Games that respect your time and wallet. Pay once or play free with transparent terms—zero energy bars or wallet walls.</p>
+<p class="sub" style="margin:12px 0">Updated <time datetime="2026-12-29">Dec 29, 2026</time> · <a href="how-we-test.html" style="color:var(--acc);text-decoration:underline">How we test →</a></p>
+<details class="fold"><summary>Compare all 6 side by side</summary><div class="scrollx" aria-label="Quick Fair-Play comparison"><table class="tbl cmp"><thead><tr><th>Game</th><th>Maker · Genre</th><th>Real Cost</th><th>Offline</th><th>Forced Ads</th><th>Energy / timers</th><th>Pay-to-win risk</th><th>PP Score</th><th>Fair-Play</th></tr></thead><tbody><tr><th scope="row"><a href="games/data-wing.html">DATA WING</a></th><td>Dan Vogt · Neon Arcade Racer · Plays sideways</td><td class="ok">Truly Free · no IAP</td><td class="ok">Yes</td><td class="ok">None</td><td class="ok">None</td><td class="ok">None, zero IAP</td><td><b>4.4/5</b></td><td class="grade clean">Clean · 5/5</td></tr><tr><th scope="row"><a href="games/vampire-survivors.html">Vampire Survivors</a></th><td>poncle · Bullet-Heaven Roguelite</td><td class="ok">Free + Paid Extras · optional DLC</td><td class="ok">Yes</td><td class="ok">Optional only (never forced)</td><td class="ok">None</td><td class="ok">None — cosmetic/DLC maps only</td><td><b>4.4/5</b></td><td class="grade clean">Clean · 5/5</td></tr><tr><th scope="row"><a href="games/ball-x-pit.html">BALL x PIT</a></th><td>Kenny Sun &amp; Friends · Devolver Digital · Brick-Breaker Roguelite · Plays sideways</td><td class="mid">Trial → Paid · $14.99 unlock</td><td class="ok">Yes</td><td class="ok">None</td><td class="ok">None</td><td class="ok">None — one-time buy, optional DLC</td><td><b>4.4/5</b></td><td class="grade clean">Clean · 5/5</td></tr><tr><th scope="row"><a href="games/polytopia.html">The Battle of Polytopia</a></th><td>Midjiwan AB · Turn-Based 4X Strategy</td><td class="ok">Free + Paid Extras · paid tribes</td><td class="ok">Yes</td><td class="ok">None</td><td class="ok">None</td><td class="ok">None in offline single-player</td><td><b>4.2/5</b></td><td class="grade clean">Clean · 5/5</td></tr><tr><th scope="row"><a href="games/grand-mountain-adventure-2.html">Grand Mountain Adventure 2</a></th><td>Toppluva · three snowboarding brothers from Sweden · Open-World Skiing &amp; Snowboarding · Plays sideways</td><td class="mid">Trial → Paid · $8.99 unlock (App Store)</td><td class="ok">Yes</td><td class="mid">Unclear · developer says none, Google Play label says &quot;Contains ads&quot;</td><td class="ok">None</td><td class="ok">None — optional extra mountains</td><td><b>4.1/5</b></td><td class="grade clean">Clean · 5 of 5 checked</td></tr><tr><th scope="row"><a href="games/stardew-valley.html">Stardew Valley</a></th><td>ConcernedApe · Farming RPG · Plays sideways</td><td class="mid">Paid · $4.99 up front</td><td class="ok">Yes, single-player (per players)</td><td class="ok">None</td><td class="ok">No wait-or-pay, nothing to buy</td><td class="ok">None, zero IAP</td><td><b>3.7/5</b></td><td class="grade clean">Clean · 5 of 5 checked</td></tr></tbody></table></div></details>
+<section class="sec hubgames" aria-label="No Pay-to-Win Mobile Games">
+<article class="card hubgame" id="g-data-wing">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/data-wing.webp" alt="DATA WING free offline neon drift racing gameplay on mobile" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture · plays sideways</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">DATA WING</h3><div class="gdev">Dan Vogt · Neon Arcade Racer</div><div class="scoreline"><span class="score">4.4<small>/5 PP score</small></span></div><ul class="facts"><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Truly Free</p><span class="grade clean">Money: Clean</span></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>None</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes</p></div></li></ul></div>
+    <p class="lead">A neon racing game where bouncing off the walls makes you faster. The whole story is free. No ads, nothing to buy.</p><p class="minus"><b>HONEST MINUS</b>Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.</p>
+    <div data-stores="data-wing" data-name="DATA WING"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/data-wing-ios.html" target="_blank" rel="noopener" aria-label="Get DATA WING on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/data-wing-android.html" target="_blank" rel="noopener" aria-label="Get DATA WING on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/data-wing.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/data-wing.html" data-title="DATA WING — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="ok">Truly Free · no IAP</td></tr><tr><th scope="row">Ads</th><td class="ok">None</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">None</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None, zero IAP</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5/5</p></div>
+</article>
+<article class="card hubgame" id="g-vampire-survivors">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/vampire-survivors.webp" alt="Vampire Survivors free offline mobile roguelite gameplay with waves of enemies" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">Vampire Survivors</h3><div class="gdev">poncle · Bullet-Heaven Roguelite</div><div class="scoreline"><span class="score">4.4<small>/5 PP score</small></span></div><ul class="facts"><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Free + Paid Extras</p><span class="grade clean">Money: Clean</span></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>Optional only</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes</p></div></li></ul></div>
+    <p class="lead">You only move. Your weapons fire on their own, and twenty minutes in the screen is full of them. Free, works offline, and the only ads are ones you ask for.</p><p class="minus"><b>HONEST MINUS</b>The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.</p>
+    <div data-stores="vampire-survivors" data-name="Vampire Survivors"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/vampire-survivors-ios.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/vampire-survivors-android.html" target="_blank" rel="noopener" aria-label="Get Vampire Survivors on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/vampire-survivors.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/vampire-survivors.html" data-title="Vampire Survivors — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="ok">Free + Paid Extras · optional DLC</td></tr><tr><th scope="row">Ads</th><td class="ok">Optional only (never forced)</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">None</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None — cosmetic/DLC maps only</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5/5</p></div>
+</article>
+<article class="card hubgame" id="g-ball-x-pit">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/ball-x-pit.webp" alt="BALL x PIT offline brick-breaker roguelite gameplay on mobile: skeleton army marching down a dark pit" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture · plays sideways</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">BALL x PIT</h3><div class="gdev">Kenny Sun &amp; Friends · Devolver Digital · Brick-Breaker Roguelite</div><div class="scoreline"><span class="score">4.4<small>/5 PP score</small></span></div><ul class="facts"><li class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Trial → Paid · $14.99 unlock</p><span class="grade clean">Money: Clean</span></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>None</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes</p></div></li></ul></div>
+    <p class="lead">Free to try, then $14.99 for the full game on a US iPhone. A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.</p><p class="minus"><b>HONEST MINUS</b>Not free. The trial is generous, but the full game is a $14.99 one-time unlock.</p>
+    <div data-stores="ball-x-pit" data-name="BALL x PIT"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/ball-x-pit-ios.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/ball-x-pit-android.html" target="_blank" rel="noopener" aria-label="Get BALL x PIT on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/ball-x-pit.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/ball-x-pit.html" data-title="BALL x PIT — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="mid">Trial → Paid · $14.99 unlock</td></tr><tr><th scope="row">Ads</th><td class="ok">None</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">None</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None — one-time buy, optional DLC</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5/5</p></div>
+</article>
+<article class="card hubgame" id="g-polytopia">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/polytopia.webp" alt="The Battle of Polytopia offline turn-based strategy on iPhone: a small island city with forests and mountains around it" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">The Battle of Polytopia</h3><div class="gdev">Midjiwan AB · Turn-Based 4X Strategy</div><div class="scoreline"><span class="score">4.2<small>/5 PP score</small></span></div><ul class="facts"><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Free + Paid Extras</p><span class="grade clean">Money: Clean</span></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>None</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes</p></div></li></ul></div>
+    <p class="lead">A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.</p><p class="minus"><b>HONEST MINUS</b>Only the starter tribes are free; every extra tribe is a separate one-time purchase.</p>
+    <div data-stores="polytopia" data-name="The Battle of Polytopia"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/polytopia-ios.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/polytopia-android.html" target="_blank" rel="noopener" aria-label="Get The Battle of Polytopia on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/polytopia.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/polytopia.html" data-title="The Battle of Polytopia — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="ok">Free + Paid Extras · paid tribes</td></tr><tr><th scope="row">Ads</th><td class="ok">None</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">None</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None in offline single-player</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5/5</p></div>
+</article>
+<article class="card hubgame" id="g-grand-mountain-adventure-2">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/grand-mountain-adventure-2.webp" alt="Grand Mountain Adventure 2 offline skiing game on iPhone: a skier leaving a long trail in fresh snow above pine trees" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture · plays sideways</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">Grand Mountain Adventure 2</h3><div class="gdev">Toppluva · three snowboarding brothers from Sweden · Open-World Skiing &amp; Snowboarding</div><div class="scoreline"><span class="score">4.1<small>/5 PP score</small></span></div><ul class="facts"><li class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Trial → Paid · $8.99 unlock (App Store)</p><span class="grade clean">Money: Clean</span></div></li><li class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>Unclear</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes</p></div></li></ul></div>
+    <p class="lead">Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.</p><p class="minus"><b>HONEST MINUS</b>Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.</p>
+    <div data-stores="grand-mountain-adventure-2" data-name="Grand Mountain Adventure 2"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/grand-mountain-adventure-2-ios.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/grand-mountain-adventure-2-android.html" target="_blank" rel="noopener" aria-label="Get Grand Mountain Adventure 2 on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/grand-mountain-adventure-2.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/grand-mountain-adventure-2.html" data-title="Grand Mountain Adventure 2 — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="mid">Trial → Paid · $8.99 unlock (App Store)</td></tr><tr><th scope="row">Ads</th><td class="mid">Unclear · developer says none, Google Play label says &quot;Contains ads&quot;</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">None</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None — optional extra mountains</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5 of 5 checked</p></div>
+</article>
+<article class="card hubgame" id="g-stardew-valley">
+  <div class="hg-phone"><span class="phone"><img src="media/screen/stardew-valley.webp" alt="Stardew Valley on mobile: the farmer standing by the farmhouse on day one, overgrown field around" width="480" height="960" loading="lazy" decoding="async"></span><p class="sub cap">Our capture · plays sideways</p></div>
+  <div class="hg-main"><div class="label bare"><h3 class="gname">Stardew Valley</h3><div class="gdev">ConcernedApe · Farming RPG</div><div class="scoreline"><span class="score">3.7<small>/5 PP score</small></span></div><ul class="facts"><li class="mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><div><u>PRICE</u><p>Paid · $4.99 up front</p><span class="grade clean">Money: Clean</span></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg><div><u>ADS</u><p>None</p></div></li><li class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><div><u>OFFLINE</u><p>Yes, single-player</p></div></li></ul></div>
+    <p class="lead">The farming RPG on your phone: fix up the farm, fish, mine and get to know the town. $4.99 once, no in-app purchases. On a touchscreen it took us a while to get comfortable.</p><p class="minus"><b>HONEST MINUS</b>Touch controls take real practice. We fumbled the tools for a while before it clicked.</p>
+    <div data-stores="stardew-valley" data-name="Stardew Valley"><div class="cta" style="grid-template-columns:1fr"><a class="btn" href="/go/stardew-valley-ios.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on App Store">Get it on App Store ↗</a></div><p class="alt"><a href="/go/stardew-valley-android.html" target="_blank" rel="noopener" aria-label="Get Stardew Valley on Google Play">Google Play ↗</a></p></div>
+    <p class="alt"><a href="games/stardew-valley.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="https://playpockethq.com/games/stardew-valley.html" data-title="Stardew Valley — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody><tr><th scope="row">Price</th><td class="mid">Paid · $4.99 up front</td></tr><tr><th scope="row">Ads</th><td class="ok">None</td></tr><tr><th scope="row">Energy / timers</th><td class="ok">No wait-or-pay, nothing to buy</td></tr><tr><th scope="row">Offline</th><td class="ok">Yes, single-player (per players)</td></tr><tr><th scope="row">Pay-to-win risk</th><td class="ok">None, zero IAP</td></tr></tbody></table>
+    <p class="sub" style="margin-top:12px">5 of 5 checked</p></div>
+</article>
+</section>
+<section class="sec"><div class="card" style="display:grid;gap:12px"><h2>Not sure what to play? <span class="g">Five taps.</span></h2><a class="btn" href="game-finder.html">Find my game →</a></div></section>
+</main>
+<footer><div class="wrap"><svg viewBox="0 0 386 450" aria-hidden="true"><path fill="#F2F4F3" fill-rule="evenodd" d="M30 0h258c54 0 98 44 98 98v72c0 54-44 98-98 98H150c-16.6 0-30 13.4-30 30v122c0 16.6-13.4 30-30 30H30c-16.6 0-30-13.4-30-30V30C0 13.4 13.4 0 30 0zm172 57v154l133-77-133-77z"/></svg>
+  <p><b style="color:var(--fg)">PlayPocket Weekly, one email every Friday.</b> Get 3 games that actually work offline. Real price and honest minus included. No spam, unsubscribe anytime.</p>
+  <nav class="flinks" aria-label="Newsletter and channels">
+    <a href="https://playpocketweekly.beehiiv.com/subscribe?utm_source=playpockethq&amp;utm_medium=site&amp;utm_campaign=footer" target="_blank" rel="noopener">Subscribe ↗</a>
+    <a href="https://instagram.com/playpockethq" target="_blank" rel="noopener">Instagram · Carousels &amp; Reels</a>
+    <a href="https://youtube.com/@playpockethq" target="_blank" rel="noopener">YouTube · Shorts &amp; gameplay</a>
+    <a href="https://tiktok.com/@playpockethq" target="_blank" rel="noopener">TikTok · Short radar</a>
+    <a href="feed.xml">RSS Feed</a>
+  </nav>
+  <nav class="flinks" aria-label="Site">
+    <a href="game-finder.html">Game Finder</a><a href="offline-games.html">Offline Games</a><a href="no-pay-to-win.html">No P2W</a>
+    <a href="how-we-test.html">How We Test</a><a href="our-games.html">Our Games</a><a href="llms.txt">llms.txt</a><a href="sitemap.xml">sitemap.xml</a>
+  </nav>
+  <p class="last">Best offline &amp; fair-play mobile games. Played on our phones. No paid scores.</p>
+  <p class="legal">© 2026 PlayPocket HQ · Independent mobile game news &amp; curation by an indie studio. Game names, art and footage belong to their owners and appear for review purposes. Prices are US store prices at time of writing and may differ in your region.</p>
+</div></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet"><button type="button" class="x" aria-label="Close">×</button><div id="sheetBody"></div></div></dialog>
+<script>window.PP_BASE="";window.PP_GAMES=[{"slug": "good-pizza-great-pizza", "name": "Good Pizza, Great Pizza", "dev": "TapBlaze", "genre": "Pizza Shop Sim · plays sideways", "score": "4.2", "timers": "Not tested yet", "p2w": "Paid gems & starter pack", "fair": "3 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · gem packs, up to $99.99 per item on Google Play", "ads": "Yes · per store listings", "off": "Not tested yet", "minus": "It's the same hand routine for every pizza, and a two pizza order means doing all of it twice.", "detail": "You run a pizza counter and make each order by hand. Sauce, cheese, toppings, oven, cutter, box. Our customer wanted two holiday pepperonis.", "tags": ["casual", "cooking", "cozy", "free"], "img": "media/screen/good-pizza-great-pizza.webp", "thumb": "media/thumb/good-pizza-great-pizza.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["mid", "Ads: Yes"], "so": ["mid", "Offline: Not tested yet"], "offline": false, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "fallout-shelter", "name": "Fallout Shelter", "dev": "Bethesda", "genre": "Vault Builder Sim · plays sideways", "score": "4.0", "timers": "Not tested yet", "p2w": "Paid lunchboxes & packs", "fair": "3 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · lunchboxes and packs, up to $99.99 per item on Google Play", "ads": "Yes · per store listings", "off": "Not tested yet", "minus": "Early in a new vault, tip pop ups keep landing on the screen. We got four different ones in under a minute. There is a Turn Tips Off button.", "detail": "You build a vault underground and put your dwellers to work in it. Power, food and water sit at the top of the screen. Ours had snow and lights outside.", "tags": ["free", "sim", "strategy"], "img": "media/screen/fallout-shelter.webp", "thumb": "media/thumb/fallout-shelter.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["mid", "Ads: Yes"], "so": ["mid", "Offline: Not tested yet"], "offline": false, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "subway-surfers-city", "name": "Subway Surfers City", "dev": "Sybo Games", "genre": "Endless Runner", "score": "4.6", "timers": "No energy · revives & trial tickets sold", "p2w": "Paid revives & surfer upgrades", "fair": "5 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · shop up to $99.99", "ads": "Yes · rewarded ads + forced breaks every few runs (players report)", "off": "Yes, mostly · some features need internet (per developer)", "minus": "Slow to get going. A run takes a while to build up real speed before it gets exciting.", "detail": "The endless runner, rebuilt. Dodge trains, grab coins, unlock new districts of Subway City. We hadn't played Subway Surfers in years and it still pulled us back for one more run.", "tags": ["arcade", "free", "offline", "runner"], "img": "media/screen/subway-surfers-city.webp", "thumb": "media/thumb/subway-surfers-city.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["bad", "Ads: Yes"], "so": ["ok", "Offline: Yes, mostly"], "offline": true, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "homescapes", "name": "Homescapes", "dev": "Playrix", "genre": "Cafe Makeover & Match-3 · plays sideways", "score": "4.2", "timers": "Yes · 5 lives, 1 refills every 30 min (wait, ask friends or pay)", "p2w": "Paid coins & random items, contests vs players", "fair": "5 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · random items, shop up to $199.99 on Google Play", "ads": "None found in store listing", "off": "Yes, levels · events & competitions need internet (per developer)", "minus": "Very simple. It's a snack game for ten minutes, not something you sink an evening into.", "detail": "Playrix's cafe game. The store page pitches match-3 levels and a cafe to fix up; what we played was a donut shop run by Austin the butler. Bake, sell, hire help. Simple, cozy, good for a short break.", "tags": ["casual", "cozy", "free", "offline"], "img": "media/screen/homescapes.webp", "thumb": "media/thumb/homescapes.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["ok", "Ads: None found in store listing"], "so": ["ok", "Offline: Yes, levels"], "offline": true, "adsNone": false, "adsOk": true, "pay": "free-extras", "oneTime": false}, {"slug": "forest-island", "name": "Forest Island", "dev": "Nanali", "genre": "Idle Nature Sim", "score": "3.8", "timers": "Idle growth over time · energy from ads (players report)", "p2w": "No rivals; paid animals, packs & loot boxes", "fair": "5 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · $6.99 Event Pass, shop up to $109.99 on Google Play", "ads": "Optional reward ads · skip-ad tickets sold", "off": "Unclear · developer doesn't say", "minus": "There's barely any gameplay. You mostly buy things and watch the island grow.", "detail": "An idle island where you clear the beach, grow habitats and invite animals. Rabbits, ducks and raccoons show up while you tap and wait. Pretty, slow and calm.", "tags": ["free", "idle", "cozy"], "img": "media/screen/forest-island.webp", "thumb": "media/thumb/forest-island.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["mid", "Ads: Optional reward ads"], "so": ["mid", "Offline: Unclear"], "offline": false, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "nyt-games", "name": "NYT Games: Wordle & Crossword", "dev": "The New York Times Company", "genre": "Daily Word & Logic Puzzles", "score": "3.8", "timers": "New puzzles daily; archive is subscriber-only", "p2w": "None, money buys more puzzles not power", "fair": "5 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · Games subscription", "ads": "Yes, per store listing", "off": "Unclear · not stated by the developer", "minus": "It asked us to subscribe right after our first puzzle, and that broke the mood.", "detail": "The New York Times puzzle app: Wordle, Connections, Strands, Spelling Bee, the Mini and more. We played Connections. Smart puzzles, but the app asked us to subscribe right after our first game.", "tags": ["free", "puzzle", "daily"], "img": "media/screen/nyt-games.webp", "thumb": "media/thumb/nyt-games.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["mid", "Ads: Yes, per store listing"], "so": ["mid", "Offline: Unclear"], "offline": false, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "stardew-valley", "name": "Stardew Valley", "dev": "ConcernedApe", "genre": "Farming RPG · plays sideways", "score": "3.7", "timers": "No wait-or-pay, nothing to buy", "p2w": "None, zero IAP", "fair": "5 of 5 checked", "grade": "Clean", "gc": "clean", "price": "Paid · $4.99 up front", "ads": "None", "off": "Yes, single-player (per players)", "minus": "Touch controls take real practice. We fumbled the tools for a while before it clicked.", "detail": "The farming RPG on your phone: fix up the farm, fish, mine and get to know the town. $4.99 once, no in-app purchases. On a touchscreen it took us a while to get comfortable.", "tags": ["farming", "no-ads", "no-p2w", "offline", "one-time-buy"], "img": "media/screen/stardew-valley.webp", "thumb": "media/thumb/stardew-valley.webp", "sp": ["mid", "Paid · $4.99 up front"], "sa": ["ok", "Ads: None"], "so": ["ok", "Offline: Yes, single-player"], "offline": true, "adsNone": true, "adsOk": true, "pay": "paid", "oneTime": true}, {"slug": "maptap", "name": "MapTap.gg", "dev": "MapTap Inc", "genre": "Daily Geography Quiz", "score": "3.6", "timers": "None · 5 places a day, no energy", "p2w": "None · MapTap+ adds extras, no paid advantage seen", "fair": "5 of 5 checked", "grade": "Clean", "gc": "clean", "price": "Free + Paid Extras · MapTap+ $2.99/mo", "ads": "None · developer says no ads", "off": "No · needs internet", "minus": "Quiet and a bit static. Tap a spot, see your score, next one. We started to drift off.", "detail": "A daily geography game. It names a place, you tap where you think it is on a 3D globe, and it scores how close you got. Five places a day.", "tags": ["daily", "free", "no-ads", "trivia"], "img": "media/screen/maptap.webp", "thumb": "media/thumb/maptap.webp", "sp": ["ok", "Free + Paid Extras"], "sa": ["ok", "Ads: None"], "so": ["bad", "Offline: No"], "offline": false, "adsNone": true, "adsOk": true, "pay": "free-extras", "oneTime": false}, {"slug": "data-wing", "name": "DATA WING", "dev": "Dan Vogt", "genre": "Neon Arcade Racer · plays sideways", "score": "4.4", "timers": "None", "p2w": "None, zero IAP", "fair": "5/5", "grade": "Clean", "gc": "clean", "price": "Truly Free · no IAP", "ads": "None", "off": "Yes", "minus": "Short ~2 hour campaign. Once you beat the story, replayability is mostly chasing faster lap times.", "detail": "A neon racing game where bouncing off the walls makes you faster. The whole story is free. No ads, nothing to buy.", "tags": ["offline", "no-ads", "no-p2w", "free", "racing"], "img": "media/screen/data-wing.webp", "thumb": "media/thumb/data-wing.webp", "sp": ["ok", "Truly Free"], "sa": ["ok", "Ads: None"], "so": ["ok", "Offline: Yes"], "offline": true, "adsNone": true, "adsOk": true, "pay": "truly-free", "oneTime": false}, {"slug": "vampire-survivors", "name": "Vampire Survivors", "dev": "poncle", "genre": "Bullet-Heaven Roguelite", "score": "4.4", "timers": "None", "p2w": "None — cosmetic/DLC maps only", "fair": "5/5", "grade": "Clean", "gc": "clean", "price": "Free + Paid Extras · optional DLC", "ads": "Optional only (never forced)", "off": "Yes", "minus": "The first 3 minutes of a run start slow, and extra DLC expansion maps cost extra.", "detail": "You only move. Your weapons fire on their own, and twenty minutes in the screen is full of them. Free, works offline, and the only ads are ones you ask for.", "tags": ["offline", "no-ads", "no-p2w", "free", "roguelite"], "img": "media/screen/vampire-survivors.webp", "thumb": "media/thumb/vampire-survivors.webp", "sp": ["ok", "Free + Paid Extras"], "sa": ["ok", "Ads: Optional only"], "so": ["ok", "Offline: Yes"], "offline": true, "adsNone": false, "adsOk": true, "pay": "free-extras", "oneTime": false}, {"slug": "polytopia", "name": "The Battle of Polytopia", "dev": "Midjiwan AB", "genre": "Turn-Based 4X Strategy", "score": "4.2", "timers": "None", "p2w": "None in offline single-player", "fair": "5/5", "grade": "Clean", "gc": "clean", "price": "Free + Paid Extras · paid tribes", "ads": "None", "off": "Yes", "minus": "Only the starter tribes are free; every extra tribe is a separate one-time purchase.", "detail": "A small Civilization-style strategy game that fits a phone. A set of starter tribes is free, a match takes about 20 minutes, and single player works offline.", "tags": ["offline", "no-ads", "no-p2w", "free", "strategy"], "img": "media/screen/polytopia.webp", "thumb": "media/thumb/polytopia.webp", "sp": ["ok", "Free + Paid Extras"], "sa": ["ok", "Ads: None"], "so": ["ok", "Offline: Yes"], "offline": true, "adsNone": true, "adsOk": true, "pay": "free-extras", "oneTime": false}, {"slug": "ball-x-pit", "name": "BALL x PIT", "dev": "Kenny Sun & Friends · Devolver Digital", "genre": "Brick-Breaker Roguelite · plays sideways", "score": "4.4", "timers": "None", "p2w": "None — one-time buy, optional DLC", "fair": "5/5", "grade": "Clean", "gc": "clean", "price": "Trial → Paid · $14.99 unlock", "ads": "None", "off": "Yes", "minus": "Not free. The trial is generous, but the full game is a $14.99 one-time unlock.", "detail": "Free to try, then $14.99 for the full game on a US iPhone. A dark-fantasy brick-breaker roguelite. Fuse balls into absurd combos, rebuild your base between runs, repeat until 2 a.m. The mobile version is the full game, not a cut-down port.", "tags": ["offline", "no-ads", "no-p2w", "one-time-buy", "roguelite"], "img": "media/screen/ball-x-pit.webp", "thumb": "media/thumb/ball-x-pit.webp", "sp": ["mid", "Trial → Paid · $14.99 unlock"], "sa": ["ok", "Ads: None"], "so": ["ok", "Offline: Yes"], "offline": true, "adsNone": true, "adsOk": true, "pay": "trial", "oneTime": true}, {"slug": "dicero", "name": "Dicero!", "dev": "Habby · makers of Archero", "genre": "Dice Roguelite Arcade", "score": "4.3", "timers": "Yes · stamina, about 6 runs then a wait (players report)", "p2w": "Gacha events, gem funds, IAP $0.99–49.99 on iPhone, up to $99.99 on Android", "fair": "5 of 5 checked", "grade": "Watch out", "gc": "watch", "price": "Free + Paid Extras · in-game shop", "ads": "Yes, per store listing", "off": "No, per App Store players", "minus": "Pure short-run arcade with zero story, and the stamina wait plus gacha events push you toward the shop.", "detail": "Your attack power is a dice roll. Reroll for pairs, straights and full houses, stack skills that add dice and multipliers, and clear short runs. Easy to learn, surprisingly crunchy.", "tags": ["free", "roguelite", "portrait"], "img": "media/screen/dicero.webp", "thumb": "media/thumb/dicero.webp", "sp": ["mid", "Free + Paid Extras"], "sa": ["mid", "Ads: Yes, per store listing"], "so": ["bad", "Offline: No"], "offline": false, "adsNone": false, "adsOk": false, "pay": "free-extras", "oneTime": false}, {"slug": "grand-mountain-adventure-2", "name": "Grand Mountain Adventure 2", "dev": "Toppluva · three snowboarding brothers from Sweden", "genre": "Open-World Skiing & Snowboarding · plays sideways", "score": "4.1", "timers": "None", "p2w": "None — optional extra mountains", "fair": "5 of 5 checked", "grade": "Clean", "gc": "clean", "price": "Trial → Paid · $8.99 unlock (App Store)", "ads": "Unclear · developer says none, Google Play label says \"Contains ads\"", "off": "Yes", "minus": "Only the first mountain is free. The full game is one $8.99 unlock on the App Store, and two extra mountains cost more.", "detail": "Open-world skiing and snowboarding with real physics. Ride lifts, chase slalom gates, paraglide, or switch on Zen Mode and just carve. Won Best Sports Game at the Pocket Gamer Awards.", "tags": ["offline", "no-p2w", "one-time-buy", "sports"], "img": "media/screen/grand-mountain-adventure-2.webp", "thumb": "media/thumb/grand-mountain-adventure-2.webp", "sp": ["mid", "Trial → Paid · $8.99 unlock (App Store)"], "sa": ["mid", "Ads: Unclear"], "so": ["ok", "Offline: Yes"], "offline": true, "adsNone": false, "adsOk": false, "pay": "trial", "oneTime": true}];window.PP_OWN={"own": true, "slug": "cabinet", "name": "Cabinet: President Simulator", "dev": "The PlayPocket team", "genre": "Career sim", "img": "media/cabinet_cover.jpg", "detail": "Climb from local politician to head of state, one weekly decision at a time. Handle crises, win elections, keep your approval alive.", "price": "Free · ad-supported", "facts": ["18 mini-games", "12 countries", "6 languages"], "ios": "https://apps.apple.com/app/apple-store/id6824178071?pt=129624697&ct=playpocket_web&mt=8", "android": "https://play.google.com/store/apps/details?id=com.kabinegame.app"};</script>
 <script>
 (function () {
-  var doc = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var phone = matchMedia('(max-width: 980px)').matches; // phones and tablets
+  'use strict';
+  var G = window.PP_GAMES || [];
+  var OWN = window.PP_OWN || null, BASE = window.PP_BASE || '';
+  var ua = navigator.userAgent, isAnd = /Android/.test(ua);
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function byslug(s) { if (OWN && s === OWN.slug) return OWN; for (var i = 0; i < G.length; i++) if (G[i].slug === s) return G[i]; return null; }
+  function go(slug, os) { return '/go/' + slug + '-' + os + '.html'; }
+  function review(g) { return BASE + 'games/' + g.slug + '.html'; }
 
-  // Dots light up around the pointer
+  var SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON = {
+    price: SV + '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>',
+    ads: SV + '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg>',
+    offline: SV + '<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>'
+  };
+
+  // One filled green button: the visitor's own store. The other store is a text link.
+  function stores(slug, name, extra, line) {
+    var a = isAnd ? ['android', 'Google Play'] : ['ios', 'App Store'], b = isAnd ? ['ios', 'App Store'] : ['android', 'Google Play'];
+    return ['<div class="cta"' + (extra ? '' : ' style="grid-template-columns:1fr"') + '><a class="' + (line ? 'btn2 line' : 'btn') + '" href="' + go(slug, a[0]) + '" target="_blank" rel="noopener" aria-label="Get ' + esc(name) + ' on ' + a[1] + '">Get it on ' + a[1] + ' ↗</a>' + (extra || '') + '</div>',
+      '<a href="' + go(slug, b[0]) + '" target="_blank" rel="noopener" aria-label="Get ' + esc(name) + ' on ' + b[1] + '">' + b[1] + ' ↗</a>'];
+  }
+  function phone(g, cls, eager) {
+    return '<span class="phone' + (cls ? ' ' + cls : '') + '"><img src="' + (cls === 's' && g.thumb ? g.thumb : g.img) + '" alt="' + (eager === 'alt' || eager === true ? esc(g.name) + ' gameplay on a phone' : '') + '" width="480" height="960"' + (eager === true ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"></span>';
+  }
+  function scoreOf(g, size) {
+    if (g.own) return '<span class="ownlab">Our own game</span>';
+    return '<span class="score' + (size ? ' ' + size : '') + '">' + g.score + '<small>/5</small></span>';
+  }
+  function money(g, full) { return '<span class="grade ' + g.gc + '">Money: ' + esc(full || g.gc !== 'watch' ? g.grade : 'Pushy shop') + '</span>'; }
+  function fact(c, icon, label, text, more) { return '<li class="' + c + '">' + ICON[icon] + '<div><u>' + label + '</u><p>' + esc(text) + '</p>' + (more || '') + '</div></li>'; }
+  // The honest label: the same four lines at every size.
+  function label(g, o) {
+    o = o || {};
+    var h = o.h || 'h3', head = (o.kick ? '<div class="kick">' + o.kick + '</div>' : '') +
+      '<' + h + ' class="gname"' + (o.id ? ' id="' + o.id + '"' : '') + '>' + esc(g.name) + '</' + h + '>' +
+      (o.short ? '' : '<div class="gdev">' + esc(g.dev + ' · ' + g.genre) + '</div>') + '<div class="scoreline">' + scoreOf(g) + '</div>';
+    if (g.own) return '<div class="label' + (o.bare ? ' bare' : '') + '">' + head + '<ul class="facts">' + fact('mid', 'price', 'PRICE', g.price) + g.facts.map(function (f) { return '<li><span></span><div><p>' + esc(f) + '</p></div></li>'; }).join('') + '</ul></div>';
+    return '<div class="label' + (o.bare ? ' bare' : '') + '">' + head + '<ul class="facts">' +
+      fact(g.sp[0], 'price', 'PRICE', o.short ? g.sp[1] : g.price, money(g, !o.short)) + fact(g.sa[0], 'ads', 'ADS', o.short ? g.sa[1].replace('Ads: ', '') : g.ads) +
+      fact(g.so[0], 'offline', 'OFFLINE', o.short ? g.so[1].replace('Offline: ', '') : g.off) + '</ul></div>';
+  }
+  function foot(g, o) {
+    o = o || {};
+    if (g.own) {
+      var p1 = isAnd ? [g.android, 'Google Play'] : [g.ios, 'App Store'], p2 = isAnd ? [g.ios, 'App Store'] : [g.android, 'Google Play'];
+      return '<p class="minus" style="border-color:var(--muted)"><b style="color:var(--muted)">RATED BY US?</b>Never. It\'s our own game, so it carries no score.</p>' +
+        '<div class="cta" style="grid-template-columns:1fr"><a class="btn2 line" href="' + esc(p1[0]) + '" target="_blank" rel="noopener">Download on ' + p1[1] + ' ↗</a></div>' +
+        '<p class="alt"><a href="' + esc(p2[0]) + '" target="_blank" rel="noopener">' + p2[1] + ' ↗</a><a href="' + BASE + 'our-games.html">All our games →</a></p>';
+    }
+    var s = stores(g.slug, g.name, o.extra);
+    return '<p class="minus"><b>HONEST MINUS</b>' + esc(g.minus) + '</p>' + s[0] + '<p class="alt">' + s[1] + (o.noReview ? '' : '<a href="' + review(g) + '">Full review →</a>') + '</p>';
+  }
+  function say(g) { return g.own ? g.name + ', our own game, not scored. Open details' : g.name + ', ' + g.score + ' out of 5. ' + g.sp[1] + ', ' + g.sa[1] + ', ' + g.so[1] + '. Open details'; }
+  function midHTML(g, extraCls) {
+    return '<a href="' + (g.own ? BASE + 'our-games.html' : review(g)) + '" class="tile open' + (extraCls ? ' ' + extraCls : '') + '" id="g-' + g.slug + '" data-slug="' + g.slug + '" aria-haspopup="dialog" aria-label="' + esc(say(g)) + '">' + phone(g, 'm') +
+      '<h3>' + esc(g.name) + '</h3><div class="meta">' + scoreOf(g, 's3') + '</div><p class="price">' + esc(g.own ? g.price : g.sp[1]) + '</p>' + (g.own ? '' : money(g)) + '</a>';
+  }
+  function rowHTML(g, why, id) {
+    return '<a href="' + review(g) + '" class="row open"' + (id ? ' id="g-' + g.slug + '"' : '') + ' data-slug="' + g.slug + '" aria-haspopup="dialog" aria-label="' + esc(say(g)) + '">' + phone(g, 's') +
+      '<div><h3>' + esc(g.name) + '</h3><p class="price">' + esc(g.sp[1]) + '<br>' + money(g) + '</p><div class="pills"><span class="pill ' + g.sa[0] + '">' + esc(g.sa[1]) + '</span><span class="pill ' + g.so[0] + '">' + esc(g.so[1]) + '</span></div>' + (why || '') + '</div>' +
+      '<div class="r"><span class="score s2">' + g.score + '<small>/5</small></span><span class="arr" aria-hidden="true">→</span></div></a>';
+  }
+
+  // Details sheet
+  var dlg = $('#sheet'), last = null;
+  function openSheet(g, from) {
+    last = from || null;
+    $('#sheetBody').innerHTML = '<div class="sheet-grid">' + phone(g, '', 'alt') + label(g, { id: 'sheetTitle', h: 'h2', bare: true }) + '</div><p class="lead" style="margin:16px 0">' + esc(g.detail) + '</p>' + (g.own ? '' : '<p class="sub" style="margin-bottom:16px">Energy / timers: ' + esc(g.timers) + '<br>Pay-to-win risk: ' + esc(g.p2w) + '<br>' + esc(g.fair) + '</p>') + foot(g);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    $('.x', dlg).focus();
+  }
+  if (dlg) {
+    $('.x', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { if (last) last.focus(); });
+    document.addEventListener('click', function (e) { var t = e.target.closest('.open'); if (t && !e.metaKey && !e.ctrlKey) { var g = byslug(t.getAttribute('data-slug')); if (g) { e.preventDefault(); openSheet(g, t); } } });
+  }
+
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    var raf = 0, x = 0, y = 0;
-    addEventListener('pointermove', function (e) {
-      x = e.clientX; y = e.clientY;
-      if (!raf) raf = requestAnimationFrame(function () { raf = 0; doc.style.setProperty('--mx', x + 'px'); doc.style.setProperty('--my', y + 'px'); });
-    }, { passive: true });
+    var raf = 0, mx = 0, my = 0, root = document.documentElement;
+    addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(function () { raf = 0; root.style.setProperty('--mx', mx + 'px'); root.style.setProperty('--my', my + 'px'); }); }, { passive: true });
   }
+  var io = (!calm && 'IntersectionObserver' in window) ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px 60px 0px' }) : null;
+  function rise(root) { (root || document).querySelectorAll('.rise:not(.in)').forEach(function (el) { if (io && el.getBoundingClientRect().top > innerHeight) io.observe(el); else el.classList.add('in'); }); }
 
-  // Phone: fold the long tables, unless this is a single review
-  if (phone && !document.querySelector('.deep-body')) document.querySelectorAll('details.chk, details.cmp-fold').forEach(function (d) { d.open = false; });
-
-  // Phone: five games first, the rest on tap (a filter, a search or a direct link opens them all)
-  var radar = document.getElementById('radar'), more = document.getElementById('showMore');
-  if (phone && radar && more) {
-    var open = function () { radar.classList.remove('cut'); more.remove(); };
-    var jump = function () { if (/^#g-/.test(location.hash) && radar.classList.contains('cut')) { open(); var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } };
-    radar.classList.add('cut'); more.addEventListener('click', open); jump(); addEventListener('hashchange', jump);
-    var f = document.getElementById('radarFilters'); if (f) { f.addEventListener('click', function (e) { if (e.target.closest('.chip')) open(); }); f.addEventListener('input', open); }
-  } else if (more) more.remove();
-
-  // Links to one game (videos, back issues) land on its card even after fonts and pictures move the page
-  if (location.hash.length > 1) {
-    var moved = false, land = function () { var el = document.getElementById(location.hash.slice(1)); if (el && !moved) { el.classList.remove('rv'); el.scrollIntoView({ behavior: 'instant', block: 'start' }); } };
-    ['wheel', 'touchstart', 'keydown'].forEach(function (k) { addEventListener(k, function () { moved = true; }, { passive: true, once: true }); });
-    addEventListener('load', function () { land(); setTimeout(land, 350); setTimeout(land, 1200); });
-  }
-
-  // Tabs: mark the section on screen, keep the marked tab in view
-  var nav = document.querySelector('.nav');
-  function show(a) { if (a && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); }
-  if (nav) {
-    show(nav.querySelector('a.on'));
-    var spots = [].map.call(nav.querySelectorAll('a[href^="#"]'), function (a) { return { a: a, s: document.querySelector(a.getAttribute('href')) }; }).filter(function (o) { return o.s; });
-    if (spots.length && 'IntersectionObserver' in window) {
-      var so = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var o = spots.filter(function (k) { return k.s === e.target; })[0];
-          o.a.classList.toggle('on', e.isIntersecting);
-          if (e.isIntersecting) show(o.a);
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      spots.forEach(function (o) { so.observe(o.s); });
-    }
-  }
-
-  // Cards rise in below the first screen
-  if (!calm && 'IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { rootMargin: '0px 0px 80px 0px' });
-    document.querySelectorAll('.game, .vid, .hub-card, .panel').forEach(function (el) {
-      if (el.getBoundingClientRect().top > innerHeight * 1.1) { el.classList.add('rv'); ro.observe(el); }
+  // First screen: three phones, one label. "Pick one" deals every game once before any repeats.
+  var fan = $('#fan'), lab = $('#heroLab'), ft = $('#heroFoot');
+  if (fan) {
+    var trio = [G[0], G[1], G[2]], front = 0, bag = [], picked = false, left = $('#bagLeft');
+    var pos = function (i) { return i === front ? 'front' : i === (front + 1) % 3 ? 'right' : 'left'; };
+    var paintFan = function () {
+      fan.innerHTML = trio.map(function (g, i) { return '<button type="button" class="fp ' + pos(i) + '" data-i="' + i + '" aria-label="Show ' + esc(g.name) + '"' + (i === front ? ' aria-current="true"' : '') + '>' + phone(g, '', i === front ? true : false) + '</button>'; }).join('');
+    };
+    var paintLabel = function (anim) {
+      var g = trio[front];
+      lab.innerHTML = label(g, { h: 'h2', short: true, kick: picked ? 'Picked for you' : (g === G[0] ? 'Newest review' : g === G[1] ? 'New review' : 'Also tested') });
+      ft.innerHTML = foot(g, { extra: '<button type="button" class="btn2" id="pick" aria-label="Pick another game for me">Pick one ↻</button>' });
+      if (anim && !calm) [lab, ft].forEach(function (el) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
+    };
+    var deal = function () {
+      if (!bag.length) { bag = G.filter(function (x) { return trio.indexOf(x) < 0; }); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
+      trio[front] = bag.pop(); picked = true; paintFan(); paintLabel(true);
+      if (left) left.textContent = bag.length ? bag.length + ' more in the bag' : 'That was all ' + G.length + '. Next tap starts over.';
+    };
+    fan.addEventListener('click', function (e) {
+      var b = e.target.closest('.fp'); if (!b) return;
+      var i = +b.getAttribute('data-i');
+      if (i === front) { openSheet(trio[front], b); return; }
+      front = i; picked = false;
+      fan.querySelectorAll('.fp').forEach(function (el, k) { el.className = 'fp ' + pos(k); if (k === front) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+      paintLabel(true);
     });
+    ft.addEventListener('click', function (e) { if (e.target.closest('#pick')) { deal(); var p = $('#pick'); if (p) p.focus(); } });
+    var p2 = $('#pick2'); if (p2) p2.addEventListener('click', function () { deal(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); });
+    paintFan(); paintLabel(false);
   }
 
-  // Shuffle: every game once before any repeats
-  var box = document.getElementById('shuffle');
-  if (box) {
-    var list = JSON.parse(document.getElementById('shuffleData').textContent), bag = [], seen = {}, busy = false;
-    var reel = box.querySelector('.reel'), img = reel.querySelector('img'), out = box.querySelector('.shuffle-out'), btn = box.querySelector('button'), note = box.querySelector('.seen');
-    var warm = false;
-    function preload() { if (!warm) { warm = true; list.forEach(function (g) { new Image().src = g.t; }); } }
-    btn.addEventListener('pointerenter', preload); btn.addEventListener('focus', preload);
-    if ('IntersectionObserver' in window) { var po = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { preload(); po.disconnect(); } }); po.observe(box); }
-    function draw(g) {
-      out.innerHTML = '';
-      var h = document.createElement('h3'), a = document.createElement('a'); a.href = 'games/' + g.s + '.html'; a.textContent = g.n; h.appendChild(a); out.appendChild(h);
-      var l = document.createElement('div'); l.className = 'line'; l.textContent = g.r + '/5 · ' + g.p; out.appendChild(l);
-      var b = document.createElement('p'); b.className = 'but'; var s = document.createElement('b'); s.textContent = 'The catch: '; b.appendChild(s); b.appendChild(document.createTextNode(g.m)); out.appendChild(b);
-      var d = document.createElement('div'); d.className = 'stores' + (g.i && g.a ? ' both' : '');
-      [['ios', 'App Store', g.i], ['android', 'Google Play', g.a]].forEach(function (o) {
-        if (!o[2]) return;
-        var k = document.createElement('a'); k.className = 'st st-' + o[0]; k.href = 'go/' + g.s + '-' + o[0] + '.html'; k.target = '_blank'; k.rel = 'noopener'; k.setAttribute('aria-label', 'Get ' + g.n + ' on ' + o[1]); k.textContent = o[1] + ' ↗'; d.appendChild(k);
-      });
-      out.appendChild(d);
-    }
-    btn.addEventListener('click', function () {
-      if (busy) return; busy = true; preload();
-      if (!bag.length) { bag = list.slice(); for (var i = bag.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = bag[i]; bag[i] = bag[j]; bag[j] = t; } }
-      var pick = bag.pop(), n = calm ? 0 : 13, k = Math.floor(Math.random() * list.length);
-      reel.classList.remove('hit'); if (n) reel.classList.add('spin');
-      (function step(i) {
-        if (i >= n) {
-          reel.classList.remove('spin'); img.src = pick.c; img.alt = pick.n; reel.classList.toggle('land', !!pick.l); draw(pick); void reel.offsetWidth; reel.classList.add('hit');
-          seen[pick.s] = 1; var c = Object.keys(seen).length;
-          note.textContent = c < list.length ? c + ' of ' + list.length + ' seen' : 'That was all ' + list.length + '. Go again?';
-          btn.firstChild.textContent = 'Another one '; busy = false; return;
-        }
-        k = (k + 1) % list.length; img.src = list[k].t; setTimeout(step, 48 + i * i * 1.5, i + 1);
-      })(0);
-    });
+  // Shelf: two mid phones and our own game first, then rows
+  var mids = $('#mids'), rows = $('#rows'), chips = $('#chips');
+  var F = {
+    all: ['All', function () { return true; }],
+    offline: ['Offline', function (g) { return g.offline; }],
+    noads: ['No forced ads', function (g) { return g.adsOk; }],
+    free: ['Truly free', function (g) { return g.pay === 'truly-free'; }],
+    once: ['Pay once', function (g) { return g.oneTime; }],
+    nop2w: ['No pay-to-win', function (g) { return g.tags.indexOf('no-p2w') > -1; }]
+  };
+  function applyFilter(k) {
+    if (!F[k]) k = 'all';
+    var list = G.filter(F[k][1]);
+    if (k === 'all') list = list.slice(1).concat(list[0]); // the first screen already shows the newest one
+    var a = list[0], b = list[1], rest = list.slice(2);
+    mids.innerHTML = (a ? '<div class="featwrap">' + midHTML(a) + '<div class="featlab">' + label(a, { bare: true }) + '<p class="minus" style="margin-top:16px"><b>HONEST MINUS</b>' + esc(a.minus) + '</p></div></div>' : '') +
+      (b ? midHTML(b) : '') + (k === 'all' && OWN ? midHTML(OWN) : '');
+    rows.innerHTML = rest.map(function (g) { return '<div class="rise" role="listitem">' + rowHTML(g, '', true) + '</div>'; }).join('');
+    rows.style.display = rest.length ? '' : 'none';
+    chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-f') === k ? 'true' : 'false'); });
+    $('#count').textContent = list.length + ' of ' + G.length + ' games' + (k === 'all' && OWN ? ', plus one of our own (never scored).' : '.');
+    rise(rows);
   }
+  if (mids && chips) {
+    chips.innerHTML = Object.keys(F).map(function (k) { return '<button type="button" class="chip" data-f="' + k + '" aria-pressed="false"><span>' + F[k][0] + ' ' + G.filter(F[k][1]).length + '</span></button>'; }).join('');
+    chips.addEventListener('click', function (e) { var c = e.target.closest('.chip'); if (c) applyFilter(c.getAttribute('data-f')); });
+    var fromHash = function () { var h = location.hash.slice(1); if (F[h] && h !== 'all') { applyFilter(h); $('#radar').scrollIntoView(); return true; } return false; };
+    if (!fromHash()) applyFilter('all');
+    addEventListener('hashchange', fromHash);
+  }
+
+  // Game Finder: the live site's five questions and rules
+  var gf = $('#gf'), side = $('#gfSide');
+  if (gf) {
+    var MOOD = { calm: ['cozy', 'idle', 'farming', 'casual'], action: ['arcade', 'runner', 'racing', 'roguelite', 'sports'], plan: ['strategy', 'roguelite', 'farming'], words: ['puzzle', 'trivia', 'daily'] };
+    var SHORT = ['daily', 'trivia', 'puzzle', 'runner', 'arcade', 'casual', 'idle', 'racing'], LONG = ['strategy', 'farming', 'sports'];
+    var Q = [
+      ['time', 'How long do you usually play?', 'One sitting, roughly.', [['short', 'A few minutes at a time'], ['long', 'Half an hour or more'], ['any', 'It depends']]],
+      ['net', 'Will you have internet?', 'Pick no and we only show games that play without a connection.', [['off', 'No. Plane, metro, no signal'], ['on', 'Usually yes']]],
+      ['ads', 'How do you feel about ads?', 'From the ads line in our Fair-Play check.', [['none', 'No ads at all'], ['optional', 'Optional ads are fine'], ['any', "I don't mind"]]],
+      ['pay', 'And paying for games?', 'Every game carries one payment label.', [['free', 'Free only, no shop'], ['extras', 'Free with an optional shop'], ['once', "I'd pay once for a good one"], ['any', 'Anything goes']]],
+      ['mood', 'What are you in the mood for?', 'Last one.', [['calm', 'Something calm'], ['action', 'Quick action'], ['plan', 'Thinking and planning'], ['words', 'Words and quizzes']]]
+    ];
+    var A = {}, step = 0;
+    var has = function (g, l) { return !!l && l.some(function (t) { return g.tags.indexOf(t) > -1; }); };
+    var misses = function (g) {
+      var m = [];
+      if (A.net === 'off' && !g.offline) return null;
+      if ((A.ads === 'none' && !g.adsNone) || (A.ads === 'optional' && !g.adsOk)) m.push('ads (' + g.ads + ')');
+      if ((A.pay === 'free' && g.pay !== 'truly-free') || (A.pay === 'extras' && (g.pay === 'paid' || g.pay === 'trial'))) m.push('price (' + g.price + ')');
+      return m;
+    };
+    var fit = function (g) { return (has(g, MOOD[A.mood]) ? 1 : 0) + (A.time === 'short' && has(g, SHORT) ? .4 : 0) + (A.time === 'long' && has(g, LONG) ? .4 : 0) + (A.pay === 'once' && g.oneTime ? .3 : 0); };
+    var sorter = function (x, y) { return (parseFloat(y.score) + fit(y)) - (parseFloat(x.score) + fit(x)); };
+    var whyOf = function (g) {
+      var w = [];
+      if (A.net === 'off') w.push('plays offline');
+      if (A.ads === 'none') w.push('has no ads'); else if (A.ads === 'optional') w.push(g.adsNone ? 'has no ads' : 'only shows ads you ask for');
+      if (g.pay === 'truly-free') w.push('is truly free');
+      if (A.time === 'short' && has(g, SHORT)) w.push('suits short sessions');
+      if (A.time === 'long' && has(g, LONG)) w.push('holds up over long sessions');
+      if (has(g, MOOD[A.mood])) w.push({ calm: 'fits a calm mood', action: 'gives you quick action', plan: 'rewards planning', words: 'is a word or quiz game' }[A.mood]);
+      return w.slice(0, 2);
+    };
+    var paintSide = function (full) {
+      if (!side) return;
+      var g = full[0];
+      side.innerHTML = g ? phone(g, '', 'alt') + '<div><p class="sub">' + (step ? (step < Q.length ? 'Best match so far' : 'Your best match') : 'Highest score so far') + '</p><p style="font-weight:800">' + esc(g.name) + '</p></div>' : '<p class="sub">Nothing fits every answer yet.</p>';
+    };
+    var render = function (focus) {
+      var full = G.filter(function (g) { var m = misses(g); return m && !m.length; }).sort(sorter);
+      var dots = '<div class="steps" aria-hidden="true">' + Q.map(function (q, i) { return '<i' + (i < step ? ' class="on"' : '') + '></i>'; }).join('') + '</div>';
+      if (step < Q.length) {
+        var q = Q[step];
+        gf.innerHTML = '<div class="kick">Question ' + (step + 1) + ' of ' + Q.length + '</div>' + dots + '<h3 class="fq" id="fq" tabindex="-1">' + q[1] + '</h3><p class="fhint">' + q[2] + '</p><div class="opts">' +
+          q[3].map(function (o) { return '<button type="button" class="opt" data-v="' + o[0] + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
+          (step ? '<button type="button" class="fback" data-back>← Back</button>' : '');
+      } else {
+        var top = full.slice(0, 3);
+        var near = top.length < 3 ? G.filter(function (g) { var m = misses(g); return m && m.length === 1; }).sort(sorter).slice(0, 3 - top.length) : [];
+        var html = top.map(function (g) { var w = whyOf(g); return '<div role="listitem">' + rowHTML(g, w.length ? '<p class="why">It ' + esc(w.join(' and ')) + '.</p>' : '') + '</div>'; }).join('') +
+          near.map(function (g) { return '<div role="listitem">' + rowHTML(g, '<p class="why miss">Close. Misses your answer on ' + esc(misses(g)[0]) + '.</p>') + '</div>'; }).join('');
+        gf.innerHTML = '<div class="kick">Your picks</div>' + dots + '<h3 class="fq" id="fq" tabindex="-1">' + (top.length ? (top.length === 1 ? 'One game fits' : top.length + ' games fit') : (near.length ? 'Nothing fits all five' : 'No match in our ' + G.length)) + '</h3>' +
+          '<p class="fhint">' + (top.length ? 'Tap a game for its store link.' + (near.length ? ' The rest miss one answer; we say which.' : '') : near.length ? 'These miss exactly one of your answers; we say which.' : 'We only suggest games we played. Try loosening one answer.') + '</p>' +
+          (html ? '<div class="rows" style="display:block;margin-top:0" role="list">' + html + '</div>' : '') + '<button type="button" class="fback" data-again>↻ Start over</button>';
+      }
+      paintSide(full);
+      if (focus) { var h = $('#fq'); if (h) h.focus({ preventScroll: true }); }
+    };
+    gf.addEventListener('click', function (e) {
+      var o = e.target.closest('.opt');
+      if (o) { A[Q[step][0]] = o.getAttribute('data-v'); step++; render(true); return; }
+      if (e.target.closest('[data-back]')) { step--; delete A[Q[step][0]]; render(true); }
+      if (e.target.closest('[data-again]')) { step = 0; A = {}; render(true); }
+    });
+    render(false);
+  }
+
+  // Inner pages
+  document.querySelectorAll('[data-rows]').forEach(function (el) {
+    el.innerHTML = el.getAttribute('data-rows').split(',').map(function (s) { var g = byslug(s); return g ? '<div class="rise" role="listitem">' + rowHTML(g) + '</div>' : ''; }).join('');
+  });
+  document.querySelectorAll('[data-share]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = { title: b.getAttribute('data-title'), url: b.getAttribute('data-share') };
+      if (navigator.share) navigator.share(d).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { b.textContent = 'Link copied'; });
+    });
+  });
+  document.querySelectorAll('[data-store]').forEach(function (a) {
+    var has = (a.getAttribute('data-os') || 'ios android').split(' '), os = has.indexOf(isAnd ? 'android' : 'ios') > -1 ? (isAnd ? 'android' : 'ios') : has[0];
+    a.href = go(a.getAttribute('data-store'), os);
+    a.setAttribute('aria-label', 'Get ' + a.getAttribute('data-name') + ' on ' + (os === 'android' ? 'Google Play' : 'App Store'));
+  });
+  if (isAnd) document.querySelectorAll('[data-stores]').forEach(function (el) { var s = stores(el.getAttribute('data-stores'), el.getAttribute('data-name'), '', el.hasAttribute('data-line')); el.innerHTML = s[0] + '<p class="alt">' + s[1] + '</p>'; });
+  document.querySelectorAll('[data-n]').forEach(function (el) { el.textContent = G.length; });
+  rise();
 })();
-</script>
 
+</script>
 </body>
 </html>

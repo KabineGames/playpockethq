@@ -71,10 +71,13 @@ def data_script(data: dict, prefix: str) -> str:
 
 def head(site, title, desc, canonical, ld_json, prefix="", og_path="media/og-vol01.jpg", preload="") -> str:
     """The shared head (title, description, Open Graph, JSON-LD, analytics) with the new stylesheet swapped in."""
-    h = B.render_head(site, title, desc, canonical, ld_json, prefix=prefix, og_path=og_path)
+    return swap_css(B.render_head(site, title, desc, canonical, ld_json, prefix=prefix, og_path=og_path), preload)
+
+
+def swap_css(h: str, preload: str = "") -> str:
     old = f"<style>{B.COMMON_CSS}{B.LOOK_CSS}  </style>"
     if old not in h:
-        raise SystemExit("site_new.head: the shared <style> block moved; update the swap")
+        raise SystemExit("site_new: the shared <style> block moved; update the swap")
     css = (ROOT / "look_new.css").read_text(encoding="utf-8")
     pre = f'  <link rel="preload" as="image" href="{esc(preload)}" fetchpriority="high">\n' if preload else ""
     return h.replace(old, f"{pre}  <style>\n{css}  </style>").replace("Inter:wght@400;600;700;900", "Inter:wght@400;600;700;800;900")
@@ -464,3 +467,179 @@ def build_video_page(v: dict, data: dict, today_iso: str) -> str:
 </body>
 </html>
 """
+
+
+# ---------- the other six pages (hubs, method, our games, 404, Game Finder shell) ----------
+def page(hd: str, data: dict, prefix: str, active: str, body: str) -> str:
+    return f"""{swap_css(hd)}
+<body>
+{masthead(prefix, len(data["games"]), active)}
+<main id="main" class="wrap">
+{body}
+</main>
+{footer(data["site"], prefix)}
+{data_script(data, prefix)}
+</body>
+</html>
+"""
+
+
+def hub_game(g: dict, site: dict) -> str:
+    full = f"{site['domain']}/games/{g['slug']}.html"
+    side = "Our capture · plays sideways" if g.get("landscape") else "Our capture"
+    spec = lambda k, name: f'<tr><th scope="row">{name}</th><td class="{esc(g[k + "_status"])}">{esc(g[k + "_label"])}</td></tr>'
+    return f"""<article class="card hubgame" id="g-{esc(g['slug'])}">
+  <div class="hg-phone">{phone(g, "")}<p class="sub cap">{side}</p></div>
+  <div class="hg-main">{label(g, short=True, page=True, bare=True)}
+    <p class="lead">{esc(g['summary'])}</p>{minus(g)}
+    <div data-stores="{esc(g['slug'])}" data-name="{esc(g['name'])}">{stores(g)}</p></div>
+    <p class="alt"><a href="games/{esc(g['slug'])}.html">Full review &amp; FAQ →</a><button type="button" class="fback" data-share="{esc(full)}" data-title="{esc(g['name'])} — PlayPocket Fair-Play Check">Share ↗</button></p></div>
+  <div class="hg-side"><h3 class="kick" style="margin-bottom:8px">Price, ads, timers, offline</h3>
+    <table class="tbl"><tbody>{spec("price", "Price")}{spec("ads", "Ads")}{spec("timers", "Energy / timers")}{spec("offline", "Offline")}{spec("p2w", "Pay-to-win risk")}</tbody></table>
+    <p class="sub" style="margin-top:12px">{esc(g['fairplay_score'])}</p></div>
+</article>"""
+
+
+def build_hub_page(data: dict, hd: str, active: str, h1_html: str, kicker: str, intro: str, games: list[dict], updated: str) -> str:
+    a, _, b = h1_html.partition("<br>")
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / {esc(kicker)}</nav>
+<h1 style="margin:8px 0">{a} <span class="g">{b}</span></h1>
+<p class="lead">{esc(intro)}</p>
+<p class="sub" style="margin:12px 0">{B.updated_stamp(updated)} · <a href="how-we-test.html" style="color:var(--acc);text-decoration:underline">How we test →</a></p>
+<details class="fold"><summary>Compare all {len(games)} side by side</summary>{cmp_table(games, "")}</details>
+<section class="sec hubgames" aria-label="{esc(kicker)}">
+{chr(10).join(hub_game(g, data["site"]) for g in games)}
+</section>
+<section class="sec"><div class="card" style="display:grid;gap:12px"><h2>Not sure what to play? <span class="g">Five taps.</span></h2><a class="btn" href="game-finder.html">Find my game →</a></div></section>"""
+    return page(hd, data, "", active, body)
+
+
+def build_method_page(data: dict, hd: str, updated: str, ceiling_html: str) -> str:
+    site = data["site"]
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / How we test</nav>
+<h1 style="margin:8px 0">How we test <span class="g">&amp; the PP Score</span></h1>
+<p class="lead">What we check, how we score, and who is behind the site. {B.updated_stamp(updated)}.</p>
+
+<section class="sec two" aria-label="PP Score, floor and ceiling">
+  <div class="prose">
+    <h2>The PP <span class="g">Score</span></h2>
+    <p>The PP Score is our fun score out of 5. We give it after we have played the game on a phone. It says nothing about money: that is the Fair-Play check below, and it is kept separate on purpose.</p>
+    <h2>The 3.0 <span class="g">floor</span></h2>
+    <p>Below 3.0 we don't list it. 3.0 and up gets an honest score, good or not. A middling game stays on the site with its real score and an honest minus, so you can decide for yourself.</p>
+    <h2>The 4.4 <span class="g">ceiling</span></h2>
+    <p>{ceiling_html}</p>
+  </div>
+  <div class="card prose">
+    <h2 style="font-size:26px">What a review <span class="g">shows</span></h2>
+    <ul>
+      <li>The test date and the date the page was last updated.</li>
+      <li>The PP Score and the Fair-Play grade.</li>
+      <li>The price label, offline result, ads, timers and pay-to-win notes.</li>
+      <li>One "honest minus": the thing we would warn a friend about.</li>
+    </ul>
+    <p>Prices are US store prices at the time of writing and may differ in your region.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="fph">
+  <div class="sec-head"><h2 id="fph">Fair-Play: <span class="g">five checks</span></h2><p class="lead">Five checks, same for every game. Separate from the PP Score.</p></div>
+  <ul class="checks">
+    <li class="check">{ICON['price']}<b>Price</b></li><li class="check">{ICON['ads']}<b>Ads</b></li><li class="check">{ICON['timers']}<b>Timers</b></li><li class="check">{ICON['offline']}<b>Offline</b></li><li class="check">{ICON['p2w']}<b>Pay-to-win</b></li>
+  </ul>
+  <dl class="gloss" style="margin-top:16px">
+    <dt>01 Price</dt><dd>Free, free trial, premium or subscription, and the real unlock price.</dd>
+    <dt>02 Ads</dt><dd>None, optional rewarded ads, or forced ads between rounds.</dd>
+    <dt>03 Timers</dt><dd>Energy bars, cooldowns or wait-or-pay walls.</dd>
+    <dt>04 Offline</dt><dd>Yes means it plays without internet. If that is only the developer's word, the label says so. If nobody says, it reads Unclear.</dd>
+    <dt>05 Pay-to-win</dt><dd>Can money buy power over other players or past real skill?</dd>
+    <dt class="grade clean">Clean</dt><dd>Pay once or never. Nothing hidden.</dd>
+    <dt class="grade fair">Fair</dt><dd>A shop exists, but skill and time get you everywhere.</dd>
+    <dt class="grade watch">Watch out</dt><dd>The store pushes hard. Play with eyes open.</dd>
+    <dt class="grade trap">Trap</dt><dd>Built to drain wallets. If the game still scores 3.0 or up, we list it with this warning.</dd>
+  </dl>
+</section>
+
+<section class="sec two" aria-label="Payment labels and disclosure">
+  <div class="card prose">
+    <h2 style="font-size:26px">The four payment <span class="g">labels</span></h2>
+    <p>Every game gets exactly one of these. We only call a game "free" when it carries one of the first two labels.</p>
+    <ul>
+      <li><b>Truly Free:</b> free to download and play, with no in-app purchases.</li>
+      <li><b>Free + Paid Extras:</b> free to download and play, with optional purchases on top, such as extra content, add-ons or cosmetics.</li>
+      <li><b>Trial → Paid:</b> free to start, but the full game needs a paid unlock. We show the unlock price.</li>
+      <li><b>Paid:</b> you pay before you play, with no free trial. We show the price.</li>
+    </ul>
+  </div>
+  <div class="prose">
+    <h2>Who is behind this <span class="g">(conflict of interest)</span></h2>
+    __WHO__
+    <p class="linkrow"><a class="btn2 line" href="./#radar">See the picks →</a><a class="btn2" href="offline-games.html">Offline games →</a></p>
+  </div>
+</section>"""
+    return page(hd, data, "", "", body)
+
+
+def build_own_page(data: dict, hd: str) -> str:
+    site = data["site"]
+    blocks = []
+    for o in data["own_games"]:
+        shots = "".join(
+            f'<span class="phone"><img src="{esc("media/cabinet_cover.jpg" if src == "media/cabinet_1.jpg" else src)}" alt="{esc(alt)}" width="360" height="640" loading="lazy" decoding="async"></span>'
+            for src, alt in o["images"])
+        links = [(lab, B.own_store_url(o, site, st)) for st, lab in (("ios", "App Store"), ("android", "Google Play")) if o.get(f"{st}_url")]
+        btns = "".join(f'<a class="{"btn" if i == 0 else "btn2 line"}" href="{esc(u)}" target="_blank" rel="noopener">Download on {lab} ↗</a>' for i, (lab, u) in enumerate(links))
+        row = lambda k, v: f'<tr><th scope="row">{k}</th><td>{v}</td></tr>'
+        blocks.append(f"""<section class="sec own" id="{esc(o['slug'])}">
+  <div class="shots">{shots}</div>
+  <div class="own-main"><div class="label">
+    <div class="kick">Ad · Our own studio's release</div>
+    <h2 class="gname">{esc(o['name'])}</h2>
+    <div class="scoreline"><span class="ownlab">Our own game</span></div>
+    <p class="lead">{esc(o['text'])}</p>
+    <div class="pills" style="margin-top:12px">{"".join(f'<span class="pill ok">{esc(t)}</span>' for t in o['tags'])}</div></div>
+    <div class="owncta">{btns}</div>
+  </div>
+  <div class="card"><table class="tbl"><tbody>
+    {row("Platform", esc(", ".join(o["platforms"])) + " · " + " &amp; ".join(lab for lab, _ in links))}{row("Genre", esc(o["genre"]))}{row("Price", esc(o["price"]))}{row("Made by", "The PlayPocket team")}
+    <tr><th scope="row">Rated by us?</th><td class="mid">Never. It's our own game.</td></tr></tbody></table></div>
+</section>""")
+    body = f"""<nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a> / Our Games</nav>
+<h1 style="margin:8px 0">Games <span class="g">made by us</span></h1>
+<p class="lead">We make games too. These are ours, so this page is an ad and not a review: no PP Score, no Fair-Play grade. <a href="how-we-test.html" style="color:var(--acc);text-decoration:underline">Why we never score our own games</a></p>
+{chr(10).join(blocks)}
+<section class="sec"><div class="card" style="display:grid;gap:12px"><h2>Looking for <span class="g">a review?</span></h2><p class="lead" style="margin:0">Games by other studios, scored by us.</p><a class="btn" href="./#radar">Radar picks →</a></div></section>"""
+    return page(hd, data, "", "", body).replace('window.PP_OWN=', 'window.PP_OWN=null&&')  # this page has no sheet for our own game
+
+
+def build_404(data: dict, hd: str) -> str:
+    body = """<section class="sec" style="padding:56px 0 24px">
+  <div class="kick">Error 404 · Dead end</div>
+  <h1 style="margin:12px 0">Nothing in this <span class="g">pocket.</span></h1>
+  <p class="lead">The page you followed doesn't exist, but our tested mobile game picks and weekly news are one click away.</p>
+  <p class="linkrow"><a class="btn2 line" href="/">Back to Radar →</a><a class="btn2" href="/game-finder.html">Game Finder →</a><a class="btn2" href="/offline-games.html">Best Offline Games →</a><a class="btn2" href="/no-pay-to-win.html">No Pay-to-Win Hub →</a></p>
+</section>"""
+    return page(hd, data, "/", "", body)
+
+
+# Game Finder keeps its own engine (game_finder.py); these give it the shared head, menu and footer.
+FINDER_CSS = r"""
+:root{--accent:var(--acc);--accent-ink:var(--ink);--line-strong:#3a4841}
+.gf{padding:16px 0 24px!important;border-top:0}.gf-page .sec-head{padding:0!important}.gf-page .kicker{font:600 12px var(--mono);color:var(--acc);letter-spacing:1px;text-transform:uppercase}
+.gf .verdict{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.gf .score{font-size:40px}.gf .score small{font-size:13px}
+.gf .stores{display:grid;gap:8px}.gf .stores.both{grid-template-columns:1fr 1fr}
+.gf .st{display:grid;place-items:center;min-height:46px;padding:0 8px;border:1px solid var(--acc);border-radius:14px;color:var(--acc);font:600 12px var(--mono);letter-spacing:.5px;text-transform:uppercase;text-align:center}
+.gf .btn-row{display:flex;flex-wrap:wrap;gap:8px}
+.gf-share .btn{height:52px;padding:0 16px;border:1px solid var(--line);border-radius:14px;box-shadow:none;font-size:13px;letter-spacing:1px;display:inline-flex;align-items:center;gap:8px;width:auto}
+.gf-share .btn.primary{border-color:var(--acc)}
+.gf-card .minus{display:block}.gf-opt{font-family:var(--sans)}
+"""
+
+
+def finder_parts(data: dict):
+    def f_head(site, title, desc, canonical, ld_json):
+        return head(site, title, desc, canonical, ld_json).replace("  </style>\n</head>", FINDER_CSS + "  </style>\n</head>")
+    def f_mast(site, active=""):
+        return masthead("", len(data["games"]), active)
+    def f_foot(site):
+        return "</main>\n" + footer(site) + "\n" + data_script(data, "")
+    return f_head, f_mast, f_foot
